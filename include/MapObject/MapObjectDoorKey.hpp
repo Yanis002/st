@@ -23,10 +23,6 @@ class MapObjectDoorKey : public MapObjectDoorBase {
 public:
     /* 00 (base) */
     /* 94 */ UnkSystem6_Derived2 mUnk_94;
-    /* 9C */ unk8 mUnk_9C;
-    /* 9D */ unk8 mUnk_9D; // pad?
-    /* 9E */ unk8 mUnk_9E; // pad?
-    /* 9F */ unk8 mUnk_9F; // pad?
     /* A0 */ UnkStruct_PlayerGet_ec mUnk_A0;
     /* A4 */ bool mUnk_A4;
     /* A5 */ unk8 mUnk_A5; // pad?
@@ -36,12 +32,11 @@ public:
 
     MapObjectDoorKey();
 
-    /* 00 */ virtual bool vfunc_00() override;
+    /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 14 */ virtual void vfunc_14() override;
-    /* 18 */ virtual void vfunc_18(s8 *param1, s8 param2) override;
-    /* 28 */ virtual unk32 vfunc_28() override;
-    /* 30 */ virtual ~MapObjectDoorKey() override;
+    /* 14 */ virtual void vfunc_14(unk32 param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
+    /* 28 */ virtual unk32 vfunc_28(PlayerType playerType, unk32 param2, unk32 param3) override;
     /* 40 */ virtual void vfunc_40() override;
     /* 44 */ virtual void vfunc_44() override;
     /* 48 */ virtual void vfunc_48() override;
@@ -62,9 +57,8 @@ public:
     /* 00 (base) */
 
     MapObjectProfileDoorKey();
-    ~MapObjectProfileDoorKey();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileDoorKey *GetProfile();
+    static MapObjectProfileDoorKey* GetProfile();
 };

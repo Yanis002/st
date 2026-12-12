@@ -1,4 +1,9 @@
 #include "Actor/ActorItemTornado.hpp"
+#include "CommonFuncs.hpp"
+#include "Map/MapObjectId.hpp"
+#include "MapObject/MapObjectManager.hpp"
+#include "Physics/Sphere.hpp"
+#include "RefStruct.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e0958.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
@@ -6,85 +11,120 @@
 #include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_027e0d38.hpp"
 #include "Unknown/UnkStruct_ov000_020b4ec4.hpp"
+#include "math.hpp"
+#include "nitro/fx.h"
+#include "nitro/math.h"
+#include "nitro/types.h"
 
-struct UnkStruct_ov031_020e5d18_00 {
-    Actor *mUnk_00;
-    u8 mUnk_04[0x14];
-};
+static const char data_ov031_02110a88[16] = "ef_tsumuji";
 
-extern "C" char *data_ov031_02110a88;
-extern "C" Cylinder data_ov031_02112fdc;
+static const Sphere data_ov031_02112fdc(0, FX_F32_TO_FX32(0.85f), 0, FX_F32_TO_FX32(0.8f));
 
-extern "C" void func_01ff916c(void *, unk32, unk32);
-extern "C" void func_01ff93c0(VecFx32 *, unk32);
-extern "C" void func_01ff993c(VecFx32 *, VecFx32 *, unk32);
-extern "C" fx32 func_01ffb66c(unk32, u16);
-extern "C" void func_01ffe6c4(UnkStruct_ov031_020e5d18_00 *, ActorRef, VecFx32 *, VecFx32 *, s32, VecFx32 *,
-                              UnkStruct_ov031_Items_00 *);
-extern "C" void func_0200ea38(G3d_Model *, unk32, unk32);
-extern "C" void func_0200ef9c(G3d_Model *);
+bool UnkStruct_ov031_02112ff4::vfunc_08(const UnkStruct_ov031_020f3310* param1, unk32 param2) {
+#pragma unused(param2)
+    return ((param1->mUnk_04->mUnk_24[param1->mUnk_00->mUnk_06] >> 0x1A) & 0x01) != 0x01;
+}
 
-extern "C" bool func_ov000_02080998(VecFx32 *);
+bool UnkStruct_ov031_02112ff4::vfunc_0C(RefStruct ref, UnkStruct_ov031_020e54d4* param2, const VecFx32* param3,
+                                        const VecFx32* param4) {
+#pragma unused(param3, param4)
+
+    if (((param2->mUnk_08 >> 0x1A) & 0x01) == 0x01) {
+        return false;
+    }
+
+    if (ref.moRef.unk_00_u16 == 0x1000) {
+        MapObjRef sp4 = ref.moRef;
+        Vec2bCpp sp0  = sp4.GetUnk02();
+
+        MapObject* temp_r5 = gpMapObjManager->func_01fff498(sp0);
+
+        switch (temp_r5->GetMapObjectId()) {
+            case MapObjectId_SWWN:
+                ((ActorItemTornado*) this->mUnk_04)->func_ov031_020e6340(&temp_r5->mPos, 0x32, 0x04);
+                break;
+            case MapObjectId_STNE:
+            case MapObjectId_Pot:
+                temp_r5->vfunc_1C(this->mUnk_04->mRef, 0x04, &this->mUnk_04->mVel);
+                return false;
+            default:
+                break;
+        }
+    }
+
+    return true;
+}
+
+void ActorItemTornado_17C::vfunc_00(unk32 param1, unk32 param2) {
+#pragma unused(param1, param2)
+    ActorItemTornado* pActor = (ActorItemTornado*) this->mUnk_14; //! TODO: conflicting types
+    pActor->mUnk_94.func_01ffc5a0(pActor->mUnk_1DC, pActor->mAngle, &this->mUnk_04);
+}
 
 DECL_PROFILE(ActorProfileItemTornado);
 
-Actor *ActorProfileItemTornado::Create() {
+Actor* ActorProfileItemTornado::Create() {
     return new(HeapIndex_2) ActorItemTornado();
 }
 
 ActorProfileItemTornado::ActorProfileItemTornado() :
     ActorProfile(ActorId_ItemTornado) {
-    this->mUnk_04.Init(FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.25f), FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.20f));
+    this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.25f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.20f));
 }
 
 // non-matching
 ActorItemTornado::ActorItemTornado() :
-    mUnk_94(data_027e0ce0->func_ov000_0208ed30(0x0, 0x1, data_ov031_02110a88)),
-    mUnk_F4(&this->mUnk_114, this->mUnk_94.mpModel),
-    mUnk_134(&this->mUnk_154, this->mUnk_94.mpModel),
-    mUnk_17C(NULL),
-    mUnk_1CC(0x0),
+    mUnk_94(data_027e0ce0->mUnk_1C->func_ov000_0208ed30(0x0, 0x1, data_ov031_02110a88)),
+    mUnk_F4(data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x00, 0x01, data_ov031_02110a88, 0x00), this->mUnk_94.mpModel),
+    mUnk_134(data_027e0ce0->mUnk_1C->func_ov000_0208ee94(0x00, 0x01, data_ov031_02110a88, 0x02), this->mUnk_94.mpModel),
+    mUnk_174(this),
+    mUnk_17C((LinkStateBase*) this), //! TODO: conflicting type
+    mUnk_1C0(0, 0, 0),
+    mUnk_1CC(0x00),
+    mUnk_1CE(false),
+    mUnk_1CF(false),
+    mUnk_1D0(0x00),
     mUnk_1D1(this->mUnk_94.func_ov000_02057ee0()->numMat),
-    mUnk_1D2(0x4),
-    mUnk_1D4(0x2),
-    mUnk_1D6(0x4),
-    mUnk_1D8(0x0),
-    mUnk_1DC(0x0) {
-    this->mUnk_94.func_ov000_02057c98(&this->mUnk_F4);
-    this->mUnk_94.func_ov000_02057c98(&this->mUnk_134);
+    mUnk_1D2(0x04),
+    mUnk_1D4(0x02),
+    mUnk_1D6(0x04),
+    mUnk_1D8(0x00),
+    mUnk_1DC(FX_F32_TO_FX32(0.0f)) {
+    this->mUnk_94.func_ov000_02057c98(&this->mUnk_F4.mUnk_00);
+    this->mUnk_94.func_ov000_02057c98(&this->mUnk_134.mUnk_00);
 
-    this->mUnk_52 = 0xFFFF;
-    this->mState  = ActorItemTornadoState_0;
-    this->mUnk_50 = 0x0;
+    this->mState = ActorItemTornadoState_Starting;
+    this->mTimer.Reset();
 }
 
-bool ActorItemTornado::vfunc_18(unk32 param1) {
-    u16 tmp = (u16) this->mAngle;
+bool ActorItemTornado::Init(unk32 param1) {
+#pragma unused(param1)
+    u16 tmp = (u16) this->mAngle.angle_u;
 
     this->mUnk_44 = 0x1F;
 
-    this->mUnk_34          = &data_ov031_02112fdc;
+    this->mUnk_34          = (Sphere*) &data_ov031_02112fdc;
     this->mUnk_194.mUnk_04 = this->mRef;
 
-    this->mUnk_194.mUnk_0C.Init(this->mPos.x, this->mPos.y + FLOAT_TO_FX32(0.85f), this->mPos.z, FLOAT_TO_FX32(0.8f));
+    this->mUnk_194.mUnk_0C.Init(this->mPos.x, this->mPos.y + FX_F32_TO_FX32(0.85f), this->mPos.z, FX_F32_TO_FX32(0.8f));
 
-    this->mVel.x = MUL_FX32(SIN(tmp), 0x385);
-    this->mVel.z = MUL_FX32(COS(tmp), 0x385);
-    this->mVel.y = FLOAT_TO_FX32(0.0f);
+    this->mVel.x = FX_MUL(SIN(tmp), FX_F32_TO_FX32(0.22f));
+    this->mVel.z = FX_MUL(COS(tmp), FX_F32_TO_FX32(0.22f));
+    this->mVel.y = FX_F32_TO_FX32(0.0f);
 
     return true;
 }
 
 void ActorItemTornado::SetState(ActorState state) {
     switch (state) {
-        case ActorItemTornadoState_1:
-            this->mUnk_1DC = 0x1000;
+        case ActorItemTornadoState_Moving:
+            this->mUnk_1DC = FX_F32_TO_FX32(1.0f);
             data_027e0cec->func_ov000_020a00d4(this->mUnk_1E0, 0x8FD, 0x8FB, 0x8FC, &this->mPos, 0x2);
             break;
-        case ActorItemTornadoState_2:
+        case ActorItemTornadoState_Ending:
             data_027e09a8->func_ov000_02071b30(0x8D6D, &this->mPos, 0x0);
 
-            for (UnkStruct_PlayerGet_ec *ptr = this->mUnk_1E0; ptr != this->mUnk_1E0 + 0x3; ++ptr) {
+            for (UnkSystem7* ptr = this->mUnk_1E0; ptr != &this->mUnk_1E0[ARRAY_LEN(this->mUnk_1E0)]; ++ptr) {
                 ptr->func_ov000_020a0334();
             }
 
@@ -95,19 +135,17 @@ void ActorItemTornado::SetState(ActorState state) {
             break;
     }
 
-    this->mState  = state;
-    this->mUnk_52 = 0xFFFF;
-    this->mUnk_50 = 0x0;
+    this->mState = state;
+    this->mTimer.Reset();
 }
 
-// non-matching
 void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VecFx32_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mUnk_1D2 != 0x0) {
         --this->mUnk_1D2;
     }
+
     if (this->mUnk_1D4 != 0x0) {
         --this->mUnk_1D4;
     }
@@ -115,43 +153,47 @@ void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
     if (param1 == 0x0) {
         ++this->mUnk_1D8;
     }
-    this->IsTimerOut();
+
+    this->mTimer.Update();
 
     switch (this->mState) {
-        case ActorItemTornadoState_0:
+        case ActorItemTornadoState_Starting:
             data_027e09a8->func_ov000_02071d34(&this->mRef, 0x8D6C, &this->mPos, 0x0);
-            if (this->mUnk_50 < (s16) 0xA) {
+
+            if (this->mTimer.GetValue() < 10) {
                 this->mUnk_1DC += 0x199;
                 break;
             }
-            this->SetState(ActorItemTornadoState_1);
+
+            this->SetState(ActorItemTornadoState_Moving);
             break;
-        case ActorItemTornadoState_1:
+        case ActorItemTornadoState_Moving:
             data_027e09a8->func_ov000_02071d34(&this->mRef, 0x8D6C, &this->mPos, 0x0);
 
-            for (UnkStruct_PlayerGet_ec *ptr = this->mUnk_1E0; ptr != this->mUnk_1E0 + 0x3; ++ptr) {
-                UnkSystem7_UnkStruct_00 *data = ptr->mUnk_00;
-                if (data == NULL) {
-                    continue;
+            for (UnkSystem7* ptr = this->mUnk_1E0; ptr != &this->mUnk_1E0[ARRAY_LEN(this->mUnk_1E0)]; ++ptr) {
+                UnkSystem7_UnkStruct_00* data = ptr->mUnk_00;
+
+                if (data != NULL) {
+                    data->mUnk_28.x = this->mPos.x + data->mUnk_20->mUnk_00->mUnk_04.x;
+                    data->mUnk_28.y = this->mPos.y + data->mUnk_20->mUnk_00->mUnk_04.y;
+                    data->mUnk_28.z = this->mPos.z + data->mUnk_20->mUnk_00->mUnk_04.z;
                 }
-                data->mUnk_28 = this->mPos.x + data->mUnk_20->mUnk_00->mUnk_04.x;
-                data->mUnk_2C = this->mPos.y + data->mUnk_20->mUnk_00->mUnk_04.y;
-                data->mUnk_30 = this->mPos.z + data->mUnk_20->mUnk_00->mUnk_04.z;
             }
 
-            ;
             if (!data_027e0d38->func_ov031_020d9bec() &&
                 (((u16) this->mUnk_1CC == 0x0 && (u32) this->mUnk_1D8 >= 0x28U) || !this->func_ov017_020beeec(0))) {
                 this->func_ov031_020e6314(0x4);
                 break;
             }
+
             if (func_ov000_02080998(&this->mPos)) {
                 this->func_ov031_020e6314(0x4);
                 break;
             }
+
             if (this->mUnk_1CC != 0) {
                 if (this->mUnk_1CE != 0) {
-                    func_01ff993c(&this->mPos, &this->mUnk_1C0, 0x266);
+                    func_01ff993c(&this->mPos, &this->mUnk_1C0.vec, 0x266);
                     func_01ff916c(&this->mUnk_1DC, 0x1000, 0x19A);
                 }
                 --this->mUnk_1CC;
@@ -160,28 +202,32 @@ void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
                 }
             }
             break;
-        case ActorItemTornadoState_2:
-            if ((u32) this->mUnk_50 >= (u32) this->mUnk_1D6) {
-                UNSET_FLAG(this->mFlags, ActorFlag_Alive);
+        case ActorItemTornadoState_Ending:
+            if (this->mTimer.value >= this->mUnk_1D6) {
+                this->Kill();
             } else if (this->mUnk_1D6 != 0) {
                 if (this->mUnk_1CE != 0) {
-                    func_01ff993c(&this->mPos, &this->mUnk_1C0, 0x266);
+                    func_01ff993c(&this->mPos, &this->mUnk_1C0.vec, 0x266);
                 }
-                this->mUnk_1DC -= func_01ffb66c(0x1000, this->mUnk_1D6);
-                if (this->mUnk_1DC <= 0) {
-                    UNSET_FLAG(this->mFlags, ActorFlag_Alive);
+
+                this->mUnk_1DC -= FX_DivS32(0x1000, this->mUnk_1D6);
+
+                if (this->mUnk_1DC <= FX_F32_TO_FX32(0.0f)) {
+                    this->Kill();
                 }
             }
             break;
         default:
             break;
     }
-    this->mUnk_F4.func_01ffc3b4();
-    this->mUnk_134.func_01ffc3b4();
 
-    if (this->mState != ActorItemTornadoState_0 && this->mState != ActorItemTornadoState_1) {
+    this->mUnk_F4.mUnk_00.func_01ffc3b4();
+    this->mUnk_134.mUnk_00.func_01ffc3b4();
+
+    if (this->mState != ActorItemTornadoState_Starting && this->mState != ActorItemTornadoState_Moving) {
         return;
     }
+
     if (this->mUnk_1CC != 0x0) {
         return;
     }
@@ -192,89 +238,83 @@ void ActorItemTornado::func_ov031_020e5d18(unk32 param1) {
             var_r3 |= 1;
         }
         if (this->func_ov000_02098ab4(0x0, 0xA, var_r3, &this->mVel) == 0x0) {
-            VecFx32_Init(this->mPos.x, this->mPos.y + 0xD9A, this->mPos.z, &this->mUnk_194.mUnk_0C.pos);
+            VecFx32_Init(this->mPos.x, this->mPos.y + FX_F32_TO_FX32(0.85f), this->mPos.z, &this->mUnk_194.mUnk_0C.center);
             data_027e09c0->func_ov000_0207e58c(this->mRef, 0x4, 0x0, &this->mUnk_194);
         }
     }
+
     unk32 var_r0;
+
     if (this->mUnk_1D4 != 0) {
         var_r0 = 0x0;
     } else {
         UnkStruct_ov031_020e5d18_00 var_sp0C;
-        var_sp0C.mUnk_00 = NULL;
-        func_01ffe6c4(&var_sp0C, this->mRef, &this->mPos, &this->mPrevPos, (s32) (s16) this->mUnk_44, &this->mPos,
-                      &this->mUnk_174);
-        Actor *actor  = var_sp0C.mUnk_00;
-        unk32 temp_r5 = actor->func_ov000_0207df88(this->mUnk_30, 4);
-        var_r0        = temp_r5 | actor->func_ov000_0207e294(this->mUnk_30);
+        var_sp0C.mUnk_00.Reset();
+        var_sp0C.func_01ffe6c4(this->mRef, &this->mPos, &this->mPrevPos, this->mUnk_44, &this->mPos, &this->mUnk_174);
+
+        unk32 temp_r5 = Actor::func_ov000_0207df88(&var_sp0C, this->mUnk_30, 4);
+        var_r0        = temp_r5 | Actor::func_ov000_0207e294(&var_sp0C, this->mUnk_30);
         this->mUnk_46 = var_r0;
     }
+
     if (var_r0 == 0x0) {
         return;
     }
+
     if (this->mUnk_1CC == 0x0) {
-        this->mVel.x   = FLOAT_TO_FX32(0.0f);
-        this->mVel.y   = FLOAT_TO_FX32(0.0f);
-        this->mVel.z   = FLOAT_TO_FX32(0.0f);
+        this->mVel.x   = FX_F32_TO_FX32(0.0f);
+        this->mVel.y   = FX_F32_TO_FX32(0.0f);
+        this->mVel.z   = FX_F32_TO_FX32(0.0f);
         this->mUnk_1CC = 0x1;
     }
 }
-void ActorItemTornado::vfunc_20() {
+void ActorItemTornado::Update() {
     this->func_ov031_020e5d18(0x0);
 }
 
 void ActorItemTornado::vfunc_24() {
-    if (!this->mUnk_1CE && this->mState != ActorItemTornadoState_2 &&
-        (this->mVel.x != FLOAT_TO_FX32(0.0f) || this->mVel.y != FLOAT_TO_FX32(0.0f) || this->mVel.z != FLOAT_TO_FX32(0.0f))) {
+    if (!this->mUnk_1CE && this->mState != ActorItemTornadoState_Ending &&
+        (this->mVel.x != FX_F32_TO_FX32(0.0f) || this->mVel.y != FX_F32_TO_FX32(0.0f) ||
+         this->mVel.z != FX_F32_TO_FX32(0.0f))) {
         return;
     }
     this->func_ov031_020e5d18(0x1);
 }
 
-// non-matching
 void ActorItemTornado::vfunc_2C(unk32 param1) {
-    if (this->mUnk_1DC <= 0x0) {
+    if (this->mUnk_1DC <= FX_F32_TO_FX32(0.0f)) {
         return;
     }
-    if (this->mState != ActorItemTornadoState_0 && !this->func_01fff5d0(param1, 0x0)) {
+
+    if (this->mState != ActorItemTornadoState_Starting && !this->func_01fff5d0(param1, 0x0)) {
         return;
     }
-    unk32 var_r0 = this->mUnk_1DC;
-    unk32 var_r1;
-    if (var_r0 == FLOAT_TO_FX32(1.0f)) {
-        var_r1 = 0x1F;
-    } else {
-        var_r0 = var_r0 * 0x1F + FLOAT_TO_FX32(0.5f);
-        var_r1 = var_r0 >> 0xC;
-        if (var_r1 > 0x1F) {
-            var_r1 = 0x1F;
-        } else if (var_r1 < 0) {
-            var_r1 = 0;
-        }
-    }
+
+    unk32 var_r1 = this->mUnk_1DC == FX_F32_TO_FX32(1.0f) ? 0x1F : CLAMP(ROUND_FX32(this->mUnk_1DC * 0x1F), 0, 0x1F);
+
     if (var_r1 <= 0) {
         return;
     }
 
-    G3d_Model *model = this->mUnk_94.mpModel;
-    func_0200ef9c(model);
+    u32 var_r7;
+    G3d_Model* var_r8 = this->mUnk_94.mpModel;
+    func_0200ef9c(var_r8, var_r1);
 
-    if (this->mUnk_1D1 >= 0x0) {
-        for (unk32 index = 0x0; index < (u32) this->mUnk_1D1; ++index) {
-            func_0200ea38(model, index, data_ov000_020b4ec4.func_01ffc768(0x4));
-        }
+    for (var_r7 = 0x0; var_r7 < this->mUnk_1D1; ++var_r7) {
+        func_0200ea38(var_r8, var_r7, data_ov000_020b4ec4.func_01ffc768(0x4));
     }
 
     VecFx32 vec = this->mPos;
 
-    if (this->mState == ActorItemTornadoState_0) {
-        vec.y += (((FLOAT_TO_FX32(1.0f) - this->mUnk_1DC) << 0xC) + FLOAT_TO_FX32(0.5f)) >> 0xC;
+    if (this->mState == ActorItemTornadoState_Starting) {
+        vec.y += ROUND_FX32((fx32) (FX_F32_TO_FX32(1.0f) - this->mUnk_1DC) * FX_F32_TO_FX32(1.0f));
     }
+
     data_027e0958->func_ov000_02058fc4(&this->mUnk_17C, &vec);
 }
 
 bool ActorItemTornado::func_ov031_020e62c0() {
-    if (this->mState != ActorItemTornadoState_2 && !this->mUnk_1CF) {
+    if (this->mState != ActorItemTornadoState_Ending && !this->mUnk_1CF) {
         this->mUnk_1CF = true;
         if (VecFx32_TryNormalize(&this->mVel)) {
             func_01ff93c0(&this->mVel, 0x400);
@@ -285,31 +325,29 @@ bool ActorItemTornado::func_ov031_020e62c0() {
 }
 
 bool ActorItemTornado::func_ov031_020e6314(u16 param1) {
-    if (this->mState == ActorItemTornadoState_2) {
+    if (this->mState == ActorItemTornadoState_Ending) {
         return false;
     }
     this->mUnk_1D6 = param1;
-    this->SetState(ActorItemTornadoState_2);
+    this->SetState(ActorItemTornadoState_Ending);
     return true;
 }
 
-// non-matching
-bool ActorItemTornado::func_ov031_020e6340(VecFx32 *param1, unk16 param2, unk16 param3) {
-    if (this->mState == ActorItemTornadoState_2) {
+bool ActorItemTornado::func_ov031_020e6340(const VecFx32* param1, unk16 param2, unk16 param3) {
+    if (this->mState == ActorItemTornadoState_Ending) {
         return false;
     }
 
-    VecFx32_Init(param1->x, param1->y, param1->z, &this->mUnk_1C0);
+    VecFx32_Copy(param1, &this->mUnk_1C0.vec);
     this->mUnk_1CC = param2;
     this->mUnk_1D6 = param3;
     this->mUnk_1CE = true;
-    VecFx32_Init(FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.0f), &this->mVel);
-
+    VecFx32_Reset(&this->mVel);
     return true;
 }
 
 bool ActorItemTornado::func_ov031_020e6398() {
-    if (this->mState == ActorItemTornadoState_1) {
+    if (this->mState == ActorItemTornadoState_Moving) {
         if (VecFx32_TryNormalize(&this->mVel)) {
             func_01ff93c0(&this->mVel, -0x266);
         }

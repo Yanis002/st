@@ -1,9 +1,9 @@
+#include "Course/CourseManager.hpp"
 #include "Cutscene/Cutscene.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_027e0998.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_ov024_020d86a0.hpp"
 #include "Unknown/UnkStruct_ov026_02138d10.hpp"
 
@@ -21,13 +21,13 @@ UnkStruct_027e0998::~UnkStruct_027e0998() {
 
 UnkStruct_027e0998::UnkStruct_027e0998() {}
 
-UnkStruct_027e0998 *UnkStruct_027e0998::Create() {
+UnkStruct_027e0998* UnkStruct_027e0998::Create() {
     return new(HeapIndex_1) UnkStruct_027e0998();
 }
 
-bool UnkStruct_027e0998::vfunc_00(VecFx32 *pPos, Vec2s *param2, u16 *param3) {
+bool UnkStruct_027e0998::vfunc_00(VecFx32* pPos, Vec2s* param2, RefStruct* param3) {
     if (data_027e09a4->IsCutscene()) {
-        CutsceneParamsEntry *pEntry = Cutscene_GetParamEntry(data_027e09a4->CurrentCSIndex());
+        CutsceneParamsEntry* pEntry = Cutscene_GetParamEntry(data_027e09a4->CurrentCSIndex());
 
         if (pEntry->mUnk_18 == 1) {
             return false;
@@ -51,14 +51,14 @@ bool UnkStruct_027e0998::vfunc_00(VecFx32 *pPos, Vec2s *param2, u16 *param3) {
             return this->func_ov024_020c727c(param2, param3);
         case 4:
             if (data_027e09a4->IsTrain()) {
-                u32 value = *(u32 *) param3;
+                u32 value = param3->Get32();
 
                 // position? param3 could be a Vec2us
                 u16 stack[4];
                 stack[2] = 0x200;
                 stack[3] = 0x000;
 
-                if (*(u32 *) &stack[2] != value) {
+                if (*(u32*) &stack[2] != value) {
                     return false;
                 }
 
@@ -70,21 +70,15 @@ bool UnkStruct_027e0998::vfunc_00(VecFx32 *pPos, Vec2s *param2, u16 *param3) {
             break;
     }
 
-    if (data_027e0cd8->func_ov000_02082124()) {
-        bool var_r2 = true;
-
-        if (*param3 != 0x100 && *param3 != 0x101) {
-            var_r2 = false;
-        }
-
-        if (!var_r2) {
+    if (gpCourseManager->func_ov000_02082124()) {
+        if (!param3->acRef.UnkCheck1()) {
             return false;
         }
 
         VecFx32 pos;
-        pos.x = data_027e0cd8->mUnk_24.x;
-        pos.y = data_027e0cd8->mUnk_24.y;
-        pos.z = data_027e0cd8->mUnk_24.z;
+        pos.x = gpCourseManager->mUnk_24.x;
+        pos.y = gpCourseManager->mUnk_24.y;
+        pos.z = gpCourseManager->mUnk_24.z;
         return this->UnkStruct_027e0998_Base::vfunc_00(&pos, param2, param3);
     }
 
@@ -101,7 +95,7 @@ bool UnkStruct_027e0998::func_ov024_020c716c() {
     return false;
 }
 
-bool UnkStruct_027e0998::func_ov024_020c7214(VecFx32 *pPos, Vec2s *param2, u16 *param3) {
+bool UnkStruct_027e0998::func_ov024_020c7214(VecFx32* pPos, Vec2s* param2, RefStruct* param3) {
     bool temp_r4 = this->UnkStruct_027e0998_Base::vfunc_00(pPos, param2, param3);
 
     if (data_027e09a4->IsTrain()) {
@@ -115,14 +109,8 @@ bool UnkStruct_027e0998::func_ov024_020c7214(VecFx32 *pPos, Vec2s *param2, u16 *
     return temp_r4;
 }
 
-bool UnkStruct_027e0998::func_ov024_020c727c(Vec2s *param1, u16 *param2) {
-    bool var_r2 = true;
-
-    if (*param2 != 0x100 && *param2 != 0x101) {
-        var_r2 = false;
-    }
-
-    if (!var_r2) {
+bool UnkStruct_027e0998::func_ov024_020c727c(Vec2s* param1, RefStruct* param2) {
+    if (!param2->acRef.UnkCheck1()) {
         return false;
     }
 
@@ -136,7 +124,7 @@ bool UnkStruct_027e0998::func_ov024_020c727c(Vec2s *param1, u16 *param2) {
 }
 
 bool UnkStruct_027e0998::func_ov024_020c7300(unk32 param1) {
-    UnkStruct_0204a088 *ptr = data_0204a088;
+    UnkStruct_0204a088* ptr = data_0204a088;
 
     unk32 unk_00;
     unk32 unk_04;

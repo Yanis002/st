@@ -1,16 +1,15 @@
 #include "Actor/ActorUnkOBPC.hpp"
 #include "Actor/ActorManager.hpp"
+#include "Course/CourseManager.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
+#include "Unknown/UnkStruct_ov000_020b3000.hpp"
 #include "Unknown/UnkStruct_ov000_020b504c.hpp"
-
-extern unk32 data_ov000_020b3000;
 
 DECL_PROFILE(ActorProfileUnkOBPC);
 
-Actor *ActorProfileUnkOBPC::Create() {
+Actor* ActorProfileUnkOBPC::Create() {
     return new(HeapIndex_2) ActorUnkOBPC();
 }
 
@@ -22,7 +21,7 @@ ActorUnkOBPC::ActorUnkOBPC() :
     mUnk_98(0),
     mUnk_9C(0) {}
 
-bool ActorUnkOBPC::vfunc_18(unk32 param1) {
+bool ActorUnkOBPC::Init(unk32 param1) {
     this->mUnk_94 = this->mUnk_5C.mParams[1];
     this->mUnk_98 = this->mUnk_5C.mParams[3];
 
@@ -43,7 +42,7 @@ bool ActorUnkOBPC::func_ov024_020d6f74(void) {
     return false;
 }
 
-void ActorUnkOBPC::vfunc_20(void) {
+void ActorUnkOBPC::Update(void) {
     switch (this->mState) {
         case 0:
             if (this->func_ov024_020d7154()) {
@@ -69,7 +68,7 @@ void ActorUnkOBPC::vfunc_20(void) {
 }
 
 void ActorUnkOBPC::vfunc_24(void) {
-    this->vfunc_20();
+    this->Update();
 }
 
 void ActorUnkOBPC::SetState(ActorState state, int param2) {
@@ -117,9 +116,9 @@ void ActorUnkOBPC::SetState(ActorState state, int param2) {
 }
 
 bool ActorUnkOBPC::func_ov024_020d7154(void) {
-    u8 temp_r4                          = this->mUnk_5C.mParams[0];
-    UnkStruct_027e0cd8_0C_Base *temp_r5 = data_027e0cd8->mUnk_0C;
-    ActorManager *pActorMgr;
+    u8 temp_r4              = this->mUnk_5C.mParams[0];
+    MapManagerBase* temp_r5 = gpCourseManager->mpMapMgr;
+    ActorManager* pActorMgr;
     VecFx32 sp10;
 
     switch (this->mUnk_94) {
@@ -127,20 +126,13 @@ bool ActorUnkOBPC::func_ov024_020d7154(void) {
             if (data_027e09a4->IsTrain()) {
                 VecFx32_Copy(&data_027e0ce0->mUnk_38->mPos, &sp10);
             } else {
-                VecFx32_Copy(data_027e0ce0->func_01fff148(0), &sp10);
+                VecFx32_Copy(data_027e0ce0->func_01fff148(PlayerType_Link), &sp10);
             }
             break;
         case 2: {
-            struct {
-                void *ptr;
-                unk32 actorId;
-            } sp8;
-
-            sp8.ptr     = &data_ov000_020b3000;
-            sp8.actorId = ActorId_KEYB;
-            pActorMgr   = gpActorManager;
-
-            Actor **ppActor = pActorMgr->func_01fff350(&sp8, pActorMgr->mActorTable);
+            pActorMgr = gpActorManager;
+            UnkStruct_ov000_020b3000 sp8(ActorId_KEYB);
+            Actor** ppActor = pActorMgr->func_01fff350(&sp8, pActorMgr->mActorTable);
 
             if (ppActor == pActorMgr->mUnk_08) {
                 return false;
@@ -150,16 +142,9 @@ bool ActorUnkOBPC::func_ov024_020d7154(void) {
             break;
         }
         default: {
-            struct {
-                void *ptr;
-                unk32 actorId;
-            } sp0;
-
-            sp0.ptr     = &data_ov000_020b3000;
-            sp0.actorId = ActorId_KEYT;
-            pActorMgr   = gpActorManager;
-
-            Actor **ppActor = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
+            pActorMgr = gpActorManager;
+            UnkStruct_ov000_020b3000 sp0(ActorId_KEYT);
+            Actor** ppActor = pActorMgr->func_01fff350(&sp0, pActorMgr->mActorTable);
 
             if (ppActor == pActorMgr->mUnk_08) {
                 return false;

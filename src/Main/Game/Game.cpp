@@ -1,4 +1,5 @@
 #include "Game/Game.hpp"
+#include "CommonFuncs.hpp"
 #include "System/OverlayManager.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_02049b74.hpp"
@@ -7,19 +8,14 @@
 #include "Unknown/UnkStruct_0204e64c.hpp"
 #include "Unknown/UnkStruct_027e0208.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
+#include "nitro/gx/enums.h"
 #include "versions.h"
 
 #include <nitro/card.h>
 #include <nitro/os.h>
 #include <nitro/reg.h>
 
-extern "C" void func_020196fc();
-extern "C" void FlushGfxQueue();
-extern "C" void func_020132c8();
-extern "C" void func_020132dc();
-extern "C" void func_02013354();
-extern "C" void func_0201328c();
-extern Mat3p gGeomMatrix;
+extern MtxFx33 gGeomMatrix;
 
 void Game::func_02013370(unk32 param1) {
     data_0204a110.func_02018c78(param1);
@@ -36,7 +32,7 @@ void Game::Run() {
 
             {
                 UnkDataStruct2 local_28(sizeof(GameSaveSlot));
-                this->mpSaveSlot = (GameSaveSlot *) local_28.unk_00;
+                this->mpSaveSlot = (GameSaveSlot*) local_28.unk_00;
 
                 if (this->mpCurrentGameMode != NULL) {
                     delete this->mpCurrentGameMode;
@@ -62,8 +58,8 @@ void Game::Run() {
                 this->mUnk_08 = NULL;
             }
 
-            if (CARD_func_0033()) {
-                CARD_func_0034();
+            if (CARD_IsPulledOut()) {
+                CARD_TerminateForPulledOut();
             }
 
             data_02049bd4.func_02014d98();
@@ -83,7 +79,7 @@ void Game::Run() {
             data_0204e64c.func_020201c4(1);
             data_0204a110.func_02019350();
 
-            if (data_0204a110.func_02019514() == 0 && data_0204e64c.mUnk_00.mUnk_0B == 0) {
+            if (!data_0204a110.func_02019514() && data_0204e64c.mUnk_00.mUnk_0B == 0) {
                 this->mpCurrentGameMode->vfunc_0C();
             }
 
@@ -95,18 +91,18 @@ void Game::Run() {
             data_027e0208.mUnk_0E4 = 0;
             data_027e0208.mUnk_0E8 = 0;
 
-            Mat3p_InitIdentity(&gGeomMatrix);
+            MtxFx33_InitIdentity(&gGeomMatrix);
             data_027e0208.mUnk_0FC = 0;
-            FlushGfxQueue();
+            NNS_G3dGeFlushBuffer();
             this->mpCurrentGameMode->vfunc_18();
             data_0204a110.func_020194dc();
 
-            if (data_0204a110.func_02019514() == 0) {
+            if (!data_0204a110.func_02019514()) {
                 this->mpCurrentGameMode->vfunc_10();
             }
 
 #if IS_JP
-            FlushGfxQueue();
+            NNS_G3dGeFlushBuffer();
 #endif
 
             if (data_0204e64c.mUnk_00.mUnk_0B == 0) {
@@ -114,7 +110,7 @@ void Game::Run() {
             }
 
             this->mpCurrentGameMode->vfunc_1C();
-            FlushGfxQueue();
+            NNS_G3dGeFlushBuffer();
             data_0204a110.func_02019454();
             this->mpCurrentGameMode->vfunc_20();
 
@@ -124,18 +120,21 @@ void Game::Run() {
             }
         }
 
+        (void) ((f32) REG_FRAME_COUNTER); // fixes regalloc
         if (this->mFrameCounter + data_0204a110.mUnk_004 - (s32) REG_FRAME_COUNTER > 1) {
             func_0201328c();
         }
 
+        (void) ((f32) REG_FRAME_COUNTER);
         while (this->mFrameCounter + data_0204a110.mUnk_004 - (s32) REG_FRAME_COUNTER > 1) {
+            (void) ((f32) REG_FRAME_COUNTER);
             func_020132c8();
         }
 
         {
-            int enabled = OS_DisableInterrupts_Irq();
-            this->mUnk_1C.func_02013e18((void *) func_020132dc, 0);
-            REG_GFX_FIFO_SWAP_BUFFERS = 3;
+            int enabled = OS_DisableInterrupts();
+            this->mUnk_1C.func_02013e18((void*) func_020132dc, 0);
+            G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_1);
             OS_RestoreInterrupts(enabled);
         }
 
@@ -143,7 +142,7 @@ void Game::Run() {
 
         if (this->mUnk_18 != NULL) {
             while (this->mUnk_18() != 0) {
-                while (this->mUnk_1C.func_02013e18((void *) func_02013354, 0) == 0) {
+                while (this->mUnk_1C.func_02013e18((void*) func_02013354, 0) == 0) {
                 }
 
                 func_020132c8();

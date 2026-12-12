@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "FileSelect/FileSelect.hpp"
 #include "Game/Game.hpp"
 #include "Game/GameModeFileSelect.hpp"
@@ -9,10 +10,6 @@
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
 
 #include <nitro/g2.h>
-
-extern "C" {
-void func_ov000_02062e44(void *param1, void *param2);
-};
 
 class UnkStruct_ov019_020d24c0 {
 public:
@@ -41,81 +38,81 @@ UnkStruct_ov019_020d1e4c UnkStruct_ov019_020d1e70::data_ov019_020d1e4c = {
 };
 
 static PTMF<FileSelectMain> data_ov019_020d1f94[FileSelectState_Max] = {
-    FileSelectMain::func_ov019_020c8290, // FileSelectState_Unk_00
-    FileSelectMain::func_ov019_020c82c4, // FileSelectState_Init
-    FileSelectMain::func_ov019_020c8454, // FileSelectState_SlotSelectIdle
-    FileSelectMain::func_ov019_020c8aac, // FileSelectState_SlotSelectToFileManager
-    FileSelectMain::func_ov019_020c8ad8, // FileSelectState_FileManagerFromSlotSelect
-    FileSelectMain::func_ov019_020c8b10, // FileSelectState_FileManagerToSlotSelect
-    FileSelectMain::func_ov019_020c8b48, // FileSelectState_SlotSelectFromFileManager
-    FileSelectMain::func_ov019_020c8b74, // FileSelectState_FileManagerIdle
-    FileSelectMain::func_ov019_020c9b28, // FileSelectState_FileManagerToChooseMode
-    FileSelectMain::func_ov019_020c9b70, // FileSelectState_ChooseModeFromFileManager
-    FileSelectMain::func_ov019_020c9bcc, // FileSelectState_ChooseModeToFileManager
-    FileSelectMain::func_ov019_020c9c18, // FileSelectState_FileManagerFromChooseMode
-    FileSelectMain::func_ov019_020c9c70, // FileSelectState_ChooseModeIdle
-    FileSelectMain::func_ov019_020c9d88, // FileSelectState_ChooseModeToEnterGameMode
-    FileSelectMain::func_ov019_020c9e08, // FileSelectState_EnterGameMode
-    FileSelectMain::func_ov019_020ca80c, // FileSelectState_SlotSelectToNewFile
-    FileSelectMain::func_ov019_020ca844, // FileSelectState_NewFileToSlotSelect
-    FileSelectMain::func_ov019_020ca87c, // FileSelectState_FileManagerToCopyErase
-    FileSelectMain::func_ov019_020ca8b4, // FileSelectState_CopyEraseFromFileManager
-    FileSelectMain::func_ov019_020cb180, // FileSelectState_ChooseModeToContactMode
-    FileSelectMain::func_ov019_020cb1dc, // FileSelectState_OptionsToChooseMode
-    FileSelectMain::func_ov019_020c80f4, // FileSelectState_NewFileFromSlotSelect
-    FileSelectMain::func_ov019_020c80f4, // FileSelectState_OptionsFromChooseMode
+    &FileSelectMain::func_ov019_020c8290, // FileSelectState_Unk_00
+    &FileSelectMain::func_ov019_020c82c4, // FileSelectState_Init
+    &FileSelectMain::func_ov019_020c8454, // FileSelectState_SlotSelectIdle
+    &FileSelectMain::func_ov019_020c8aac, // FileSelectState_SlotSelectToFileManager
+    &FileSelectMain::func_ov019_020c8ad8, // FileSelectState_FileManagerFromSlotSelect
+    &FileSelectMain::func_ov019_020c8b10, // FileSelectState_FileManagerToSlotSelect
+    &FileSelectMain::func_ov019_020c8b48, // FileSelectState_SlotSelectFromFileManager
+    &FileSelectMain::func_ov019_020c8b74, // FileSelectState_FileManagerIdle
+    &FileSelectMain::func_ov019_020c9b28, // FileSelectState_FileManagerToChooseMode
+    &FileSelectMain::func_ov019_020c9b70, // FileSelectState_ChooseModeFromFileManager
+    &FileSelectMain::func_ov019_020c9bcc, // FileSelectState_ChooseModeToFileManager
+    &FileSelectMain::func_ov019_020c9c18, // FileSelectState_FileManagerFromChooseMode
+    &FileSelectMain::func_ov019_020c9c70, // FileSelectState_ChooseModeIdle
+    &FileSelectMain::func_ov019_020c9d88, // FileSelectState_ChooseModeToEnterGameMode
+    &FileSelectMain::func_ov019_020c9e08, // FileSelectState_EnterGameMode
+    &FileSelectMain::func_ov019_020ca80c, // FileSelectState_SlotSelectToNewFile
+    &FileSelectMain::func_ov019_020ca844, // FileSelectState_NewFileToSlotSelect
+    &FileSelectMain::func_ov019_020ca87c, // FileSelectState_FileManagerToCopyErase
+    &FileSelectMain::func_ov019_020ca8b4, // FileSelectState_CopyEraseFromFileManager
+    &FileSelectMain::func_ov019_020cb180, // FileSelectState_ChooseModeToContactMode
+    &FileSelectMain::func_ov019_020cb1dc, // FileSelectState_OptionsToChooseMode
+    &FileSelectMain::func_ov019_020c80f4, // FileSelectState_NewFileFromSlotSelect
+    &FileSelectMain::func_ov019_020c80f4, // FileSelectState_OptionsFromChooseMode
 };
 
 static PTMF<FileSelectMain> data_ov019_020d204c[FileSelectState_Max] = {
-    FileSelectMain::func_ov019_020cb26c, // FileSelectState_Unk_00
-    FileSelectMain::func_ov019_020cb4bc, // FileSelectState_Init
-    FileSelectMain::func_ov019_020cb4c8, // FileSelectState_SlotSelectIdle
-    FileSelectMain::func_ov019_020cb4d4, // FileSelectState_SlotSelectToFileManager
-    FileSelectMain::func_ov019_020cb4e0, // FileSelectState_FileManagerFromSlotSelect
-    FileSelectMain::func_ov019_020cb4ec, // FileSelectState_FileManagerToSlotSelect
-    FileSelectMain::func_ov019_020cb4f8, // FileSelectState_SlotSelectFromFileManager
-    FileSelectMain::func_ov019_020cb504, // FileSelectState_FileManagerIdle
-    FileSelectMain::func_ov019_020cb510, // FileSelectState_FileManagerToChooseMode
-    FileSelectMain::func_ov019_020cb51c, // FileSelectState_ChooseModeFromFileManager
-    FileSelectMain::func_ov019_020cb528, // FileSelectState_ChooseModeToFileManager
-    FileSelectMain::func_ov019_020cb534, // FileSelectState_FileManagerFromChooseMode
-    FileSelectMain::func_ov019_020cb540, // FileSelectState_ChooseModeIdle
-    FileSelectMain::func_ov019_020cb54c, // FileSelectState_ChooseModeToEnterGameMode
-    FileSelectMain::func_ov019_020cb558, // FileSelectState_EnterGameMode
-    FileSelectMain::func_ov019_020cb564, // FileSelectState_SlotSelectToNewFile
-    FileSelectMain::func_ov019_020cb570, // FileSelectState_NewFileToSlotSelect
-    FileSelectMain::func_ov019_020cb57c, // FileSelectState_FileManagerToCopyErase
-    FileSelectMain::func_ov019_020cb588, // FileSelectState_CopyEraseFromFileManager
-    FileSelectMain::func_ov019_020cb5b0, // FileSelectState_ChooseModeToContactMode
-    FileSelectMain::func_ov019_020cb5bc, // FileSelectState_OptionsToChooseMode
-    FileSelectMain::func_ov019_020cb268, // FileSelectState_NewFileFromSlotSelect
-    FileSelectMain::func_ov019_020cb268, // FileSelectState_OptionsFromChooseMode
+    &FileSelectMain::func_ov019_020cb26c, // FileSelectState_Unk_00
+    &FileSelectMain::func_ov019_020cb4bc, // FileSelectState_Init
+    &FileSelectMain::func_ov019_020cb4c8, // FileSelectState_SlotSelectIdle
+    &FileSelectMain::func_ov019_020cb4d4, // FileSelectState_SlotSelectToFileManager
+    &FileSelectMain::func_ov019_020cb4e0, // FileSelectState_FileManagerFromSlotSelect
+    &FileSelectMain::func_ov019_020cb4ec, // FileSelectState_FileManagerToSlotSelect
+    &FileSelectMain::func_ov019_020cb4f8, // FileSelectState_SlotSelectFromFileManager
+    &FileSelectMain::func_ov019_020cb504, // FileSelectState_FileManagerIdle
+    &FileSelectMain::func_ov019_020cb510, // FileSelectState_FileManagerToChooseMode
+    &FileSelectMain::func_ov019_020cb51c, // FileSelectState_ChooseModeFromFileManager
+    &FileSelectMain::func_ov019_020cb528, // FileSelectState_ChooseModeToFileManager
+    &FileSelectMain::func_ov019_020cb534, // FileSelectState_FileManagerFromChooseMode
+    &FileSelectMain::func_ov019_020cb540, // FileSelectState_ChooseModeIdle
+    &FileSelectMain::func_ov019_020cb54c, // FileSelectState_ChooseModeToEnterGameMode
+    &FileSelectMain::func_ov019_020cb558, // FileSelectState_EnterGameMode
+    &FileSelectMain::func_ov019_020cb564, // FileSelectState_SlotSelectToNewFile
+    &FileSelectMain::func_ov019_020cb570, // FileSelectState_NewFileToSlotSelect
+    &FileSelectMain::func_ov019_020cb57c, // FileSelectState_FileManagerToCopyErase
+    &FileSelectMain::func_ov019_020cb588, // FileSelectState_CopyEraseFromFileManager
+    &FileSelectMain::func_ov019_020cb5b0, // FileSelectState_ChooseModeToContactMode
+    &FileSelectMain::func_ov019_020cb5bc, // FileSelectState_OptionsToChooseMode
+    &FileSelectMain::func_ov019_020cb268, // FileSelectState_NewFileFromSlotSelect
+    &FileSelectMain::func_ov019_020cb268, // FileSelectState_OptionsFromChooseMode
 };
 
 static PTMF<FileSelectMain> data_ov019_020d1edc[FileSelectState_Max] = {
-    FileSelectMain::func_ov019_020c6d0c, // FileSelectState_Unk_00
-    FileSelectMain::func_ov019_020c6d48, // FileSelectState_Init
-    FileSelectMain::func_ov019_020c6e14, // FileSelectState_SlotSelectIdle
-    FileSelectMain::func_ov019_020c717c, // FileSelectState_SlotSelectToFileManager
-    FileSelectMain::func_ov019_020c71f0, // FileSelectState_FileManagerFromSlotSelect
-    FileSelectMain::func_ov019_020c7210, // FileSelectState_FileManagerToSlotSelect
-    FileSelectMain::func_ov019_020c71d0, // FileSelectState_SlotSelectFromFileManager
-    FileSelectMain::func_ov019_020c7274, // FileSelectState_FileManagerIdle
-    FileSelectMain::func_ov019_020c7768, // FileSelectState_FileManagerToChooseMode
-    FileSelectMain::func_ov019_020c77b8, // FileSelectState_ChooseModeFromFileManager
-    FileSelectMain::func_ov019_020c7804, // FileSelectState_ChooseModeToFileManager
-    FileSelectMain::func_ov019_020c7858, // FileSelectState_FileManagerFromChooseMode
-    FileSelectMain::func_ov019_020c7878, // FileSelectState_ChooseModeIdle
-    FileSelectMain::func_ov019_020c78ac, // FileSelectState_ChooseModeToEnterGameMode
-    FileSelectMain::func_ov019_020c7910, // FileSelectState_EnterGameMode
-    FileSelectMain::func_ov019_020c7c3c, // FileSelectState_SlotSelectToNewFile
-    FileSelectMain::func_ov019_020c7c48, // FileSelectState_NewFileToSlotSelect
-    FileSelectMain::func_ov019_020c7c70, // FileSelectState_FileManagerToCopyErase
-    FileSelectMain::func_ov019_020c7d3c, // FileSelectState_CopyEraseFromFileManager
-    FileSelectMain::func_ov019_020c80dc, // FileSelectState_ChooseModeToContactMode
-    FileSelectMain::func_ov019_020c80e8, // FileSelectState_OptionsToChooseMode
-    FileSelectMain::func_ov019_020c6d08, // FileSelectState_NewFileFromSlotSelect
-    FileSelectMain::func_ov019_020c6d08, // FileSelectState_OptionsFromChooseMode
+    &FileSelectMain::func_ov019_020c6d0c, // FileSelectState_Unk_00
+    &FileSelectMain::func_ov019_020c6d48, // FileSelectState_Init
+    &FileSelectMain::func_ov019_020c6e14, // FileSelectState_SlotSelectIdle
+    &FileSelectMain::func_ov019_020c717c, // FileSelectState_SlotSelectToFileManager
+    &FileSelectMain::func_ov019_020c71f0, // FileSelectState_FileManagerFromSlotSelect
+    &FileSelectMain::func_ov019_020c7210, // FileSelectState_FileManagerToSlotSelect
+    &FileSelectMain::func_ov019_020c71d0, // FileSelectState_SlotSelectFromFileManager
+    &FileSelectMain::func_ov019_020c7274, // FileSelectState_FileManagerIdle
+    &FileSelectMain::func_ov019_020c7768, // FileSelectState_FileManagerToChooseMode
+    &FileSelectMain::func_ov019_020c77b8, // FileSelectState_ChooseModeFromFileManager
+    &FileSelectMain::func_ov019_020c7804, // FileSelectState_ChooseModeToFileManager
+    &FileSelectMain::func_ov019_020c7858, // FileSelectState_FileManagerFromChooseMode
+    &FileSelectMain::func_ov019_020c7878, // FileSelectState_ChooseModeIdle
+    &FileSelectMain::func_ov019_020c78ac, // FileSelectState_ChooseModeToEnterGameMode
+    &FileSelectMain::func_ov019_020c7910, // FileSelectState_EnterGameMode
+    &FileSelectMain::func_ov019_020c7c3c, // FileSelectState_SlotSelectToNewFile
+    &FileSelectMain::func_ov019_020c7c48, // FileSelectState_NewFileToSlotSelect
+    &FileSelectMain::func_ov019_020c7c70, // FileSelectState_FileManagerToCopyErase
+    &FileSelectMain::func_ov019_020c7d3c, // FileSelectState_CopyEraseFromFileManager
+    &FileSelectMain::func_ov019_020c80dc, // FileSelectState_ChooseModeToContactMode
+    &FileSelectMain::func_ov019_020c80e8, // FileSelectState_OptionsToChooseMode
+    &FileSelectMain::func_ov019_020c6d08, // FileSelectState_NewFileFromSlotSelect
+    &FileSelectMain::func_ov019_020c6d08, // FileSelectState_OptionsFromChooseMode
 };
 
 const unk32 data_ov019_020d1bbc[] = {0x00000000, 0x00000000, 0x00000000, 0x00000001};
@@ -232,7 +229,7 @@ void FileSelectMain::func_ov019_020c6d08() {}
 void FileSelectMain::func_ov019_020c6d0c() {}
 
 void FileSelectMain::func_ov019_020c6d10() {
-    CALL_PTMF(PTMF<FileSelectMain>, data_ov019_020d1edc[this->mState]);
+    CALL_PTMF(data_ov019_020d1edc[this->mState]);
 }
 
 void FileSelectMain::func_ov019_020c6d48() {
@@ -244,7 +241,7 @@ void FileSelectMain::func_ov019_020c6d48() {
 
     for (int i = 0; i < MAX_SAVE_SLOTS; i++) {
         this->GetUnk03E0(i).func_ov019_020cbaec();
-        func_ov000_02062e44(&auStack_2c, &this->GetUnk03E0(i).mUnk_004);
+        func_ov000_02062e44((Vec2s*) &auStack_2c, &this->GetUnk03E0(i).mUnk_004);
 
         local_34.x = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_20;
         local_34.y = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_0C;
@@ -255,7 +252,7 @@ void FileSelectMain::func_ov019_020c6d48() {
             value = 0;
         }
 
-        this->mUnk_03E8[i].func_ov000_02064080(&auStack_2c, (Vec2p *) &local_34,
+        this->mUnk_03E8[i].func_ov000_02064080(&auStack_2c, (Vec2p*) &local_34,
                                                UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_02, value);
     }
 
@@ -784,8 +781,8 @@ void FileSelectMain::func_ov019_020c78ac() {
 }
 
 void FileSelectMain::func_ov019_020c7910() {
-    this->mUnk_03E8[this->mSaveSlotIndex].func_ov000_0206415c((void *) &UnkStruct_ov019_020d1e70::data_ov019_020d1e94.mUnk_00,
-                                                              0, 0x1E, 10);
+    this->mUnk_03E8[this->mSaveSlotIndex].func_ov000_0206415c((void*) &UnkStruct_ov019_020d1e70::data_ov019_020d1e94.mUnk_00, 0,
+                                                              0x1E, 10);
 
     this->mUnk_10BC.mUnk_0A = 1;
     this->mUnk_10BC.mUnk_0B = 0;
@@ -967,9 +964,9 @@ void FileSelectMain::func_ov019_020c7d3c() {
 
     if (this->mUnk_1C04.mUnk_18 == 0) {
         int uVar5                           = this->mSaveSlotIndex == 0 ? 2 : 1;
-        UnkStruct_ov000_020b504c_08 *puVar3 = data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_08;
+        UnkStruct_ov000_020b504c_08* puVar3 = data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_08;
         unk32 uVar2                         = UnkStruct_ov019_020d1e70::data_ov019_020d1e4c.mUnk_10;
-        puVar3->mUnk_020.mCellAnim.unk_34   = (void *) uVar5; //! TODO: real?
+        puVar3->mUnk_020.mCellAnim.unk_34   = (void*) uVar5; //! TODO: real?
         data_ov000_020b504c.func_ov000_0206807c(uVar2, &this->mUnk_1C04);
     } else if (this->mUnk_1C04.mUnk_18 == 1) {
         data_ov000_020b504c.func_ov000_0206807c(data_ov019_020d1e70.mUnk_0C, &this->mUnk_1C04);
@@ -990,7 +987,7 @@ void FileSelectMain::func_ov019_020c7dc8() {
     Vec2us sp10_sp12[2]; // sp4 sp6 sp10 sp12
 
     if (this->mState == FileSelectState_ChooseModeToContactMode) {
-        UnkSystem2_UnkSubSystem1_Base *pUVar5 = this->mUnk_03E8[this->mSaveSlotIndex].mUnk_04;
+        UnkSystem2_UnkSubSystem1_Base* pUVar5 = this->mUnk_03E8[this->mSaveSlotIndex].mUnk_04;
         sp10_sp12[0].x                        = pUVar5->mPos.x + data_ov019_020d1e70.mUnk_20.x;
         sp10_sp12[0].y                        = pUVar5->mPos.y + data_ov019_020d1e70.mUnk_20.y;
         sp10_sp12[1]                          = sp10_sp12[0];
@@ -1127,13 +1124,13 @@ void FileSelectMain::func_ov019_020c80e8() {
 
 void FileSelectMain::func_ov019_020c80f4() {}
 
-void FileSelectMain::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void FileSelectMain::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     for (int i = 0; i < MAX_SAVE_SLOTS; i++) {
         this->mUnk_03E8[i].func_ov000_02063f64();
         this->GetUnk03E0(i).func_ov019_020cbb94();
     }
 
-    CALL_PTMF(PTMF<FileSelectMain>, data_ov019_020d1f94[this->mState]);
+    CALL_PTMF(data_ov019_020d1f94[this->mState]);
     this->mUnk_002C.UpdateLogic();
     G2_ChangeBlendAlpha(this->mUnk_002C.func_0201eaa0(), 16);
 }
@@ -1164,7 +1161,7 @@ void FileSelectMain::func_ov019_020c8454() {
     this->mSaveSlotIndex = data_0204a110.func_01ff9b50() - BTN_ID_FILE_SELECT_FILE_1;
 
     if (this->GetUnk03E0().IsPlayerNameSet()) {
-        SaveSlot *pSlot              = gSaveManager.GetSaveSlot(this->mSaveSlotIndex);
+        SaveSlot* pSlot              = gSaveManager.GetSaveSlot(this->mSaveSlotIndex);
         data_ov000_020b504c.mUnk_030 = pSlot->Get2600_00();
         data_0204a110.mUnk_000       = pSlot->Get2600_02();
         data_ov000_020b50c0.func_ov000_0206a6a4(pSlot->Get2600_01());
@@ -1541,8 +1538,8 @@ void FileSelectMain::func_ov019_020cb268() {}
 
 void FileSelectMain::func_ov019_020cb26c() {}
 
-void FileSelectMain::vfunc_10(unk8 *param1) {
-    CALL_PTMF(PTMF<FileSelectMain>, data_ov019_020d204c[this->mState]);
+void FileSelectMain::vfunc_10(unk8* param1) {
+    CALL_PTMF(data_ov019_020d204c[this->mState]);
 }
 
 void FileSelectMain::func_ov019_020cb2a8() {
@@ -1606,13 +1603,13 @@ void FileSelectMain::func_ov019_020cb324() {
     s16 temp_y1 = this->mUnk_1144.mUnk_5C.y + sStack_18.y;
     local_30.x  = temp_x1;
     local_30.y  = temp_y1;
-    data_0204af1c.func_0201aad0(&this->mUnk_1144, (void *) &local_30, 0, &auStack_24);
+    data_0204af1c.func_0201aad0(&this->mUnk_1144, (void*) &local_30, 0, &auStack_24);
 
     s16 temp_x2 = this->mUnk_155C.mUnk_5C.x + sStack_1c.x;
     s16 temp_y2 = this->mUnk_155C.mUnk_5C.y + sStack_1c.y;
     local_34.x  = temp_x2;
     local_34.y  = temp_y2;
-    data_0204af1c.func_0201aad0(&this->mUnk_155C, (void *) &local_34, 0, &auStack_24);
+    data_0204af1c.func_0201aad0(&this->mUnk_155C, (void*) &local_34, 0, &auStack_24);
 }
 
 void FileSelectMain::func_ov019_020cb4bc() {

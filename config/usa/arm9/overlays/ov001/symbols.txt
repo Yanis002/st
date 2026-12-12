@@ -1,0 +1,642 @@
+_ZN18UnkStruct_027e09a46CreateEi kind:function(thumb,size=0x1a) addr:0x020b6500
+_ZN18UnkStruct_027e09a4C1Ei kind:function(thumb,size=0xee) addr:0x020b651c
+_ZN18UnkStruct_027e09a419func_ov001_020b662cEv kind:function(thumb,size=0xae) addr:0x020b660c
+_ZN18UnkStruct_027e09a419func_ov001_020b66dcEv kind:function(thumb,size=0x7c) addr:0x020b66bc
+_ZN18UnkStruct_027e09a419func_ov001_020b6758EPK12EntranceInfob kind:function(thumb,size=0x14c) addr:0x020b6738
+_ZN18UnkStruct_027e09a419func_ov001_020b68a4Ebbb kind:function(thumb,size=0x80) addr:0x020b6884
+_ZN18UnkStruct_027e09a419func_ov001_020b6924EPK12EntranceInfob kind:function(thumb,size=0x90) addr:0x020b6904
+_ZN18UnkStruct_027e09a419func_ov001_020b69b4EPK12EntranceInfob kind:function(thumb,size=0x194) addr:0x020b6994
+_ZN15TreasureManager7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6b28
+_ZN14MiscAdvManager7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6b48
+_ZN18UnkStruct_027e09607DestroyEv kind:function(thumb,size=0x20) addr:0x020b6b68
+_ZN18UnkStruct_027e09a07DestroyEv kind:function(thumb,size=0x20) addr:0x020b6b88
+_ZN18UnkStruct_027e095c7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6ba8
+_ZN18UnkStruct_027e09587DestroyEv kind:function(thumb,size=0x20) addr:0x020b6bc8
+_ZN18UnkStruct_027e09547DestroyEv kind:function(thumb,size=0x30) addr:0x020b6be8
+_ZN18UnkStruct_027e09ac7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6c18
+_ZN18UnkStruct_027e09b87DestroyEv kind:function(thumb,size=0x20) addr:0x020b6c38
+_ZN18UnkStruct_027e09bc7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6c58
+_ZN18UnkStruct_027e0ce07DestroyEv kind:function(thumb,size=0x20) addr:0x020b6c78
+_ZN16MapObjectManager7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6c98
+_ZN12ActorManager7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6cb8
+_ZN13CourseManager7DestroyEv kind:function(thumb,size=0x20) addr:0x020b6cd8
+_ZN8InstanceI18UnkStruct_027e09a4EC2Ev kind:function(thumb,size=0xc) addr:0x020b6cf8
+_ZN21UnkStruct_027e0954_00D1Ev kind:function(thumb,size=0xe) addr:0x020b6d04
+_ZN8InstanceI18UnkStruct_027e095cED2Ev kind:function(thumb,size=0xc) addr:0x020b6d14
+_ZN8InstanceI18UnkStruct_027e0958ED2Ev kind:function(thumb,size=0xc) addr:0x020b6d20
+_ZN8InstanceI18UnkStruct_027e0954ED2Ev kind:function(thumb,size=0xc) addr:0x020b6d2c
+_ZN26UnkStruct_027e09a4_54_BaseC2EPi kind:function(thumb,size=0x2c) addr:0x020b6d38
+_ZN26UnkStruct_027e09a4_54_BaseD1Ev kind:function(thumb,size=0x90) addr:0x020b6d64
+_ZN26UnkStruct_027e09a4_54_BaseD0Ev kind:function(thumb,size=0x98) addr:0x020b6df4
+_ZN26UnkStruct_027e09a4_54_BaseD2Ev kind:function(thumb,size=0x90) addr:0x020b6e8c
+_ZN26UnkStruct_027e09a4_54_Base8vfunc_0CEv kind:function(thumb,size=0x64) addr:0x020b6f1c
+_ZN26UnkStruct_027e09a4_54_Base19func_ov001_020b6fa0EP15CourseListEntry kind:function(thumb,size=0xa8) addr:0x020b6f80
+_ZN26UnkStruct_027e09a4_54_Base19func_ov001_020b7048Ev kind:function(thumb,size=0x10) addr:0x020b7028
+_ZN21UnkStruct_WarpUnk1_24C1Ev kind:function(thumb,size=0x1c) addr:0x020b7038
+_ZN18UnkStruct_WarpUnk1C1Ev kind:function(thumb,size=0xd0) addr:0x020b7054
+_ZN18UnkStruct_WarpUnk119func_ov001_020b7144Ev kind:function(thumb,size=0x2ec) addr:0x020b7124
+_ZN16CourseInitBinaryC1Ev kind:function(thumb,size=0x54) addr:0x020b7410
+_ZN18UnkStruct_027e09a0C1Ev kind:function(thumb,size=0x50) addr:0x020b7464
+_ZN18UnkStruct_027e09a0D1Ev kind:function(thumb,size=0x24) addr:0x020b74b4
+_ZN18UnkStruct_027e09a06CreateEv kind:function(thumb,size=0x16) addr:0x020b74d8
+_ZN18UnkStruct_027e09a015InitCourseTableEv kind:function(thumb,size=0x32) addr:0x020b74f0
+_ZN8InstanceI18UnkStruct_027e09a0EC2Ev kind:function(thumb,size=0xc) addr:0x020b7524
+_ZN8InstanceI18UnkStruct_027e09a0ED2Ev kind:function(thumb,size=0xc) addr:0x020b7530
+_ZN18UnkStruct_027e09b86CreateEv kind:function(thumb,size=0x16) addr:0x020b753c
+_ZN18UnkStruct_027e09b8C1Ev kind:function(thumb,size=0xec) addr:0x020b7554
+_ZN18UnkStruct_027e09b8D1Ev kind:function(thumb,size=0x4c) addr:0x020b7640
+_ZN18UnkStruct_027e09b820ImportAdventureFlagsEPj kind:function(thumb,size=0x14) addr:0x020b768c
+_ZN18UnkStruct_027e09b819func_ov001_020b76c0Ej kind:function(thumb,size=0x40) addr:0x020b76a0
+_ZN18UnkStruct_027e09b819func_ov001_020b7700Ev kind:function(thumb,size=0x28) addr:0x020b76e0
+_ZN18UnkStruct_027e09b819func_ov001_020b7728Ev kind:function(thumb,size=0x2c) addr:0x020b7708
+_ZN8InstanceI18UnkStruct_027e09b8EC2Ev kind:function(thumb,size=0xc) addr:0x020b7734
+_ZN8InstanceI18UnkStruct_027e09b8ED2Ev kind:function(thumb,size=0xc) addr:0x020b7740
+_ZN13CourseManager6CreateEv kind:function(thumb,size=0x16) addr:0x020b774c
+_ZN13CourseManagerC1Ev kind:function(thumb,size=0x68) addr:0x020b7764
+_ZN13CourseManagerD1Ev kind:function(thumb,size=0x42) addr:0x020b77cc
+_ZN13CourseManager19func_ov001_020b7830EPK12EntranceInfo kind:function(thumb,size=0x24c) addr:0x020b7810
+_ZN13CourseManager19func_ov001_020b7a7cEv kind:function(thumb,size=0xbc) addr:0x020b7a5c
+_ZN13CourseManager19func_ov001_020b7b38EPK15CourseListEntryPK29UnkStruct_func_ov000_020702a8 kind:function(thumb,size=0xd0) addr:0x020b7b18
+_ZN13CourseManager19func_ov001_020b7c08EPK12EntranceInfoPK21UnkStruct_WarpUnk1_A0 kind:function(thumb,size=0x15c) addr:0x020b7be8
+_ZN13CourseManager19func_ov001_020b7d64EPK12EntranceInfo kind:function(thumb,size=0xec) addr:0x020b7d44
+_ZN13CourseManager19func_ov001_020b7e50Ev kind:function(thumb,size=0x16) addr:0x020b7e30
+_ZN13CourseManager19func_ov001_020b7e68EPK12EntranceInfob kind:function(thumb,size=0x1d4) addr:0x020b7e48
+_ZN13CourseManager19func_ov001_020b803cEv kind:function(thumb,size=0xc0) addr:0x020b801c
+_ZN13CourseManager19func_ov001_020b80fcEj kind:function(thumb,size=0x24) addr:0x020b80dc
+_ZN13CourseManager19func_ov001_020b8120Ej kind:function(thumb,size=0x6c) addr:0x020b8100
+_ZN13CourseManager19func_ov001_020b818cEv kind:function(thumb,size=0x3c) addr:0x020b816c
+_ZN8InstanceI13CourseManagerEC2Ev kind:function(thumb,size=0xc) addr:0x020b81a8
+_ZN8InstanceI13CourseManagerED2Ev kind:function(thumb,size=0xc) addr:0x020b81b4
+_ZN14MapManagerBaseC2EP13CourseManager kind:function(thumb,size=0x218) addr:0x020b81c0
+_ZN14MapManagerBaseD1Ev kind:function(thumb,size=0x98) addr:0x020b83d8
+_ZN14MapManagerBaseD0Ev kind:function(thumb,size=0xa0) addr:0x020b8470
+_ZN14MapManagerBaseD2Ev kind:function(thumb,size=0x98) addr:0x020b8510
+_ZN14MapManagerBase8vfunc_38Ev kind:function(thumb,size=0x2) addr:0x020b85a8
+_ZN14MapManagerBase8vfunc_08Ev kind:function(thumb,size=0x2) addr:0x020b85ac
+_ZN14MapManagerBase19func_ov001_020b85d0EPK12EntranceInfo kind:function(thumb,size=0x2f0) addr:0x020b85b0
+_ZN14MapManagerBase19func_ov001_020b88c0Ei kind:function(thumb,size=0x2c) addr:0x020b88a0
+_ZN14MapManagerBase19func_ov001_020b88ecEv kind:function(thumb,size=0x60) addr:0x020b88cc
+_ZN14MapManagerBase14LoadSceneModelEPK12EntranceInfo kind:function(thumb,size=0xe0) addr:0x020b892c
+_ZN14MapManagerBase8vfunc_1CEPK12EntranceInfobb kind:function(thumb,size=0x2c) addr:0x020b8a0c
+_ZN14MapManagerBase8vfunc_20Ev kind:function(thumb,size=0x2) addr:0x020b8a38
+_ZN14MapManagerBase19func_ov001_020b8a5cEii kind:function(thumb,size=0x8e) addr:0x020b8a3c
+_ZN14MapManagerBase19func_ov001_020b8aecEv kind:function(thumb,size=0xa8) addr:0x020b8acc
+_ZN14MapManagerBase19func_ov001_020b8b94EP12ZMBEntryARAB kind:function(thumb,size=0x9c) addr:0x020b8b74
+_ZN14MapManagerBase19func_ov001_020b8c30ERK12EntranceInfo kind:function(thumb,size=0x4e) addr:0x020b8c10
+_ZN14MapManagerBase19func_ov001_020b8c80Ei kind:function(thumb,size=0x10) addr:0x020b8c60
+_ZN14MapManagerBase19func_ov001_020b8c90EP14ZMBSectionCMPT kind:function(thumb,size=0x8) addr:0x020b8c70
+_ZN14MapManagerBase19func_ov001_020b8c98EP14ZMBSectionCAME kind:function(thumb,size=0x8) addr:0x020b8c78
+_ZN14MapManagerBase13ZMB_ParseROMBEP14ZMBSectionROMB kind:function(thumb,size=0x8) addr:0x020b8c80
+_ZN24UnkStruct_ov001_020c40f4D1Ev kind:function(thumb,size=0x2) addr:0x020b8c88
+_ZN14MapManagerBase8vfunc_40Eh kind:function(thumb,size=0xfc) addr:0x020b8c8c
+_ZN24UnkStruct_ov001_020c40f4C1Ev kind:function(thumb,size=0xe) addr:0x020b8d88
+_ZN14MapManagerBase10InitSkyboxEv kind:function(thumb,size=0x6c) addr:0x020b8d98
+_ZN14MapManagerBase19func_ov001_020b8e24Ev kind:function(thumb,size=0x30) addr:0x020b8e04
+_ZN14MapManagerBase19func_ov001_020b8e54Ev kind:function(thumb,size=0x20) addr:0x020b8e34
+_ZNSt13__vec_deleterI12EntranceInfoSaIS0_EE13sub_push_backERKS0_N10Metrowerks8int2typeILi0EEE kind:function(thumb,size=0x18) addr:0x020b8e54
+_ZN12CustomVectorI12EntranceInfoED1Ev kind:function(thumb,size=0x1c) addr:0x020b8e6c
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EE5eraseEPS1_S4_13UnkMSLStruct1 kind:function(thumb,size=0x3c) addr:0x020b8e88
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EE13sub_push_backERKS1_N10Metrowerks8int2typeILi1EEE kind:function(thumb,size=0x18) addr:0x020b8ec4
+_ZN12CustomVectorIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseED1Ev kind:function(thumb,size=0x1c) addr:0x020b8edc
+_ZNSt13__vec_deleterI12EntranceInfoSaIS0_EE7grow_byEm kind:function(thumb,size=0x80) addr:0x020b8ef8
+_ZNSt13__vec_deleterI12EntranceInfoSaIS0_EE14append_reallocEmRKS0_ kind:function(thumb,size=0xd4) addr:0x020b8f78
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EE7grow_byEm kind:function(thumb,size=0x80) addr:0x020b904c
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EE14append_reallocEmRKS1_ kind:function(thumb,size=0xc6) addr:0x020b90cc
+_ZNSt20__vec_deleter_helperI12EntranceInfoSaIS0_EED1Ev kind:function(thumb,size=0x10) addr:0x020b9194
+_ZNSt20__vec_deleter_helperIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EED1Ev kind:function(thumb,size=0x10) addr:0x020b91a4
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EE8allocateEmN10Metrowerks8int2typeILi1EEE kind:function(thumb,size=0x24) addr:0x020b91b4
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EED2Ev kind:function(thumb,size=0x1c) addr:0x020b91d8
+_ZNSt13__vec_deleterI12EntranceInfoSaIS0_EE8allocateEmN10Metrowerks8int2typeILi1EEE kind:function(thumb,size=0x28) addr:0x020b91f4
+_ZNSt13__vec_deleterI12EntranceInfoSaIS0_EED2Ev kind:function(thumb,size=0x1c) addr:0x020b921c
+__arraydtor$4129 kind:function(thumb,size=0x18) addr:0x020b9238
+ZAB_ParseFile kind:function(thumb,size=0x70) addr:0x020b9250
+ZAB_ParseCAMB kind:function(thumb,size=0x18c) addr:0x020b92c0
+ZAB_ParseCABI kind:function(thumb,size=0x4) addr:0x020b944c
+ZAB_GetRoomEntry kind:function(thumb,size=0x3e) addr:0x020b9450
+ZMB_ParseFile kind:function(thumb,size=0x164) addr:0x020b9490
+ZMB_ParseROMB kind:function(thumb,size=0xe) addr:0x020b95f4
+ZMB_ParseLDLB kind:function(thumb,size=0xfc) addr:0x020b9604
+ZMB_ParseARAB kind:function(thumb,size=0x40) addr:0x020b9700
+ZMB_ParseRALB kind:function(thumb,size=0xe0) addr:0x020b9740
+ZMB_ParseWARP kind:function(thumb,size=0xc4) addr:0x020b9820
+ZMB_ParseMapObjList kind:function(thumb,size=0x140) addr:0x020b98e4
+ZMB_ParseActorList kind:function(thumb,size=0x22c) addr:0x020b9a24
+ZMB_ParseROOM kind:function(thumb,size=0x460) addr:0x020b9c50
+ZMB_ParsePLYR kind:function(thumb,size=0x17c) addr:0x020ba0b0
+ZMB_ParseCAME kind:function(thumb,size=0xa4) addr:0x020ba22c
+ZMB_ParseCMPT kind:function(thumb,size=0x5e) addr:0x020ba2d0
+ZMB_020ba350 kind:function(thumb,size=0x36) addr:0x020ba330
+ZMB_020ba388 kind:function(thumb,size=0x7e) addr:0x020ba368
+ZMB_020ba408 kind:function(thumb,size=0x80) addr:0x020ba3e8
+_ZNSt13__vec_deleterI12EntranceInfoSaIS0_EED1Ev kind:function(thumb,size=0x1c) addr:0x020ba468
+func_ov001_020ba4a4 kind:function(thumb,size=0x28) addr:0x020ba484
+_ZNSt13__vec_deleterIP38UnkStruct_027e0cd8_0C_Base_148_00_BaseSaIS1_EED1Ev kind:function(thumb,size=0x1c) addr:0x020ba4ac
+func_ov001_020ba4e8 kind:function(thumb,size=0x24) addr:0x020ba4c8
+_ZN18UnkStruct_027e095c6CreateEv kind:function(thumb,size=0x1c) addr:0x020ba4ec
+_ZN18UnkStruct_027e095cC1Ev kind:function(thumb,size=0x54) addr:0x020ba508
+_ZN8InstanceI18UnkStruct_027e095cEC2Ev kind:function(thumb,size=0xc) addr:0x020ba55c
+_ZN18UnkStruct_02011e1019func_ov001_020ba588Eii kind:function(thumb,size=0x12) addr:0x020ba568
+_ZN18UnkStruct_02011e1019func_ov001_020ba59cEv kind:function(thumb,size=0x10) addr:0x020ba57c
+_ZN18UnkStruct_02011e1019func_ov001_020ba5acEii kind:function(thumb,size=0x12) addr:0x020ba58c
+_ZN18UnkStruct_02011e1019func_ov001_020ba5c0Ev kind:function(thumb,size=0x10) addr:0x020ba5a0
+_ZN18UnkStruct_02011e1019func_ov001_020ba5d0Ev kind:function(thumb,size=0x38) addr:0x020ba5b0
+_ZN18UnkStruct_02011e1019func_ov001_020ba608Ev kind:function(thumb,size=0x18) addr:0x020ba5e8
+_ZN18UnkStruct_02011e1019func_ov001_020ba620Ev kind:function(thumb,size=0x20) addr:0x020ba600
+_ZN18UnkStruct_02011e1019func_ov001_020ba640Ev kind:function(thumb,size=0x16) addr:0x020ba620
+_ZN18UnkStruct_02011e1019func_ov001_020ba658Ev kind:function(thumb,size=0x18) addr:0x020ba638
+_ZN11SaveManager19func_ov001_020ba670Ev kind:function(thumb,size=0x138) addr:0x020ba650
+_ZN11SaveManager19func_ov001_020ba7a8Ev kind:function(thumb,size=0x20) addr:0x020ba788
+_ZN11SaveManager19func_ov001_020ba7c8Et kind:function(thumb,size=0x90) addr:0x020ba7a8
+_ZN11SaveManager19func_ov001_020ba858Ev kind:function(thumb,size=0x15c) addr:0x020ba838
+_ZN15SaveManager_244C1Ev kind:function(thumb,size=0x2) addr:0x020ba994
+_ZN18UnkStruct_027e09bc6CreateEv kind:function(thumb,size=0x16) addr:0x020ba998
+_ZN18UnkStruct_027e09bcC1Ev kind:function(thumb,size=0x110) addr:0x020ba9b0
+_ZN18UnkStruct_027e09bcD1Ev kind:function(thumb,size=0x7c) addr:0x020baac0
+_ZN18UnkStruct_027e09bc19func_ov001_020bab5cEv kind:function(thumb,size=0x6c) addr:0x020bab3c
+_ZN18UnkStruct_027e09bc19func_ov001_020babc8Ev kind:function(thumb,size=0x20) addr:0x020baba8
+_ZN18UnkStruct_027e09bc19func_ov001_020babe8Ev kind:function(thumb,size=0x20) addr:0x020babc8
+_ZN18UnkStruct_027e09bc19func_ov001_020bac08Ev kind:function(thumb,size=0x20) addr:0x020babe8
+_ZN8InstanceI18UnkStruct_027e09bcEC2Ev kind:function(thumb,size=0xc) addr:0x020bac08
+_ZN8InstanceI18UnkStruct_027e09bcED2Ev kind:function(thumb,size=0xc) addr:0x020bac14
+_ZN16MapObjectManager6CreateEv kind:function(thumb,size=0x16) addr:0x020bac20
+_ZN16MapObjectManagerC1Ev kind:function(thumb,size=0x1e) addr:0x020bac38
+_ZN16MapObjectManagerD1Ev kind:function(thumb,size=0x22) addr:0x020bac58
+_ZN16MapObjectManager19func_ov001_020bac9cEv kind:function(thumb,size=0x3c) addr:0x020bac7c
+_ZN16MapObjectManager19func_ov001_020bacd8EP9ZOBHeader kind:function(thumb,size=0xa8) addr:0x020bacb8
+_ZN16MapObjectManager19func_ov001_020bad80Ev kind:function(thumb,size=0x20) addr:0x020bad60
+_ZN16MapObjectManager19func_ov001_020bada0Ev kind:function(thumb,size=0x14) addr:0x020bad80
+_ZN16MapObjectManager19func_ov001_020badb4Ev kind:function(thumb,size=0x2c) addr:0x020bad94
+_ZN16MapObjectManager19func_ov001_020bade0Ev kind:function(thumb,size=0x60) addr:0x020badc0
+_ZN16MapObjectManager19func_ov001_020bae40EP15ZeldaObjectList kind:function(thumb,size=0x2c) addr:0x020bae20
+_ZN16MapObjectManager19func_ov001_020bae6cEv kind:function(thumb,size=0x34) addr:0x020bae4c
+_ZN16MapObjectManager19func_ov001_020baea0EPt kind:function(thumb,size=0x88) addr:0x020bae80
+_ZN16MapObjectManager19func_ov001_020baf28Ev kind:function(thumb,size=0x22) addr:0x020baf08
+_ZN8InstanceI16MapObjectManagerEC2Ev kind:function(thumb,size=0xc) addr:0x020baf2c
+_ZN8InstanceI16MapObjectManagerED2Ev kind:function(thumb,size=0xc) addr:0x020baf38
+_ZN12ActorManager6CreateEv kind:function(thumb,size=0x16) addr:0x020baf44
+_ZN12ActorManagerC1Ev kind:function(thumb,size=0x46) addr:0x020baf5c
+_ZN12ActorManagerD1Ev kind:function(thumb,size=0x18) addr:0x020bafa4
+_ZN12ActorManager19func_ov001_020bafdcEv kind:function(thumb,size=0x3c) addr:0x020bafbc
+_ZN12ActorManager19func_ov001_020bb018EP9ZOBHeader kind:function(thumb,size=0x3fc) addr:0x020baff8
+_ZN12ActorManager19func_ov001_020bb414Ev kind:function(thumb,size=0x74) addr:0x020bb3f4
+_ZN12ActorManager19func_ov001_020bb488Ev kind:function(thumb,size=0xc0) addr:0x020bb468
+_ZN12ActorManager19func_ov001_020bb548Ev kind:function(thumb,size=0xe8) addr:0x020bb528
+_ZN12ActorManager19func_ov001_020bb630Ev kind:function(thumb,size=0x80) addr:0x020bb610
+_ZN12ActorManager19func_ov001_020bb6b0EP12EntranceInfo kind:function(thumb,size=0x78) addr:0x020bb690
+_ZN12ActorManager19func_ov001_020bb728Ej kind:function(thumb,size=0x88) addr:0x020bb708
+_ZN12ActorManager19func_ov001_020bb7b0EP15ZeldaObjectList kind:function(thumb,size=0x40) addr:0x020bb790
+_ZN12ActorManager19func_ov001_020bb7f0Ev kind:function(thumb,size=0x34) addr:0x020bb7d0
+_ZN12ActorManager19func_ov001_020bb824Ev kind:function(thumb,size=0x20) addr:0x020bb804
+_ZN12ActorManager19func_ov001_020bb844Ev kind:function(thumb,size=0x20) addr:0x020bb824
+_ZN8InstanceI12ActorManagerEC2Ev kind:function(thumb,size=0xc) addr:0x020bb844
+_ZN8InstanceI12ActorManagerED2Ev kind:function(thumb,size=0xc) addr:0x020bb850
+_ZN9InventoryC1Ev kind:function(thumb,size=0x3c) addr:0x020bb85c
+_ZN9InventoryD1Ev kind:function(thumb,size=0x2) addr:0x020bb898
+_ZN9Inventory19func_ov001_020bb8bcEPK13InvImportData kind:function(thumb,size=0x13c) addr:0x020bb89c
+_ZN9Inventory19func_ov001_020bb9f8Ev kind:function(thumb,size=0x5c) addr:0x020bb9d8
+_ZN9Inventory19func_ov001_020bba54Ev kind:function(thumb,size=0x18) addr:0x020bba34
+_ZN9Inventory19func_ov001_020bba6cEv kind:function(thumb,size=0x58) addr:0x020bba4c
+_Z19func_ov001_020bbac4iP10G3d_Model_ib kind:function(thumb,size=0x5c) addr:0x020bbaa4
+_ZN18PlayerActorBase_70C1Eii kind:function(thumb,size=0x260) addr:0x020bbb00
+_ZN18PlayerActorBase_70D1Ev kind:function(thumb,size=0x96) addr:0x020bbd60
+_ZN18PlayerActorBase_7019func_ov001_020bbe18Ei14UnkAngleStructjh kind:function(thumb,size=0x4c) addr:0x020bbdf8
+_ZN24UnkStruct_027e0ce0_30_00C1EP21UnkStruct_027e0ce0_38P21UnkStruct_027e0ce0_3CP21UnkStruct_027e0ce0_40P15PlayerLinkActorP15PlayerActorBase kind:function(thumb,size=0x7c) addr:0x020bbe44
+_ZN24UnkStruct_027e0ce0_30_00D1Ev kind:function(thumb,size=0x2) addr:0x020bbec0
+_ZN21UnkStruct_027e0ce0_30C1Ev kind:function(thumb,size=0x18) addr:0x020bbec4
+_ZN21UnkStruct_027e0ce0_30D1Ev kind:function(thumb,size=0x2) addr:0x020bbedc
+_ZN21UnkStruct_027e0ce0_3019func_ov001_020bbf00Eii kind:function(thumb,size=0x24) addr:0x020bbee0
+_ZN21UnkStruct_027e0ce0_3019func_ov001_020bbf24EP21UnkStruct_027e0ce0_38 kind:function(thumb,size=0x2a) addr:0x020bbf04
+_ZN21UnkStruct_027e0ce0_3019func_ov001_020bbf50EP21UnkStruct_027e0ce0_3C kind:function(thumb,size=0x2a) addr:0x020bbf30
+_ZN21UnkStruct_027e0ce0_3019func_ov001_020bbf7cEP21UnkStruct_027e0ce0_40P15PlayerLinkActorP15PlayerActorBase kind:function(thumb,size=0x50) addr:0x020bbf5c
+_ZN21UnkStruct_027e0ce0_3019func_ov001_020bbfccEv kind:function(thumb,size=0x5a) addr:0x020bbfac
+_ZN26UnkStruct_027e0ce0_40_BaseC2EiPvP11ItemManager kind:function(thumb,size=0x88) addr:0x020bc008
+_ZN26UnkStruct_027e0ce0_40_BaseD2Ev kind:function(thumb,size=0x30) addr:0x020bc090
+_ZN26UnkStruct_027e0ce0_40_Base19func_ov001_020bc0e0Eb kind:function(thumb,size=0x154) addr:0x020bc0c0
+_ZN11ItemManagerC1Ev kind:function(thumb,size=0x16) addr:0x020bc214
+_ZN11ItemManager19func_ov001_020bc24cEv kind:function(thumb,size=0x30) addr:0x020bc22c
+_ZN11ItemManager19func_ov001_020bc27cEv kind:function(thumb,size=0x1e) addr:0x020bc25c
+_ZN11ItemManager19func_ov001_020bc29cEv kind:function(thumb,size=0x1a) addr:0x020bc27c
+_ZN11ItemManager19func_ov001_020bc2b8Ev kind:function(thumb,size=0x10) addr:0x020bc298
+_ZN29UnkStruct_027e0ce0_40_Base_94C1Ei kind:function(thumb,size=0x70) addr:0x020bc2a8
+_ZN29UnkStruct_027e0ce0_40_Base_94D1Ev kind:function(thumb,size=0x12) addr:0x020bc318
+_ZN18UnkStruct_027e0ce06CreateEv kind:function(thumb,size=0x16) addr:0x020bc32c
+_ZN18UnkStruct_027e0ce0C1Ev kind:function(thumb,size=0xec) addr:0x020bc344
+_ZN18UnkStruct_027e0ce0D1Ev kind:function(thumb,size=0x86) addr:0x020bc430
+_ZN18UnkStruct_027e0ce019func_ov001_020bc4d8EP13InvImportDataP27SaveFile_00000_0000_Data_D8i kind:function(thumb,size=0x4c) addr:0x020bc4b8
+_ZN18UnkStruct_027e0ce019func_ov001_020bc524Eb kind:function(thumb,size=0xd4) addr:0x020bc504
+_ZN18UnkStruct_027e0ce019func_ov001_020bc5f8Ev kind:function(thumb,size=0x62) addr:0x020bc5d8
+_ZN18UnkStruct_027e0ce019func_ov001_020bc65cEv kind:function(thumb,size=0x40) addr:0x020bc63c
+_ZN18UnkStruct_027e0ce019func_ov001_020bc69cEv kind:function(thumb,size=0x3c) addr:0x020bc67c
+_ZN18UnkStruct_027e0ce019func_ov001_020bc6d8EiPK24UnkStruct_ov001_020c40f4 kind:function(thumb,size=0xe) addr:0x020bc6b8
+_ZN18UnkStruct_027e0ce019func_ov001_020bc6e8EPK24UnkStruct_ov001_020c40f4 kind:function(thumb,size=0x14) addr:0x020bc6c8
+_ZN18UnkStruct_027e0ce019func_ov001_020bc6fcEPK24UnkStruct_ov001_020c40f4S2_ii kind:function(thumb,size=0x52) addr:0x020bc6dc
+_ZN8InstanceI18UnkStruct_027e0ce0EC2Ev kind:function(thumb,size=0xc) addr:0x020bc730
+_ZN8InstanceI18UnkStruct_027e0ce0ED2Ev kind:function(thumb,size=0xc) addr:0x020bc73c
+_ZN18UnkStruct_027e0cdc7DestroyEv kind:function(thumb,size=0x20) addr:0x020bc748
+_ZN8InstanceI18UnkStruct_027e0cdcED2Ev kind:function(thumb,size=0xc) addr:0x020bc768
+_ZN20ModelRender_Derived4C1EiiP10G3d_Model_P18G3d_BoneMtxStruct_ kind:function(thumb,size=0x8c) addr:0x020bc774
+_ZN15PlayerActorBaseC2EiiP11ItemManagerP21UnkStruct_027e0ce0_40 kind:function(thumb,size=0x124) addr:0x020bc800
+_ZN15PlayerActorBaseD2Ev kind:function(thumb,size=0x28) addr:0x020bc924
+_ZN15PlayerActorBase19func_ov001_020bc96cEv kind:function(thumb,size=0x2e) addr:0x020bc94c
+_ZN15PlayerLinkActorC1EiP11ItemManagerP21UnkStruct_027e0ce0_40P25UnkStruct_027e0ce0_40_150 kind:function(thumb,size=0x138) addr:0x020bc97c
+_ZN19PlayerLinkActor_1B0D1Ev kind:function(thumb,size=0xc) addr:0x020bcab4
+_ZN15PlayerLinkActorD1Ev kind:function(thumb,size=0x80) addr:0x020bcac0
+_ZN15PlayerLinkActor19func_ov001_020bcb60EP15PlayerActorBase kind:function(thumb,size=0x10) addr:0x020bcb40
+_ZN15PlayerLinkActor19func_ov001_020bcb70Ev kind:function(thumb,size=0x36) addr:0x020bcb50
+_ZN15PlayerLinkActor19func_ov001_020bcba8Ev kind:function(thumb,size=0x26) addr:0x020bcb88
+_ZN15PlayerLinkActor19func_ov001_020bcbd0EP7VecFx32 kind:function(thumb,size=0x98) addr:0x020bcbb0
+_ZN18UnkStruct_027e0d347DestroyEv kind:function(thumb,size=0x20) addr:0x020bcc48
+_ZN19PlayerLinkActor_1B0C1Ev kind:function(thumb,size=0xc) addr:0x020bcc68
+_ZN8InstanceI18UnkStruct_027e0d34ED2Ev kind:function(thumb,size=0xc) addr:0x020bcc74
+_ZN21UnkStruct_027e0ce0_1CC1Ev kind:function(thumb,size=0x46) addr:0x020bcc80
+_ZN21UnkStruct_027e0ce0_1CD1Ev kind:function(thumb,size=0x2) addr:0x020bccc8
+_ZN21UnkStruct_027e0ce0_1C19func_ov001_020bccecEv kind:function(thumb,size=0x2fe) addr:0x020bcccc
+_ZN21UnkStruct_027e0ce0_1C19func_ov001_020bcfecEv kind:function(thumb,size=0xb8) addr:0x020bcfcc
+_ZN21UnkStruct_027e0ce0_1C19func_ov001_020bd0a4Eb kind:function(thumb,size=0x148) addr:0x020bd084
+_ZN21UnkStruct_027e0ce0_1C19func_ov001_020bd1ecEv kind:function(thumb,size=0x80) addr:0x020bd1cc
+_ZN18PlayerLinkActor_A0D1Ev kind:function(thumb,size=0x74) addr:0x020bd24c
+_ZN18PlayerLinkActor_A019func_ov001_020bd2e0Ev kind:function(thumb,size=0x78) addr:0x020bd2c0
+_ZN18PlayerLinkActor_A019func_ov001_020bd358Ev kind:function(thumb,size=0x30) addr:0x020bd338
+_ZN18PlayerLinkActor_A019func_ov001_020bd388Ebb kind:function(thumb,size=0x128) addr:0x020bd368
+_ZN29UnkStruct_027e0ce0_40_Base_7CC1Ei kind:function(thumb,size=0x40) addr:0x020bd490
+_ZN29UnkStruct_027e0ce0_40_Base_7CD1Ev kind:function(thumb,size=0x22) addr:0x020bd4d0
+_ZN18UnkStruct_0204a11019func_ov001_020bd514EiPFP19GameModeManagerBaseP23UnkStruct_0204a110_Sub2Ebb kind:function(thumb,size=0x78) addr:0x020bd4f4
+_ZN18UnkStruct_0204a11019func_ov001_020bd58cEv kind:function(thumb,size=0x24) addr:0x020bd56c
+_ZN18UnkStruct_0204a11019func_ov001_020bd5b0Ev kind:function(thumb,size=0x88) addr:0x020bd590
+_ZN18UnkStruct_0204a11019func_ov001_020bd638Ev kind:function(thumb,size=0x40) addr:0x020bd618
+_ZN18UnkStruct_0204a11019func_ov001_020bd678Ev kind:function(thumb,size=0x14) addr:0x020bd658
+_ZN18UnkStruct_0204a11019func_ov001_020bd68cEv kind:function(thumb,size=0x1c) addr:0x020bd66c
+_ZN18UnkStruct_0204a0886CreateEv kind:function(thumb,size=0x18) addr:0x020bd688
+_ZN18UnkStruct_0204a088C1Ev kind:function(thumb,size=0x38) addr:0x020bd6a0
+_ZN18UnkStruct_0204a08819func_ov001_020bd6f8Ev kind:function(thumb,size=0x30) addr:0x020bd6d8
+_ZN8InstanceI18UnkStruct_0204a088EC2Ev kind:function(thumb,size=0xc) addr:0x020bd708
+_ZN23GameModeManagerBase_00419func_ov001_020bd734EPKs kind:function(thumb,size=0x50) addr:0x020bd714
+_ZN23GameModeManagerBase_00419func_ov001_020bd784Ev kind:function(thumb,size=0x3c) addr:0x020bd764
+_ZN23UnkStruct_0204a110_Sub219func_ov001_020bd7c0Ev kind:function(thumb,size=0x8) addr:0x020bd7a0
+_ZN24UnkStruct_ov024_020d86a0C1Ev kind:function(thumb,size=0x32) addr:0x020bd7a8
+_ZN24UnkStruct_ov024_020d86a0D1Ev kind:function(thumb,size=0x1a) addr:0x020bd7dc
+_ZN24UnkStruct_ov024_020d86a019func_ov001_020bd818Ev kind:function(thumb,size=0x24) addr:0x020bd7f8
+_ZN8InstanceI24UnkStruct_ov024_020d86a0EC2Ev kind:function(thumb,size=0xc) addr:0x020bd81c
+_ZN8InstanceI24UnkStruct_ov024_020d86a0ED2Ev kind:function(thumb,size=0xc) addr:0x020bd828
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd854Ev kind:function(thumb,size=0x28) addr:0x020bd834
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd87cEv kind:function(thumb,size=0x30) addr:0x020bd85c
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd8acEv kind:function(thumb,size=0x30) addr:0x020bd88c
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd8dcEv kind:function(thumb,size=0xc) addr:0x020bd8bc
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd8e8Ev kind:function(thumb,size=0x28) addr:0x020bd8c8
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd910Ev kind:function(thumb,size=0x24) addr:0x020bd8f0
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd934Eb kind:function(thumb,size=0x3c) addr:0x020bd914
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bd970EPK12EntranceInfo kind:function(thumb,size=0x494) addr:0x020bd950
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bde04EPK12EntranceInfo kind:function(thumb,size=0x48) addr:0x020bdde4
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bde4cEPK12EntranceInfo kind:function(thumb,size=0x10) addr:0x020bde2c
+_ZN24UnkStruct_ov000_020b50c019func_ov001_020bde5cEv kind:function(thumb,size=0x10) addr:0x020bde3c
+_ZN24UnkStruct_ov018_020c5ac019func_ov001_020bde6cEv kind:function(thumb,size=0xe) addr:0x020bde4c
+_ZN24UnkStruct_ov018_020c5ac019func_ov001_020bde7cEv kind:function(thumb,size=0x14) addr:0x020bde5c
+_ZN24UnkStruct_ov018_020c5ac019func_ov001_020bde90EPK12EntranceInfo kind:function(thumb,size=0x110) addr:0x020bde70
+_ZN24UnkStruct_ov018_020c5ac019func_ov001_020bdfa0EPK12EntranceInfo kind:function(thumb,size=0x16) addr:0x020bdf80
+_ZN24UnkStruct_ov018_020c5ac019func_ov001_020bdfb8EPK12EntranceInfo kind:function(thumb,size=0x78) addr:0x020bdf98
+_ZN24UnkStruct_ov018_020c5ac019func_ov001_020be030Ev kind:function(thumb,size=0x2) addr:0x020be010
+_ZN18UnkStruct_027e0d087DestroyEv kind:function(thumb,size=0x20) addr:0x020be014
+_ZN17GameModeAdventure6CreateEv kind:function(thumb,size=0x24) addr:0x020be034
+_ZN19GameModeTitleScreen6CreateEv kind:function(thumb,size=0x60) addr:0x020be058
+_ZN19GameModeContactMode6CreateEv kind:function(thumb,size=0x14) addr:0x020be0b8
+_ZN20GameModeDownloadPlay6CreateEv kind:function(thumb,size=0x14) addr:0x020be0cc
+_ZN14GameModeBattle6CreateEv kind:function(thumb,size=0x2c) addr:0x020be0e0
+_ZN24UnkStruct_ov000_020b4eec19func_ov001_020be12cEv kind:function(thumb,size=0xc) addr:0x020be10c
+ZCB_ParseFile kind:function(thumb,size=0xc0) addr:0x020be118
+ZCB_ParseVTXB kind:function(thumb,size=0x96) addr:0x020be1d8
+ZCB_ParseNRMB kind:function(thumb,size=0x12) addr:0x020be270
+ZCB_ParsePCLB kind:function(thumb,size=0x10) addr:0x020be284
+ZCB_ParseTRIB kind:function(thumb,size=0x10) addr:0x020be294
+ZCB_ParseGRDB kind:function(thumb,size=0xc) addr:0x020be2a4
+_ZN18UnkStruct_027e09c06CreateEv kind:function(thumb,size=0x1c) addr:0x020be2b0
+_ZN18UnkStruct_027e09c07DestroyEv kind:function(thumb,size=0x8) addr:0x020be2cc
+_ZN18UnkStruct_027e09c0C1Ev kind:function(thumb,size=0xa0) addr:0x020be2d4
+_ZN18UnkStruct_027e09c019func_ov001_020be394Ev kind:function(thumb,size=0x30) addr:0x020be374
+_ZN18UnkStruct_027e09c019func_ov001_020be3c4Ev kind:function(thumb,size=0x18) addr:0x020be3a4
+_ZN18UnkStruct_027e09c019func_ov001_020be3dcEP14UnkFileSystem3P14MapManagerBase kind:function(thumb,size=0x24) addr:0x020be3bc
+_ZN18UnkStruct_027e09c019func_ov001_020be400Ev kind:function(thumb,size=0x3c) addr:0x020be3e0
+_ZN18UnkStruct_027e09c011DestroyImplEv kind:function(thumb,size=0x20) addr:0x020be41c
+_ZN8InstanceI18UnkStruct_027e09c0EC2Ev kind:function(thumb,size=0xc) addr:0x020be43c
+_ZN8InstanceI18UnkStruct_027e09c0ED2Ev kind:function(thumb,size=0xc) addr:0x020be448
+_ZN18UnkStruct_027e0b4819func_ov001_020be474Ev kind:function(thumb,size=0x70) addr:0x020be454
+_ZN18UnkStruct_027e0b4819func_ov001_020be4e4Ev kind:function(thumb,size=0x1e) addr:0x020be4c4
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be504Ev kind:function(thumb,size=0xc) addr:0x020be4e4
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be510Ev kind:function(thumb,size=0xd8) addr:0x020be4f0
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be5e8Ev kind:function(thumb,size=0x80) addr:0x020be5c8
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be668Ev kind:function(thumb,size=0x70) addr:0x020be648
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be6d8Ev kind:function(thumb,size=0x1c) addr:0x020be6b8
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be6f4Ev kind:function(thumb,size=0xa8) addr:0x020be6d4
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be79cEj kind:function(thumb,size=0x90) addr:0x020be77c
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be82cEj kind:function(thumb,size=0x54) addr:0x020be80c
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be880Ej kind:function(thumb,size=0x60) addr:0x020be860
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be8e0Ev kind:function(thumb,size=0x4c) addr:0x020be8c0
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be92cEP24UnkStruct_027e0cd8_04_0C kind:function(thumb,size=0x20) addr:0x020be90c
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be94cEv kind:function(thumb,size=0x4c) addr:0x020be92c
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be998Ev kind:function(thumb,size=0x64) addr:0x020be978
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020be9fcEv kind:function(thumb,size=0x30) addr:0x020be9dc
+_ZN24UnkStruct_ov000_020b504c19func_ov001_020bea2cEv kind:function(thumb,size=0x14) addr:0x020bea0c
+_ZN18UnkStruct_027e09b46CreateEv kind:function(thumb,size=0x18) addr:0x020bea20
+_ZN18UnkStruct_027e09b4C1Ev kind:function(thumb,size=0x2c) addr:0x020bea38
+_ZN18UnkStruct_027e09b419func_ov001_020bea84Ev kind:function(thumb,size=0x48) addr:0x020bea64
+_ZN8InstanceI18UnkStruct_027e09b4EC2Ev kind:function(thumb,size=0xc) addr:0x020beaac
+_ZN8InstanceI18UnkStruct_027e09b4ED2Ev kind:function(thumb,size=0xc) addr:0x020beab8
+_ZN18UnkStruct_027e09ac6CreateEv kind:function(thumb,size=0x18) addr:0x020beac4
+_ZN18UnkStruct_027e09acC1Ev kind:function(thumb,size=0x90) addr:0x020beadc
+_ZN18UnkStruct_027e09acD1Ev kind:function(thumb,size=0x2c) addr:0x020beb6c
+_ZN18UnkStruct_027e09ac19func_ov001_020bebb8Ev kind:function(thumb,size=0xd4) addr:0x020beb98
+_ZN18UnkStruct_027e09ac19func_ov001_020bec8cEv kind:function(thumb,size=0x2) addr:0x020bec6c
+_ZN18UnkStruct_027e09a87DestroyEv kind:function(thumb,size=0x20) addr:0x020bec70
+_ZN18UnkStruct_027e09b47DestroyEv kind:function(thumb,size=0x20) addr:0x020bec90
+_ZN18UnkStruct_027e09b07DestroyEv kind:function(thumb,size=0x20) addr:0x020becb0
+_ZN8InstanceI18UnkStruct_027e09acEC2Ev kind:function(thumb,size=0xc) addr:0x020becd0
+_ZN8InstanceI18UnkStruct_027e09acED2Ev kind:function(thumb,size=0xc) addr:0x020becdc
+_ZN8InstanceI18UnkStruct_027e09a8ED2Ev kind:function(thumb,size=0xc) addr:0x020bece8
+_ZN18UnkStruct_027e0cec6CreateEv kind:function(thumb,size=0x20) addr:0x020becf4
+_ZN18UnkStruct_027e0cec19func_ov001_020bed34Ev kind:function(thumb,size=0x1c) addr:0x020bed14
+_ZN18UnkStruct_027e0cecC1Ev kind:function(thumb,size=0x248) addr:0x020bed30
+_ZN18UnkStruct_027e0cec19func_ov001_020bef98Ev kind:function(thumb,size=0x7c) addr:0x020bef78
+_ZN18UnkStruct_027e0cecD1Ev kind:function(thumb,size=0x14) addr:0x020beff4
+_ZN18UnkStruct_027e0cec19func_ov001_020bf028Ev kind:function(thumb,size=0x1c) addr:0x020bf008
+_ZN21UnkStruct_027e0cec_00C1EP18UnkStruct_027e0cec kind:function(arm,size=0x38) addr:0x020bf024
+_ZN8InstanceI18UnkStruct_027e0cecEC2Ev kind:function(arm,size=0x10) addr:0x020bf05c
+_ZN8InstanceI18UnkStruct_027e0cecED2Ev kind:function(arm,size=0x14) addr:0x020bf06c
+_ZN21UnkStruct_027e0cec_1819func_ov001_020bf0a0Em kind:function(thumb,size=0x14) addr:0x020bf080
+_ZN21UnkStruct_027e0cec_18C1EP14UnkFileSystem1bi kind:function(thumb,size=0xf4) addr:0x020bf094
+_ZN21UnkStruct_027e0cec_18D1Ev kind:function(thumb,size=0x2) addr:0x020bf188
+_ZN21UnkStruct_027e0cec_18D0Ev kind:function(thumb,size=0xc) addr:0x020bf18c
+_ZN21UnkStruct_027e0ce0_34C1Ev kind:function(thumb,size=0x60) addr:0x020bf198
+_ZN21UnkStruct_027e0ce0_34D1Ev kind:function(thumb,size=0x14) addr:0x020bf1f8
+_ZN21UnkStruct_027e0ce0_3419func_ov001_020bf22cEP27SaveFile_00000_0000_Data_D8i kind:function(thumb,size=0x8c) addr:0x020bf20c
+_ZN21UnkStruct_027e0ce0_3419func_ov001_020bf2b8Eb kind:function(thumb,size=0xc0) addr:0x020bf298
+_ZN21UnkStruct_027e0ce0_3419func_ov001_020bf378Ev kind:function(thumb,size=0x44) addr:0x020bf358
+_ZN21UnkStruct_027e0ce0_3419func_ov001_020bf3bcEv kind:function(thumb,size=0xe) addr:0x020bf39c
+_ZN21UnkStruct_027e0ce0_3419func_ov001_020bf3ccEv kind:function(thumb,size=0x30) addr:0x020bf3ac
+_ZN21UnkStruct_027e0ce0_3419func_ov001_020bf3fcEv kind:function(thumb,size=0x2c) addr:0x020bf3dc
+_ZN12CargoManager7DestroyEv kind:function(arm,size=0x2c) addr:0x020bf408
+_ZN18UnkStruct_027e0d007DestroyEv kind:function(arm,size=0x2c) addr:0x020bf434
+_ZN16PassengerManager7DestroyEv kind:function(arm,size=0x2c) addr:0x020bf460
+_ZN18UnkStruct_027e0d00C1Ev kind:function(thumb,size=0x76) addr:0x020bf48c
+_ZN18UnkStruct_027e0d00D1Ev kind:function(thumb,size=0xc) addr:0x020bf504
+_ZN18UnkStruct_027e0d0019func_ov001_020bf530Ev kind:function(thumb,size=0x38) addr:0x020bf510
+_ZN18UnkStruct_027e0d0019func_ov001_020bf568Ev kind:function(thumb,size=0x28) addr:0x020bf548
+_ZN18UnkStruct_027e0d0019func_ov001_020bf590Ev kind:function(thumb,size=0x10c) addr:0x020bf570
+_ZN18UnkStruct_027e0d0019func_ov001_020bf69cEv kind:function(thumb,size=0x94) addr:0x020bf67c
+_ZN18UnkStruct_027e0d0019func_ov001_020bf730Ev kind:function(thumb,size=0x20) addr:0x020bf710
+_ZN18UnkStruct_027e0d0019func_ov001_020bf750Ev kind:function(thumb,size=0x16) addr:0x020bf730
+_ZN18UnkStruct_027e0d0019func_ov001_020bf768Ev kind:function(thumb,size=0x50) addr:0x020bf748
+_ZN18UnkStruct_027e0d0019func_ov001_020bf7b8Ev kind:function(thumb,size=0x2e) addr:0x020bf798
+_ZN8InstanceI18UnkStruct_027e0d00EC2Ev kind:function(thumb,size=0xc) addr:0x020bf7c8
+_ZN8InstanceI18UnkStruct_027e0d00ED2Ev kind:function(thumb,size=0xc) addr:0x020bf7d4
+_ZN12CargoManagerC1Ev kind:function(thumb,size=0x22) addr:0x020bf7e0
+_ZN12CargoManagerD1Ev kind:function(thumb,size=0xc) addr:0x020bf804
+_ZN12CargoManager19func_ov001_020bf830Ev kind:function(thumb,size=0x28) addr:0x020bf810
+_ZN8InstanceI12CargoManagerEC2Ev kind:function(thumb,size=0xc) addr:0x020bf838
+_ZN8InstanceI12CargoManagerED2Ev kind:function(thumb,size=0xc) addr:0x020bf844
+_ZN16PassengerManager19func_ov001_020bf870Ev kind:function(thumb,size=0x44) addr:0x020bf850
+_ZN16PassengerManagerC1Ev kind:function(thumb,size=0x24) addr:0x020bf894
+_ZN16PassengerManagerD1Ev kind:function(thumb,size=0xc) addr:0x020bf8b8
+_ZN16PassengerManager19func_ov001_020bf8e4Ev kind:function(thumb,size=0x28) addr:0x020bf8c4
+_ZN16PassengerManager19func_ov001_020bf90cEv kind:function(thumb,size=0x2) addr:0x020bf8ec
+_ZN16PassengerManager19func_ov001_020bf910Ev kind:function(thumb,size=0x10c) addr:0x020bf8f0
+_ZN16PassengerManager19func_ov001_020bfa1cEv kind:function(thumb,size=0x1c) addr:0x020bf9fc
+_ZN8InstanceI16PassengerManagerEC2Ev kind:function(thumb,size=0xc) addr:0x020bfa18
+_ZN8InstanceI16PassengerManagerED2Ev kind:function(thumb,size=0xc) addr:0x020bfa24
+_ZN24UnkStruct_027e0cf8_08_00C1Eh kind:function(thumb,size=0xc2) addr:0x020bfa30
+_ZN24UnkStruct_027e0cf8_08_00D1Ev kind:function(thumb,size=0xc) addr:0x020bfaf4
+_ZN24UnkStruct_027e0cf8_08_0019func_ov001_020bfb20Ev kind:function(thumb,size=0x1a0) addr:0x020bfb00
+_Z19func_ov001_020bfcc0v kind:function(thumb,size=0x30) addr:0x020bfca0
+_Z19func_ov001_020bfcf0v kind:function(thumb,size=0x30) addr:0x020bfcd0
+_Z19func_ov001_020bfd20v kind:function(thumb,size=0x34) addr:0x020bfd00
+_Z19func_ov001_020bfd54v kind:function(thumb,size=0x30) addr:0x020bfd34
+_ZN14GameModeBattle19func_ov001_020bfd84Ei kind:function(thumb,size=0x4c) addr:0x020bfd64
+_Z19func_ov001_020bfdd0v kind:function(thumb,size=0x3c) addr:0x020bfdb0
+_Z19func_ov001_020bfe0cv kind:function(thumb,size=0x3c) addr:0x020bfdec
+_Z19func_ov001_020bfe48v kind:function(thumb,size=0x3c) addr:0x020bfe28
+_Z19func_ov001_020bfe84v kind:function(thumb,size=0x2c) addr:0x020bfe64
+_ZN24UnkStruct_ov023_020f1d9419func_ov001_020bfeb0Ev kind:function(thumb,size=0x3c) addr:0x020bfe90
+_Z19func_ov001_020bfeecv kind:function(thumb,size=0x10) addr:0x020bfecc
+_Z19func_ov001_020bfefcv kind:function(thumb,size=0x10) addr:0x020bfedc
+_Z19func_ov001_020bff0cv kind:function(thumb,size=0x10) addr:0x020bfeec
+_Z19func_ov001_020bff1cv kind:function(thumb,size=0x10) addr:0x020bfefc
+_ZN14Actor_Derived119func_ov001_020bff2cEv kind:function(thumb,size=0x8) addr:0x020bff0c
+_ZN12ActorUnkLBCK19func_ov001_020bff34Ev kind:function(thumb,size=0x40) addr:0x020bff14
+_ZN20AdventureModeManager6CreateEP23UnkStruct_0204a110_Sub2 kind:function(thumb,size=0x1c) addr:0x020bff54
+_ZN20AdventureModeManagerC1EP23UnkStruct_0204a110_Sub2 kind:function(thumb,size=0x134) addr:0x020bff70
+_ZN20AdventureModeManager8vfunc_10Eiii kind:function(thumb,size=0x10) addr:0x020c00a4
+_ZN20AdventureModeManager19func_ov001_020c00d4Ev kind:function(thumb,size=0x30) addr:0x020c00b4
+_ZN20AdventureModeManager19func_ov001_020c0104Ev kind:function(thumb,size=0x90) addr:0x020c00e4
+_ZN20AdventureModeManager19func_ov001_020c0194Ev kind:function(thumb,size=0x7c) addr:0x020c0174
+_ZN20AdventureModeManager8vfunc_14Ev kind:function(thumb,size=0x364) addr:0x020c01f0
+_ZN20AdventureModeManager8vfunc_18Ev kind:function(thumb,size=0x248) addr:0x020c0554
+_ZN20AdventureModeManager8vfunc_1CEv kind:function(thumb,size=0x40) addr:0x020c079c
+_ZN20AdventureModeManager8vfunc_20Ev kind:function(thumb,size=0x28) addr:0x020c07dc
+_ZN20AdventureModeManager19func_ov001_020c0824Ev kind:function(thumb,size=0x18) addr:0x020c0804
+_ZN20AdventureModeManager19func_ov001_020c083cEv kind:function(thumb,size=0x18) addr:0x020c081c
+_ZN20AdventureModeManager19func_ov001_020c0854Ev kind:function(thumb,size=0x20) addr:0x020c0834
+_ZN20AdventureModeManager19func_ov001_020c0874Ev kind:function(thumb,size=0x20) addr:0x020c0854
+_ZN20AdventureModeManager19func_ov001_020c0894Ev kind:function(thumb,size=0x18) addr:0x020c0874
+_ZN24UnkStruct_ov000_020b4f70D1Ev kind:function(thumb,size=0xc) addr:0x020c088c
+_ZN24AdventureModeManager_15CC1Ev kind:function(thumb,size=0x68) addr:0x020c0898
+_ZN24AdventureModeManager_15CD1Ev kind:function(thumb,size=0x22) addr:0x020c0900
+_ZN17GameModeAdventureC1Ev kind:function(thumb,size=0x58) addr:0x020c0924
+_Z19func_ov001_020c099cv kind:function(thumb,size=0x24) addr:0x020c097c
+_Z19func_ov001_020c09c0v kind:function(thumb,size=0x1c) addr:0x020c09a0
+_ZN20GameModeDownloadPlay19func_ov001_020c09dcEv kind:function(thumb,size=0x48) addr:0x020c09bc
+DetectFlashcart kind:function(arm,size=0xb8,dsprot=(0xac,0x2e8b)) addr:0x020c0a04
+DetectNotFlashcart kind:function(arm,size=0xb8,dsprot=(0xac,0x2e8b)) addr:0x020c0abc
+DetectEmulator kind:function(arm,size=0xb8,dsprot=(0xac,0x2e8b)) addr:0x020c0b74
+DetectNotEmulator kind:function(arm,size=0xb8,dsprot=(0xac,0x2e8b)) addr:0x020c0c2c
+DetectDummy kind:function(arm,size=0x98,dsprot=(0x94,0x2e8b)) addr:0x020c0ce4
+DetectNotDummy kind:function(arm,size=0x98,dsprot=(0x94,0x2e8b)) addr:0x020c0d7c
+DSProt_DetectFlashcart kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c0e14
+DSProt_DetectNotFlashcart kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c0e8c
+DSProt_DetectEmulator kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c0f04
+DSProt_DetectNotEmulator kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c0f7c
+DSProt_DetectDummy kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c0ff4
+DSProt_DetectNotDummy kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c106c
+NitroStaticInit kind:function(arm,size=0x4c) addr:0x020c10e4 local
+Integrity_MACOwner_IsBad kind:function(arm,size=0xd8,dsprot=(0xd4,0xbe28)) addr:0x020c1130
+Integrity_MACOwner_IsGood kind:function(arm,size=0x114,dsprot=(0x110,0xbe28)) addr:0x020c1208
+Integrity_ROMTest_IsBad kind:function(arm,size=0xd8,dsprot=(0xd4,0xbe28)) addr:0x020c131c
+Integrity_ROMTest_IsGood kind:function(arm,size=0x114,dsprot=(0x110,0xbe28)) addr:0x020c13f4
+RunEncrypted_Integrity_MACOwner_IsBad kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1508
+RunEncrypted_Integrity_MACOwner_IsGood kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1580
+RunEncrypted_Integrity_ROMTest_IsBad kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c15f8
+RunEncrypted_Integrity_ROMTest_IsGood kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1670
+NitroStaticInit kind:function(arm,size=0x38) addr:0x020c16e8 local
+clearDataAndInstructionCache kind:function(arm,size=0x20) addr:0x020c1720 local
+Encryptor_CategorizeInstruction kind:function(arm,size=0x3c) addr:0x020c1740
+Encryptor_DecodeFunctionTable kind:function(arm,size=0x110) addr:0x020c177c
+Encryptor_DecryptFunction kind:function(arm,size=0x88,dsprot=0x84) addr:0x020c188c
+Encryptor_EncryptFunction kind:function(arm,size=0x90,dsprot=0x8c) addr:0x020c1914
+NitroStaticInit kind:function(arm,size=0x28) addr:0x020c19a4 local
+MACOwner_IsBad kind:function(arm,size=0xb0,dsprot=(0xac,0xc7ea)) addr:0x020c19cc
+MACOwner_IsGood kind:function(arm,size=0xb0,dsprot=(0xac,0xc7ea)) addr:0x020c1a7c
+RunEncrypted_MACOwner_IsBad kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1b2c
+RunEncrypted_MACOwner_IsGood kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1ba4
+ROMUtil_Read kind:function(arm,size=0x184,dsprot=(0x17c,0xc7ea)) addr:0x020c1c1c
+ROMUtil_CRC32 kind:function(arm,size=0x58,dsprot=(0x54,0xc7ea)) addr:0x020c1da0
+RunEncrypted_ROMUtil_Read kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1df8
+RunEncrypted_ROMUtil_CRC32 kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c1e70
+ROMTest_IsBad kind:function(arm,size=0xc4,dsprot=(0xc4,0xc7ea)) addr:0x020c1ee8
+ROMTest_IsGood kind:function(arm,size=0xc4,dsprot=(0xc4,0xc7ea)) addr:0x020c1fac
+RunEncrypted_ROMTest_IsBad kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c2070
+RunEncrypted_ROMTest_IsGood kind:function(arm,size=0x78,dsprot=0x68) addr:0x020c20e8
+NitroStaticInit kind:function(arm,size=0x48) addr:0x020c2160 local
+RC4_Init kind:function(arm,size=0x74,dsprot=0x74) addr:0x020c21a8
+RC4_Byte kind:function(arm,size=0x4c,dsprot=0x4c) addr:0x020c221c
+RC4_InitSBox kind:function(arm,size=0x24,dsprot=0x24) addr:0x020c2268
+RC4_EncryptInstructions kind:function(arm,size=0x108,dsprot=0x108) addr:0x020c228c
+RC4_DecryptInstructions kind:function(arm,size=0x10c,dsprot=0x108) addr:0x020c2394
+RC4_InitAndEncryptInstructions kind:function(arm,size=0x58,dsprot=0x58) addr:0x020c24a0
+RC4_InitAndDecryptInstructions kind:function(arm,size=0x58,dsprot=0x58) addr:0x020c24f8
+NitroStaticInit kind:function(arm,size=0x50) addr:0x020c2550 local
+data_ov001_020c25a0 kind:data(any) addr:0x020c25a0
+data_ov001_020c25b4 kind:data(any) addr:0x020c25b4
+data_ov001_020c25dc kind:data(any) addr:0x020c25dc
+data_ov001_020c2624 kind:data(any) addr:0x020c2604 local
+data_ov001_020c262e kind:data(any) addr:0x020c260e local
+data_ov001_020c2638 kind:data(any) addr:0x020c2618 local
+data_ov001_020c264c kind:data(any) addr:0x020c262c local
+data_ov001_020c26bc kind:data(any) addr:0x020c269c local
+data_ov001_020c274c kind:data(any) addr:0x020c272c local
+data_ov001_020c2750 kind:data(any) addr:0x020c2730 local
+data_ov001_020c275e kind:data(any) addr:0x020c273e local
+data_ov001_020c276c kind:data(any) addr:0x020c274c
+data_ov001_020c27a8 kind:data(any) addr:0x020c2788
+DSProt_Garbage kind:data(any) addr:0x020c27d4
+bad_mac_addr kind:data(byte[6]) addr:0x020c27ec local
+__sinit_CourseList.cpp kind:function(thumb,size=0x24) addr:0x020c27f4 local
+__sinit_Course/MapManagerBase_001.cpp kind:function(thumb,size=0xb8) addr:0x020c2818
+__sinit_code_020c099c.cpp kind:function(thumb,size=0x10) addr:0x020c28d0 local
+.p__sinit_CourseList.cpp kind:data(word) addr:0x020c28e0 local
+.p__sinit_Course/MapManagerBase_001.cpp kind:data(word) addr:0x020c28e4
+.p__sinit_code_020c099c.cpp kind:data(word) addr:0x020c28e8 local
+NitroStaticInit_11 kind:data(word) addr:0x020c28ec local
+NitroStaticInit_8 kind:data(word) addr:0x020c28f0 local
+NitroStaticInit_6 kind:data(word) addr:0x020c28f4 local
+NitroStaticInit_10 kind:data(word) addr:0x020c28f8 local
+NitroStaticInit_11 kind:data(word) addr:0x020c28fc local
+@433 kind:data(byte[22]) addr:0x020c2920 local
+@450 kind:data(byte[22]) addr:0x020c2938 local
+@3570 kind:data(byte[18]) addr:0x020c2950 local
+@3571 kind:data(byte[4]) addr:0x020c2964 local
+@3572 kind:data(byte[26]) addr:0x020c2968 local
+@3573 kind:data(byte[24]) addr:0x020c2984 local
+@3574 kind:data(byte[25]) addr:0x020c299c local
+@3575 kind:data(byte[23]) addr:0x020c29b8 local
+@3576 kind:data(byte[4]) addr:0x020c29d0 local
+_ZTV14MapManagerBase kind:data(any) addr:0x020c29d4
+data_ov001_020c2a40 kind:data(any) addr:0x020c2a20
+data_ov001_020c2a34 kind:data(any) addr:0x020c2a34
+data_ov001_020c2a48 kind:data(any) addr:0x020c2a48
+data_ov001_020c2a5c kind:data(any) addr:0x020c2a5c
+data_ov001_020c2a70 kind:data(any) addr:0x020c2a70
+data_ov001_020c2a78 kind:data(any) addr:0x020c2a78
+data_ov001_020c2a8c kind:data(any) addr:0x020c2a8c
+data_ov001_020c2aa0 kind:data(any) addr:0x020c2aa0
+data_ov001_020c2ab4 kind:data(any) addr:0x020c2ab4
+data_ov001_020c2ad0 kind:data(any) addr:0x020c2ad0
+data_ov001_020c2aec kind:data(any) addr:0x020c2aec
+data_ov001_020c2b04 kind:data(any) addr:0x020c2b04
+@5615 kind:data(byte[12]) addr:0x020c2b1c local
+@5616 kind:data(byte[13]) addr:0x020c2b28 local
+@5617 kind:data(byte[12]) addr:0x020c2b38 local
+@5618 kind:data(byte[5]) addr:0x020c2b44 local
+@5619 kind:data(byte[6]) addr:0x020c2b4c local
+@5620 kind:data(byte[6]) addr:0x020c2b54 local
+@5621 kind:data(byte[6]) addr:0x020c2b5c local
+@5622 kind:data(byte[6]) addr:0x020c2b64 local
+@5623 kind:data(byte[6]) addr:0x020c2b6c local
+@5624 kind:data(byte[6]) addr:0x020c2b74 local
+@5625 kind:data(byte[5]) addr:0x020c2b7c local
+@5626 kind:data(byte[5]) addr:0x020c2b84 local
+@5627 kind:data(byte[6]) addr:0x020c2b8c local
+@5628 kind:data(byte[6]) addr:0x020c2b94 local
+@5629 kind:data(byte[6]) addr:0x020c2b9c local
+@5630 kind:data(byte[6]) addr:0x020c2ba4 local
+@5631 kind:data(byte[6]) addr:0x020c2bac local
+@5632 kind:data(byte[6]) addr:0x020c2bb4 local
+@5633 kind:data(byte[6]) addr:0x020c2bbc local
+@5634 kind:data(byte[6]) addr:0x020c2bc4 local
+@5635 kind:data(byte[7]) addr:0x020c2bcc local
+@5636 kind:data(byte[7]) addr:0x020c2bd4 local
+@5637 kind:data(byte[7]) addr:0x020c2bdc local
+@5638 kind:data(byte[11]) addr:0x020c2be4 local
+@5639 kind:data(byte[7]) addr:0x020c2bf0 local
+@5640 kind:data(byte[17]) addr:0x020c2bf8 local
+@5641 kind:data(byte[7]) addr:0x020c2c0c local
+@5642 kind:data(byte[4]) addr:0x020c2c14 local
+@5643 kind:data(byte[9]) addr:0x020c2c18 local
+@5644 kind:data(byte[12]) addr:0x020c2c24 local
+@5645 kind:data(byte[9]) addr:0x020c2c30 local
+@5646 kind:data(byte[12]) addr:0x020c2c3c local
+@5647 kind:data(byte[6]) addr:0x020c2c48 local
+@4095 kind:data(byte[6]) addr:0x020c2c50 local
+@4096 kind:data(byte[7]) addr:0x020c2c58 local
+@2191 kind:data(byte[5]) addr:0x020c2c60 local
+@2192 kind:data(byte[6]) addr:0x020c2c68 local
+@2193 kind:data(byte[6]) addr:0x020c2c70 local
+@2194 kind:data(byte[6]) addr:0x020c2c78 local
+@2195 kind:data(byte[7]) addr:0x020c2c80 local
+@2196 kind:data(byte[7]) addr:0x020c2c88 local
+@2197 kind:data(byte[7]) addr:0x020c2c90 local
+@2198 kind:data(byte[8]) addr:0x020c2c98 local
+@2199 kind:data(byte[8]) addr:0x020c2ca0 local
+@2200 kind:data(byte[8]) addr:0x020c2ca8 local
+@2201 kind:data(byte[10]) addr:0x020c2cb0 local
+@2202 kind:data(byte[12]) addr:0x020c2cbc local
+@2203 kind:data(byte[12]) addr:0x020c2cc8 local
+data_ov001_020c2cf4 kind:data(any) addr:0x020c2cd4 local
+@1725 kind:data(byte[9]) addr:0x020c2d0c local
+@1756 kind:data(byte[14]) addr:0x020c2d18 local
+@1757 kind:data(byte[14]) addr:0x020c2d28 local
+@1758 kind:data(byte[7]) addr:0x020c2d38 local
+@1759 kind:data(byte[8]) addr:0x020c2d40 local
+@2363 kind:data(byte[6]) addr:0x020c2d48 local
+@2364 kind:data(byte[10]) addr:0x020c2d50 local
+@2365 kind:data(byte[8]) addr:0x020c2d5c local
+@2366 kind:data(byte[6]) addr:0x020c2d64 local
+@2367 kind:data(byte[12]) addr:0x020c2d6c local
+@2368 kind:data(byte[5]) addr:0x020c2d78 local
+@2369 kind:data(byte[10]) addr:0x020c2d80 local
+@2370 kind:data(byte[10]) addr:0x020c2d8c local
+@2371 kind:data(byte[10]) addr:0x020c2d98 local
+@2372 kind:data(byte[10]) addr:0x020c2da4 local
+@2373 kind:data(byte[10]) addr:0x020c2db0 local
+@2374 kind:data(byte[5]) addr:0x020c2dbc local
+@2375 kind:data(byte[5]) addr:0x020c2dc4 local
+@2664 kind:data(byte[20]) addr:0x020c2dcc local
+@2665 kind:data(byte[7]) addr:0x020c2de0 local
+@2666 kind:data(byte[8]) addr:0x020c2de8 local
+@2667 kind:data(byte[6]) addr:0x020c2df0 local
+@2668 kind:data(byte[6]) addr:0x020c2df8 local
+@2669 kind:data(byte[9]) addr:0x020c2e00 local
+@0 kind:data(byte[17]) addr:0x020c2e0c local
+@1 kind:data(byte[18]) addr:0x020c2e20 local
+@2 kind:data(byte[19]) addr:0x020c2e34 local
+@3 kind:data(byte[21]) addr:0x020c2e48 local
+@4 kind:data(byte[22]) addr:0x020c2e60 local
+@5 kind:data(byte[22]) addr:0x020c2e78 local
+@7 kind:data(byte[22]) addr:0x020c2e90 local
+@8 kind:data(byte[22]) addr:0x020c2ea8 local
+@9 kind:data(byte[22]) addr:0x020c2ec0 local
+@10 kind:data(byte[23]) addr:0x020c2ed8 local
+@11 kind:data(byte[23]) addr:0x020c2ef0 local
+data_ov001_020c2f28 kind:data(any) addr:0x020c2f08 local
+@13 kind:data(byte[21]) addr:0x020c2f38 local
+@14 kind:data(byte[17]) addr:0x020c2f50 local
+@15 kind:data(byte[22]) addr:0x020c2f64 local
+@16 kind:data(byte[13]) addr:0x020c2f7c local
+@17 kind:data(byte[5]) addr:0x020c2f8c local
+@18 kind:data(byte[16]) addr:0x020c2f94 local
+_ZTV21UnkStruct_027e0cec_18 kind:data(any) addr:0x020c2fa4
+data_ov001_020c2fd4 kind:data(byte[4]) addr:0x020c2fb4 local
+_ZGVN14StaticInstanceI16CourseInitBinaryE9sInstanceE kind:bss addr:0x020c2fc0
+_ZN14StaticInstanceI16CourseInitBinaryE9sInstanceE kind:bss addr:0x020c2fc4
+data_ov001_020c40c8 kind:bss addr:0x020c40c8
+data_ov001_020c40d4 kind:bss addr:0x020c40d4
+data_ov001_020c46f4 kind:bss addr:0x020c46d4 local
+data_ov001_020c46f8 kind:bss addr:0x020c46d8 local
+data_ov001_020c46fc kind:bss addr:0x020c46dc local
+DSProt_BSS kind:bss(size=0x4) addr:0x020c46e0

@@ -29,7 +29,6 @@ data_027e0200 kind:bss addr:0x027e0200
 data_027e0204 kind:bss addr:0x027e0204
 data_027e0208 kind:bss addr:0x027e0208
 data_027e0210 kind:bss addr:0x027e0210
-data_027e0254 kind:bss addr:0x027e0254
 data_027e0288 kind:bss addr:0x027e0288
 data_027e02b0 kind:bss addr:0x027e02b0
 gGeomMatrix kind:bss addr:0x027e02c4
@@ -72,8 +71,6 @@ data_027e0958 kind:bss addr:0x027e0958
 data_027e095c kind:bss addr:0x027e095c
 data_027e0960 kind:bss addr:0x027e0960
 data_027e0964 kind:bss addr:0x027e0964
-data_027e0970 kind:bss addr:0x027e0970
-data_027e0988 kind:bss addr:0x027e0988
 gpCurrentGameModeMgr kind:bss addr:0x027e0994
 data_027e0998 kind:bss addr:0x027e0998
 data_027e099c kind:bss addr:0x027e099c
@@ -104,7 +101,7 @@ data_027e0cb8 kind:bss addr:0x027e0cb8
 data_027e0cbc kind:bss addr:0x027e0cbc
 data_027e0cc0 kind:bss addr:0x027e0cc0
 data_027e0ccc kind:bss addr:0x027e0ccc
-data_027e0cd8 kind:bss addr:0x027e0cd8
+gpCourseManager kind:bss addr:0x027e0cd8
 data_027e0cdc kind:bss addr:0x027e0cdc
 data_027e0ce0 kind:bss addr:0x027e0ce0
 gpActorManager kind:bss addr:0x027e0ce4
@@ -124,12 +121,12 @@ data_027e0d18 kind:bss addr:0x027e0d18
 data_027e0d1c kind:bss addr:0x027e0d1c
 data_027e0d20 kind:bss addr:0x027e0d20
 data_027e0d24 kind:bss addr:0x027e0d24
-data_027e0d28 kind:bss addr:0x027e0d28
+gpActorUnkSGMG kind:bss addr:0x027e0d28
 data_027e0d2c kind:bss addr:0x027e0d2c
 data_027e0d30 kind:bss addr:0x027e0d30
 data_027e0d34 kind:bss addr:0x027e0d34
 data_027e0d38 kind:bss addr:0x027e0d38
-data_027e0d3c kind:bss addr:0x027e0d3c
+gpActorUnkZLSL kind:bss addr:0x027e0d3c
 data_027e0d40 kind:bss addr:0x027e0d40
 data_027e0d44 kind:bss addr:0x027e0d44
 data_027e0d48 kind:bss addr:0x027e0d48

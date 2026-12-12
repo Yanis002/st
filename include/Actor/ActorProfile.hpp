@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Actor/ActorId.hpp"
-#include "Physics/Cylinder.hpp"
+#include "Physics/Sphere.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/Common.hpp"
 #include "profile.hpp"
@@ -12,18 +12,17 @@ class Actor;
 class ActorProfile {
 public:
     /* 00 (vtable) */
-    /* 04 */ Cylinder mUnk_04;
+    /* 04 */ Sphere mUnk_04;
     /* 14 */ unk8 mUnk_14;
     /* 15 */ bool mUnk_15;
-    /* 16 */ unk8 mUnk_16;
-    /* 17 */ unk8 mUnk_17;
+    /* 16 */ unk8 mUnk_16[2]; //! TODO: at least two element
     /* 18 */ unk8 mUnk_18;
     /* 19 */ unk8 mUnk_19;
     /* 1A */ unk16 mUnk_1A;
     /* 1C */ unk16 mUnk_1C;
     /* 1E */ u16 mUnk_1E;
     /* 20 */ ActorId mActorId;
-    /* 24 */ unk32 mUnk_24;
+    /* 24 */ ActorId mUnk_24;
     /* 28 */ unk32 mUnk_28;
     /* 2C */ unk32 mUnk_2C;
     /* 30 */ unk32 mUnk_30;
@@ -35,8 +34,8 @@ public:
     ActorProfile(ActorId actorId);
     ~ActorProfile();
 
-    /* 00 */ virtual Actor *Create() = 0;
-    /* 04 */ virtual unk32 vfunc_04();
+    /* 00 */ virtual Actor* Create() = 0;
+    /* 04 */ virtual UnkActorFileSystem2* vfunc_04();
     /* 08 */ virtual void vfunc_08();
     /* 0C */ virtual void vfunc_0C();
     /* 10 */ virtual void vfunc_10();
@@ -59,7 +58,7 @@ public:
     ActorProfile_Derived1(ActorId actorId1, ActorId actorId2);
     ~ActorProfile_Derived1();
 
-    /* 04 */ virtual unk32 vfunc_04() override;
+    /* 04 */ virtual UnkActorFileSystem2* vfunc_04() override;
     /* 10 */ virtual void vfunc_10() override;
     /* 14 */ virtual void vfunc_14() override;
     /* 18 */ virtual void vfunc_18() override;
@@ -73,10 +72,10 @@ public:
     ActorProfile_Derived2(ActorId actorId1, ActorId actorId2) :
         ActorProfile_Derived1(actorId1, actorId2) {}
 
-    /* 04 */ virtual unk32 vfunc_04() override; // func_ov000_02097944
-    /* 10 */ virtual void vfunc_10() override;  // func_ov000_0209794c
-    /* 14 */ virtual void vfunc_14() override;  // func_ov000_0209796c
-    /* 18 */ virtual void vfunc_18() override;  // func_ov000_02097998
+    /* 04 */ virtual UnkActorFileSystem2* vfunc_04() override; // func_ov000_02097944
+    /* 10 */ virtual void vfunc_10() override;                 // func_ov000_0209794c
+    /* 14 */ virtual void vfunc_14() override;                 // func_ov000_0209796c
+    /* 18 */ virtual void vfunc_18() override;                 // func_ov000_02097998
 };
 
 // typedef ActorProfile *(*GetActorProfile)();

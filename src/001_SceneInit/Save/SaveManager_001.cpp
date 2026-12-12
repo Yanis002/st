@@ -1,14 +1,13 @@
+#include "CommonFuncs.hpp"
 #include "Game/Game.hpp"
 #include "Save/SaveManager.hpp"
 #include "Unknown/UnkStruct_02049b80.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 
-extern "C" unk32 func_020328c8(void *, void *, size_t);
-
 void SaveManager::func_ov001_020ba670() {
     this->mUnk_000 = new(HeapIndex_1) SaveManager_00(0);
 
-    GameSaveSlot *pGameSlot = gGame.mpSaveSlot;
+    GameSaveSlot* pGameSlot = gGame.mpSaveSlot;
     this->mUnk_000->unk_00  = pGameSlot->mInfoData.unk_000;
     MI_CpuCopyFast(&pGameSlot->mInfoData.unk_158, &this->mUnk_000->unk_004, sizeof(SaveFile_00000_0000_Data_158));
 
@@ -32,8 +31,8 @@ void SaveManager::func_ov001_020ba7a8() {
 }
 
 void SaveManager::func_ov001_020ba7c8(u16 saveSlotIndex) {
-    SaveSlot *pMgrSlot      = &this->mpSaveFile->mSlots[saveSlotIndex];
-    GameSaveSlot *pGameSlot = gGame.mpSaveSlot;
+    SaveSlot* pMgrSlot      = &this->mpSaveFile->mSlots[saveSlotIndex];
+    GameSaveSlot* pGameSlot = gGame.mpSaveSlot;
 
     MI_CpuCopyFast(pMgrSlot->mInfoData, &pGameSlot->mInfoData, sizeof(SaveInfoData));
     MI_CpuCopyFast(pMgrSlot->mTreasureData, &pGameSlot->mTreasureData, sizeof(SaveTreasureData));
@@ -48,7 +47,6 @@ void SaveManager::func_ov001_020ba7c8(u16 saveSlotIndex) {
     }
 }
 
-// https://decomp.me/scratch/PykmO
 void SaveManager::func_ov001_020ba858(void) {
     if (this->mUnk_244 != NULL) {
         return;
@@ -60,17 +58,17 @@ void SaveManager::func_ov001_020ba858(void) {
 
     if (this->mUnk_206 >= 0 && this->mUnk_214 == 0) {
         CARD_LockBackup(this->mCardId);
-        CARD_ReadFlashAsync(this->mUnk_206 * 0x7A700 + offsetof(SaveSlot, mUnk_2500), this->mUnk_244,
-                            sizeof(SaveManager_244) * 2, NULL, NULL);
+        CARD_ReadFlashAsync(this->GetOffset() + offsetof(SaveSlot, mUnk_2500), this->mUnk_244, sizeof(SaveManager_244) * 2,
+                            NULL, NULL);
         this->mResultCode = CARD_GetResultCode();
         CARD_UnlockBackup(this->mCardId);
 
-        if (this->mResultCode != CARD_RESULT_SUCCESS) {
+        if (this->mResultCode != CARD_RESULT_FAILURE) {
             this->mUnk_214 = 1;
         }
 
-        unk32 uVar3 = func_020328c8(&this->mUnk_004, &this->mUnk_244[0], sizeof(SaveManager_244) - 2);
-        unk32 uVar4 = func_020328c8(&this->mUnk_004, &this->mUnk_244[1], sizeof(SaveManager_244) - 2);
+        unk32 uVar3 = MATH_CalcCRC16(&this->mUnk_004, &this->mUnk_244[0], sizeof(SaveManager_244) - 2);
+        unk32 uVar4 = MATH_CalcCRC16(&this->mUnk_004, &this->mUnk_244[1], sizeof(SaveManager_244) - 2);
 
         bool unk_7E_0 = uVar3 == this->mUnk_244[0].mUnk_7E;
         bool unk_7E_1 = uVar4 == this->mUnk_244[1].mUnk_7E;

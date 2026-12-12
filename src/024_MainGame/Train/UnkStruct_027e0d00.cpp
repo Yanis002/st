@@ -1,12 +1,10 @@
 #include "Unknown/UnkStruct_027e0d00.hpp"
+#include "CommonFuncs.hpp"
 #include "MainGame/CargoManager.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "versions.h"
-
-extern "C" bool func_ov026_020f4be0(int, int);
-extern "C" unk32 func_02012fc4(unk32);
 
 const UnkStruct_ov024_020d7624 data_ov024_020d7624 = {0x13, {0}};
 static const unk32 data_ov024_020d764c[]           = {0x0320, 0x0300, 0x0500, 0x0200};
@@ -15,8 +13,8 @@ static const unk32 data_ov024_020d762c[]           = {0x444C, 0x2178, 0x203C, 0x
 static const unk32 data_ov024_020d765c[]           = {0x0080, 0x0000, 0x0000, 0x0000};
 const unk32 data_ov024_020d766c[]                  = {0x0004, 0x0610, 0x03F0, 0x0450};
 
-void UnkStruct_027e0d00::func_ov024_020d47c4(unk32 *param1, unk32 *param2, unk32 param3) {
-    UnkStruct_027e0ce0_34 *ptr = UnkStruct_027e0ce0::func_ov000_0205c904();
+void UnkStruct_027e0d00::func_ov024_020d47c4(unk32* param1, unk32* param2, unk32 param3) {
+    UnkStruct_027e0ce0_34* ptr = UnkStruct_027e0ce0::func_ov000_0205c904();
 
     if (param3 < ptr->mUnk_2C) {
         *param1 = ptr->func_ov024_020d3dec(param3);
@@ -30,7 +28,7 @@ void UnkStruct_027e0d00::func_ov024_020d47c4(unk32 *param1, unk32 *param2, unk32
     }
 }
 
-UnkStruct_027e0d00 *UnkStruct_027e0d00::Create() {
+UnkStruct_027e0d00* UnkStruct_027e0d00::Create() {
     return new(HeapIndex_1) UnkStruct_027e0d00();
 }
 
@@ -71,7 +69,7 @@ void UnkStruct_027e0d00::func_ov024_020d49ec(unk32 param1, unk32 param2) {
 }
 
 void UnkStruct_027e0d00::func_ov024_020d4a50() {
-    UnkStruct_027e0ce0_34 *ptr = UnkStruct_027e0ce0::func_ov000_0205c904();
+    UnkStruct_027e0ce0_34* ptr = UnkStruct_027e0ce0::func_ov000_0205c904();
 
     for (int i = 0; i < MAX_TRAIN_PARTS; i++) {
         unk32 local_1c = -1;
@@ -96,7 +94,7 @@ void UnkStruct_027e0d00::func_ov024_020d4ab4() {
 }
 
 #if IS_JP
-extern "C" void func_ov000_0205a1f4(void *, int, int, int, int);
+
 #endif
 
 void UnkStruct_027e0d00::func_ov024_020d4af4() {
@@ -113,12 +111,12 @@ void UnkStruct_027e0d00::func_ov024_020d4af4() {
         unk32 local_20 = -1;
 
         UnkStruct_027e0d00::func_ov024_020d47c4(&local_1c, &local_20, i);
-        UnkStruct_027e0d00_20 *pUnk20 = this->mUnk_020[local_1c][local_20];
+        UnkStruct_027e0d00_20* pUnk20 = this->mUnk_020[local_1c][local_20];
 
         if (pUnk20 != NULL && pUnk20->mUnk_20.mUnk_04 != NULL) {
 #if IS_JP
-            UnkStruct_027e0d00_00 *ptr = this->mUnk_000[local_1c];
-            func_ov000_0205a1f4(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
+            UnkStruct_027e0d00_00* ptr = this->mUnk_000[local_1c];
+            func_ov000_02058c74(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
 #endif
 
             pUnk20->func_ov000_02058914(this->mUnk_000[local_1c]);
@@ -177,8 +175,8 @@ void UnkStruct_027e0d00::func_ov024_020d4d10() {
 void UnkStruct_027e0d00::func_ov024_020d4d44() {
     if (this->mUnk_0F4 != NULL && this->mUnk_0F4->mUnk_20.mUnk_04 != NULL) {
 #if IS_JP
-        UnkStruct_027e0d00_00 *ptr = this->mUnk_0F8;
-        func_ov000_0205a1f4(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
+        UnkStruct_027e0d00_00* ptr = this->mUnk_0F8;
+        func_ov000_02058c74(ptr, ptr->mUnk_1C, ptr->mUnk_20, ptr->mUnk_24, ptr->mUnk_1B);
 #endif
         this->mUnk_0F4->func_ov000_02058914(this->mUnk_0F8);
     }
@@ -199,9 +197,9 @@ void UnkStruct_027e0d00::func_ov024_020d4df8() {
     }
 }
 
-G3d_Model *UnkStruct_027e0d00::func_ov024_020d4e3c(unk32 param1) {
+G3d_Model* UnkStruct_027e0d00::func_ov024_020d4e3c(unk32 param1) {
     if (this->mUnk_0B0[param1] != NULL) {
-        return G3d_GetModelPtr(this->mUnk_0B0[param1]->mUnk_50);
+        return NNS_G3dGetMdl(this->mUnk_0B0[param1]->mUnk_50);
     }
 
     return NULL;

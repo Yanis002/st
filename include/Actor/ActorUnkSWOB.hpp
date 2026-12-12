@@ -2,7 +2,7 @@
 
 #include "Actor/Actor.hpp"
 #include "Actor/ActorProfile.hpp"
-#include "Actor/ActorRef.hpp"
+#include "RefStruct.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -22,13 +22,13 @@ public:
     /* 9C */ unk16 mUnk_9E;
     /* A0 */ unk16 mUnk_A0;
     /* A0 */ unk16 mUnk_A2;
-    /* A4 */ ActorRefElem mUnk_A4[5];
+    /* A4 */ RefElem mUnk_A4[5];
     /* B8 */
 
     ActorUnkSWOB();
 
-    /* 18 */ virtual bool vfunc_18(unk32 param1) override;
-    /* 20 */ virtual void vfunc_20() override;
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 20 */ virtual void Update() override;
 
     bool func_ov000_0209a948(void);
     void SetState(ActorState state);
@@ -41,7 +41,7 @@ public:
 
     ActorProfileUnkSWOB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWOB *GetProfile();
+    static ActorProfileUnkSWOB* GetProfile();
 };

@@ -1,5 +1,5 @@
 #include "Actor/Actor.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
+#include "Course/CourseManager.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include <nitro/mi.h>
 
@@ -13,8 +13,7 @@ Actor::Actor() {
     this->mUnk_40 = 0;
     this->mUnk_48 = 4;
     this->mState  = ActorState_None;
-    this->mUnk_50 = 0;
-    this->mUnk_52 = 0;
+    this->mTimer.SetAlt(0, 0);
     this->mUnk_54 = 0;
     this->ResetFlags();
     this->mUnk_5C.mUnk_28 = 0;
@@ -24,8 +23,8 @@ Actor::Actor() {
     MI_CpuCopyFast(&data_ov000_020b539c_eur.mUnk_00, &this->mUnk_5C, sizeof(ActorParams));
     VecFx32_Copy(&this->mUnk_5C.mInitialPos, &this->mPos);
     VecFx32_Copy(&this->mUnk_5C.mInitialPos, &this->mPrevPos);
-    this->mAngle = this->mUnk_5C.mInitialAngle;
-    SET_FLAGS(this->mFlags, ActorFlag_Alive, ActorFlag_Visible, ActorFlag_Active, ActorFlag_14);
+    this->mAngle.angle_s = this->mUnk_5C.mInitialAngle;
+    INIT_FLAGS(this->mFlags, ActorFlag_Alive, ActorFlag_Visible, ActorFlag_Active, ActorFlag_14);
     this->mUnk_44 = 0xFF;
     this->mUnk_46 = 0;
     this->func_ov000_0209862c(0);
@@ -34,40 +33,38 @@ Actor::Actor() {
 
 Actor::~Actor() {}
 
-// non-matching (equivalent)
-void Actor::func_ov000_0209848c(ActorProfile *param1) {
-    Cylinder *temp_r3 = &param1->mUnk_04;
-    unk32 unk_1c      = param1->mUnk_1C;
+void Actor::func_ov000_0209848c(ActorProfile* param1) {
+    Sphere* temp_r3 = &param1->mUnk_04;
+    unk32 temp_r2   = param1->mUnk_1C;
 
     this->mpProfile = param1;
-
-    this->mUnk_34  = &param1->mUnk_04;
-    this->mUnk_30  = &param1->mUnk_04;
-    this->mYOffset = unk_1c;
+    this->mUnk_34   = temp_r3;
+    this->mUnk_30   = temp_r3;
+    this->mYOffset  = temp_r2;
 }
 
-bool Actor::vfunc_18(unk32 param1) {
+bool Actor::Init(unk32 param1) {
     return true;
 }
 
-void Actor::vfunc_1C() {}
+void Actor::Setup() {}
 
-void Actor::vfunc_20() {}
+void Actor::Update() {}
 
 void Actor::vfunc_24() {}
 
-void Actor::vfunc_28() {}
+void Actor::vfunc_28(Actor_vfunc_30* param1) {}
 
 void Actor::vfunc_2C(unk32 param1) {}
 
-void Actor::vfunc_30(Actor_vfunc_30 *param1) {}
+void Actor::vfunc_30(Actor_vfunc_30* param1) {}
 
 unk32 Actor::vfunc_34() {
     return 1;
 }
 
 void Actor::func_ov000_020984d0() {
-    UNSET_FLAG(this->mFlags, ActorFlag_Alive);
+    this->Kill();
 
     if (GET_FLAG(this->mFlags, ActorFlag_16)) {
         this->func_ov000_020984f0();
@@ -76,19 +73,19 @@ void Actor::func_ov000_020984d0() {
 
 void Actor::func_ov000_020984f0() {
     if (this->mUnk_5C.mUnk_24 >= 0) {
-        data_027e0cd8->func_ov000_02081ecc(this->mUnk_5C.mUnk_24, 1);
+        gpCourseManager->func_ov000_02081ecc(this->mUnk_5C.mUnk_24, 1);
     }
 }
 
-void Actor::GetOffsetPos(VecFx32 *pPos) const {
+void Actor::GetOffsetPos(VecFx32* pPos) const {
     pPos->x = this->mPos.x;
     pPos->y = this->mPos.y;
     pPos->z = this->mPos.z;
     pPos->y += this->mYOffset;
 }
 
-VecFx32 *Actor::func_ov000_0209853c(unk32 param1) {
-    return data_027e0ce0->func_01fff148(param1);
+VecFx32* Actor::func_ov000_0209853c(PlayerType playerType) {
+    return data_027e0ce0->func_01fff148(playerType);
 }
 
 bool Actor::vfunc_04() {
@@ -105,18 +102,18 @@ unk8 Actor::vfunc_0C() {
 
 bool Actor::Grab(ActorGrabParams grabParams) {
     // fake match?
-    if (GET_FLAG((volatile ActorFlags *) this->mFlags, ActorFlag_Grabbed)) {
+    if (GET_FLAG((volatile ActorFlags*) this->mFlags, ActorFlag_Grabbed)) {
         return false;
     }
 
     SET_FLAG(this->mFlags, ActorFlag_Grabbed);
 
-    switch (grabParams.unk_00) {
+    switch (grabParams.mUnk_00.acRef.type_index) {
         case 0x100:
         case 0x101: {
-            u16 var_r3 = grabParams.unk_02;
+            u16 var_r3 = grabParams.mUnk_00.acRef.unk_id;
 
-            if (grabParams.unk_00 == 0x101) {
+            if (grabParams.mUnk_00.acRef.type_index == 0x101) {
                 var_r3 = 0;
             }
 
@@ -130,9 +127,9 @@ bool Actor::Grab(ActorGrabParams grabParams) {
     return true;
 }
 
-bool Actor::Drop(ActorGrabParams param2, const VecFx32 *pVel) {
+bool Actor::Drop(ActorGrabParams param2, const VecFx32* pVel) {
     // fake match?
-    if (!GET_FLAG((volatile ActorFlags *) this->mFlags, ActorFlag_Grabbed)) {
+    if (!GET_FLAG((volatile ActorFlags*) this->mFlags, ActorFlag_Grabbed)) {
         return false;
     }
 

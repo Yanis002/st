@@ -4,6 +4,9 @@
 #include "System/SysNew.hpp"
 #include "types.h"
 
+class Actor;
+class FileSelectManager_UnkDrawBase;
+
 // members 00 04 and 08 are used in data_ov000_020b1d74 to figure out which overlay to load next in slot 1
 class UnkStruct_0204a088 : public AutoInstance<UnkStruct_0204a088> {
 public:
@@ -21,20 +24,38 @@ public:
     /* 128 */ unk16 mUnk_128;
     /* 12C */
 
+    const BOOL IsUnknownCheck1(unk32 value1, unk32 value2) const {
+        bool ret = false;
+
+        if (!(this->mUnk_04 != value1 || this->mUnk_08 != value2)) {
+            ret = true;
+        }
+
+        return ret;
+    }
+
+    const bool IsUnknownCheck2(unk32 value1, unk32 value2) const {
+        return this->mUnk_04 == value1 && this->mUnk_08 == value2;
+    }
+
+    const bool IsUnknownCheck3(unk32 value1, unk32 value2) const {
+        return *(volatile u32*) &this->mUnk_04 != value1 || this->mUnk_08 != value2;
+    }
+
     UnkStruct_0204a088();
 
     // overlay 0
     void func_ov000_02061098(void);
-    void func_ov000_020611dc(void *param1, unk32 param2);
+    void func_ov000_020611dc(FileSelectManager_UnkDrawBase* param1, unk32 param2);
     bool func_ov000_020611fc(unk32 param2); // sets new index
-    bool func_ov000_02061224(void);
+    void func_ov000_02061224(void);
     void func_ov000_02061230(void);
     void func_ov000_02061248(void);
 
     // overlay 1
     void func_ov001_020bd6f8();
 
-    static UnkStruct_0204a088 *Create();
+    static UnkStruct_0204a088* Create();
 };
 
-extern UnkStruct_0204a088 *data_0204a088;
+extern UnkStruct_0204a088* data_0204a088;

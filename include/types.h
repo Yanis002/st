@@ -17,25 +17,20 @@ typedef s32 unk32;
             PTMFCallback callback;                             \
         };
 
-    #define CALL_PTMF(type, data, ...)          \
-        {                                       \
-            type &ptr = (data);                 \
-            (this->*ptr.callback)(__VA_ARGS__); \
-        }
+    #define DECL_PTMF_RET(name, ret, ...)                     \
+        template <typename T, typename R = ret> struct name { \
+            typedef R (T::*PTMFCallback)(__VA_ARGS__);        \
+                                                              \
+            PTMFCallback callback;                            \
+        };
 
-    #define STATIC_CALL_PTMF(type, data, thisx, ...) \
-        {                                            \
-            type &ptr = (data);                      \
-            ((thisx)->*ptr.callback)(__VA_ARGS__);   \
-        }
-
-    #define STATIC_PTMFCALLBACK(type, data, thisx, ...) \
-        {                                               \
-            type::PTMFCallback &ptr = (data);           \
-            ((thisx)->*ptr)(__VA_ARGS__);               \
-        }
+    #define CALL_PTMF(data, ...) (this->*(data).callback)(__VA_ARGS__)
+    #define CALL_PTMF_RET(data, ...) ptmfResult = (this->*(data).callback)(__VA_ARGS__)
+    #define STATIC_CALL_PTMF(data, thisx, ...) ((thisx)->*(data).callback)(__VA_ARGS__)
+    #define STATIC_PTMFCALLBACK(data, thisx, ...) ((thisx)->*(data))(__VA_ARGS__)
 
 DECL_PTMF(PTMF);
+DECL_PTMF_RET(PTMFBool, bool);
 typedef void (*UnkCallback)(u16 param1);
 
 template <typename T> class Instance {
@@ -52,17 +47,17 @@ public:
 
     #define DECL_INSTANCE_CTOR(type, gpInstance)        \
         template <typename T> Instance<T>::Instance() { \
-            gpInstance = (type *) this;                 \
+            gpInstance = (type*) this;                  \
         }                                               \
-        template class Instance<type>;
+        template class Instance<type>
 
     #define DECL_INSTANCE_DTOR(type, gpInstance)  \
         template <> Instance<type>::~Instance() { \
             gpInstance = NULL;                    \
         }
 
-    #define DECL_INSTANCE(type, gpInstance)  \
-        DECL_INSTANCE_CTOR(type, gpInstance) \
+    #define DECL_INSTANCE(type, gpInstance)   \
+        DECL_INSTANCE_CTOR(type, gpInstance); \
         DECL_INSTANCE_DTOR(type, gpInstance)
 
 template <typename T> struct StaticInstance {

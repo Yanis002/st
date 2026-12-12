@@ -3,7 +3,9 @@
 #include "Game/GameMode.hpp"
 #include "Game/GameModeStartUp.hpp"
 #include "Save/SaveManager.hpp"
+#include "Unknown/UnkStruct_0204a110.hpp"
 #include "global.h"
+#include "nitro/os.h"
 #include "types.h"
 
 typedef void (*GameUnkCallback1)(void);
@@ -15,12 +17,12 @@ class GameModeFileSelect;
 class UnkStruct_02049a2c_1C {
 public:
     /* 00 (vtable) */
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ STRUCT_PAD(0x08, 0xCC);
+    /* 04 */ OSThread mUnk_04;
+    /* C0 */ PAD(0xC0, 0xCC);
     /* CC */
 
     UnkStruct_02049a2c_1C();
-    unk32 func_02013e18(void *param1, unk32 param2);
+    unk32 func_02013e18(void* param1, unk32 param2);
 
     // data_020437d8 vtable
     /* 00 */ virtual ~UnkStruct_02049a2c_1C();
@@ -29,11 +31,11 @@ public:
 
 class Game {
 public:
-    /* 00 */ GameModeBase *mpCurrentGameMode;
+    /* 00 */ GameModeBase* mpCurrentGameMode;
     /* 04 */ GameModeCreateCallback createCallback;
     /* 08 */ GameUnkCallback1 mUnk_08; // seems related to entering and leaving houses/grottos??
     /* 0C */ unk32 mFrameCounter;
-    /* 10 */ GameSaveSlot *mpSaveSlot;
+    /* 10 */ GameSaveSlot* mpSaveSlot;
     /* 14 */ GameUnkCallback2 mUnk_14; // only set for wireless stuff?
     /* 18 */ GameUnkCallback3 mUnk_18; // same as above
     /* 1C */ UnkStruct_02049a2c_1C mUnk_1C;
@@ -51,11 +53,11 @@ public:
     void func_ov018_020c48a4();
     void func_ov018_020c48f8(); // loads overlay 0
 
-    GameModeFileSelect *GetGameModeFileSelect() {
-        return (GameModeFileSelect *) this->mpCurrentGameMode;
+    GameModeFileSelect* GetGameModeFileSelect() {
+        return (GameModeFileSelect*) this->mpCurrentGameMode;
     }
 
-    static GameModeStartUp *func_ov018_020c4ba8();
+    static GameModeStartUp* func_ov018_020c4ba8();
 };
 
 extern Game gGame;

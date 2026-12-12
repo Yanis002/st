@@ -5,6 +5,7 @@
 #include "MainGame/PassengerManager.hpp"
 #include "flags.h"
 #include "math.hpp"
+#include "nitro/fx.h"
 #include "types.h"
 
 #include <nitro/mi.h>
@@ -19,7 +20,7 @@
 
 struct SaveFile_00000_0000_Data_D8 {
     /* 00 */ unk32 unk_00;
-    /* 04 */ STRUCT_PAD(0x04, 0x40);
+    /* 04 */ PAD(0x04, 0x40);
     /* 40 */ UnkStruct_Param1 unk_40;
     /* 58 */ unk32 unk_58;
     /* 5C */ unk32 unk_5C;
@@ -211,16 +212,20 @@ enum RabbitFlag_ {
 struct SaveFile_00000_0000_Data_D4C {
     /* 00 */ unk32 unk_00;
     /* 04 */ unk32 unk_04;
-    /* 08 */ unk32 unk_08;
-    /* 0C */ unk32 unk_0C;
-    /* 10 */ unk32 unk_10;
+    /* 08 */ u16 unk_08;
+    /* 0A */ u16 unk_0A;
+    /* 0C */ u16 unk_0C;
+    /* 0E */ u16 unk_0E;
+    /* 10 */ u16 unk_10;
+    /* 12 */ u16 unk_12;
     /* 14 */ unk32 unk_14;
     /* 18 */ unk32 unk_18;
     /* 1C */ unk32 unk_1C;
     /* 20 */ RabbitFlag rabbitFlags[2];
     /* 28 */ unk16 unk_28;
     /* 2A */ unk16 unk_2A;
-    /* 2C */ unk32 unk_2C;
+    /* 2C */ unk16 unk_2C;
+    /* 2E */ u16 unk_2E;
     /* 30 */ unk32 unk_30;
     /* 34 */ unk32 unk_34;
     /* 38 */ unk32 unk_38;
@@ -257,18 +262,20 @@ struct SaveFile_00000_0000_Data_D9C {
 struct SaveInfoData {
     /* 000 */ unk32 unk_000;
     /* 004 */ unk32 unk_004;
-    /* 008 */ unk32 unk_008;
-    /* 00C */ unk32 unk_00C;
-    /* 010 */ unk32 unk_010;
-    /* 014 */ unk16 unk_014;
+    /* 008 */ VecFx32 unk_008;
+    /* 014 */ u16 unk_014;
     /* 016 */ u16 sceneIndex;
     /* 018 */ u8 roomIndex;
     /* 019 */ u8 spawnIndex;
-    /* 01A */ unk16 unk_01A;
-    /* 01C */ unk32 unk_01C;
-    /* 020 */ unk32 unk_020;
-    /* 024 */ unk32 unk_024;
-    /* 028 */ STRUCT_PAD(0x28, 0x40);
+
+    // similar to UnkStruct_027e09a4_2C but not exactly the same struct
+    /* 01A */ SceneIndex_Halfs mSceneIndex;
+    /* 01C */ VecFx32 mUnk_01C;
+    /* 028 */ u16 mUnk_028;
+    /* 02A */ u16 mUnk_02A;
+    /* 02C */ u16 mUnk_02C;
+
+    /* 028 */ PAD(0x30, 0x40);
     /* 040 */ SaveInventory inventory;
     /* 0D8 */ SaveFile_00000_0000_Data_D8 unk_0D8;
     /* 158 */ SaveFile_00000_0000_Data_158 unk_158;
@@ -306,32 +313,35 @@ struct SaveInfoData {
 };
 
 struct SaveTreasureData {
-    /* 00 */ STRUCT_PAD(0x00, 0x3C);
+    /* 00 */ unk16 unk_00[30];
     /* 3C */ s16 unk_3C[TreasureType_Max];
-    /* 5C */ unk16 unk_5C;
-    /* 5E */ unk16 unk_5E;
-    /* 60 */ STRUCT_PAD(0x60, 0x7E);
-    /* 7E */ u16 unk_7E;
+    /* 5C */ TreasureManager_5C unk_5C;
     /* 80 */
 
-    SaveTreasureData() :
-        unk_5C(0) {}
+    SaveTreasureData() {
+        this->unk_5C.unk_00 = 0;
+    }
 };
 
 struct SaveFile_00000_1D00_Data {
-    /* 000 */ STRUCT_PAD(0x00, 0x3C4);
+    /* 000 */ PAD(0x00, 0xFE);
+    /* 0FE */ unk16 unk_0FE;
+    /* 100 */ PAD(0x100, 0x3C4);
     /* 3C4 */ wchar_t unk_3C4[LENGTH_PLAYER_NAME + 1];
-    /* 3D6 */ STRUCT_PAD(0x3D6, 0x3FE);
+    /* 3D6 */ PAD(0x3D6, 0x3FE);
     /* 3FE */ u16 unk_3FE;
     /* 400 */
 };
 
+//! TODO: is this SaveTreasureData? similarities with both the size and unk_7E
 struct SaveFile_00000_2500_Data {
     /* 00 */ unk8 unk_00[0x7E];
     /* 7E */ u16 unk_7E;
     /* 80 */
 };
 
+//! TODO: is this SaveTreasureData? similarities with both the size and unk_7E
+//! a ctor from FileSelectOptions.cpp says otherwise though
 struct SaveFile_00000_2600_Data {
     /* 00 */ u8 unk_00;
     /* 01 */ u8 unk_01;
@@ -364,7 +374,7 @@ public:
         return GET_FLAG(this->mInfoData[0].inventory.adventureFlags, flag);
     }
 
-    wchar_t *GetPlayerName() {
+    wchar_t* GetPlayerName() {
         return this->mInfoData[0].unk_D9C.mPlayerName;
     }
 
@@ -372,7 +382,7 @@ public:
         return this->mInfoData[0].unk_D9C.mPlayerName[0] != L'\0';
     }
 
-    SaveFile_00000_2600_Data *Get2600Ptr() {
+    SaveFile_00000_2600_Data* Get2600Ptr() {
         return this->mUnk_2600;
     }
 
@@ -388,15 +398,15 @@ public:
         return this->mUnk_2600[0].unk_02;
     }
 
-    static void func_ov000_020a1028(SaveInfoData *param1);
-    static void func_ov000_020a10f4(SaveFile_00000_2600_Data *param1);
-    static void func_ov000_020a12a0(SaveFile_00000_1D00_Data *param1);
+    static void func_ov000_020a1028(SaveInfoData* param1);
+    static void func_ov000_020a10f4(SaveFile_00000_2600_Data* param1);
+    static void func_ov000_020a12a0(SaveFile_00000_1D00_Data* param1);
 
-    static void func_ov019_020d14c0(SaveFile_00000_1D00_Data *param1);
-    static void func_ov019_020d14fc(SaveInfoData *param1);
-    static void func_ov019_020d15cc(SaveFile_00000_2500_Data *param1);
-    static void func_ov019_020d1400(SaveFile_00000_2600_Data *param1);
-    static void func_ov019_020d1600(SaveTreasureData *param1);
+    static void func_ov019_020d14c0(SaveFile_00000_1D00_Data* param1);
+    static void func_ov019_020d14fc(SaveInfoData* param1);
+    static void func_ov019_020d15cc(SaveFile_00000_2500_Data* param1);
+    static void func_ov019_020d1400(SaveFile_00000_2600_Data* param1);
+    static void func_ov019_020d1600(SaveTreasureData* param1);
 };
 
 struct SaveFile_04E00 {
@@ -431,6 +441,6 @@ public:
     void func_ov019_020d16d0();
     void func_ov019_020d17e0();
     void func_ov019_020d1808(unk32 param1);
-    void func_ov019_020d1aac(unk32 param1, const wchar_t *param2);
+    void func_ov019_020d1aac(unk32 param1, const wchar_t* param2);
     void func_ov019_020d1b14(unk32 param1);
 };

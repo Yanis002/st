@@ -1,11 +1,8 @@
+#include "CommonFuncs.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
-
-extern "C" unk32 func_02032784(unk32 param1);
-extern "C" u8 func_020157f0(unk32 param1, unk32 param2);
-extern "C" u8 func_020157c0(unk32 param1, unk32 param2);
 
 static const u8 data_ov024_020d7550[]    = {0x01, 0x04, 0x10, 0x40, 0x00};
 static const u8 data_ov024_020d7555[]    = {0x20, 0x10, 0x08, 0x40, 0x00, 0x04, 0x80, 0x01, 0x02, 0x00, 0x00};
@@ -38,7 +35,7 @@ u8 UnkDataStruct4_14::func_ov024_020d1a98(unk32 param1, unk32 param2) {
     return data_ov024_020d7555[param1 + 1 + ((param2 + 1) * 3)];
 }
 
-void UnkDataStruct4_14::func_ov024_020d1ab8(unk32 param1, unk32 *param2, unk32 *param3) {
+void UnkDataStruct4_14::func_ov024_020d1ab8(unk32 param1, unk32* param2, unk32* param3) {
     switch (param1) {
         case 0x10:
             *param2 = 0;
@@ -81,7 +78,7 @@ void UnkDataStruct4_14::func_ov024_020d1ab8(unk32 param1, unk32 *param2, unk32 *
     }
 }
 
-s32 UnkDataStruct4_14::func_ov024_020d1b98(unk32 *param1, unk32 param2) {
+s32 UnkDataStruct4_14::func_ov024_020d1b98(unk32* param1, unk32 param2) {
     s32 var_r3 = 0;
 
     if (param2 & 0x01) {
@@ -120,7 +117,7 @@ s32 UnkDataStruct4_14::func_ov024_020d1be0(s32 param1) {
     return 0x00;
 }
 
-s32 UnkDataStruct4_14::func_ov024_020d1c3c(unk32 *param1, unk32 param2) const {
+s32 UnkDataStruct4_14::func_ov024_020d1c3c(unk32* param1, unk32 param2) const {
     s32 j = 0;
 
     for (int i = 0; i < 4; i++) {
@@ -135,7 +132,7 @@ s32 UnkDataStruct4_14::func_ov024_020d1c3c(unk32 *param1, unk32 param2) const {
 
 void UnkDataStruct4_14::func_ov024_020d1c84() {
     for (int i = 0; i < ARRAY_LEN(this->mUnk_0F); i++) {
-        if (func_02032784(this->mUnk_0F[i]) == 1 && func_02032784(this->mUnk_0C[i]) == 2) {
+        if (MATH_CountPopulation(this->mUnk_0F[i]) == 1 && MATH_CountPopulation(this->mUnk_0C[i]) == 2) {
             this->mUnk_0F[i] = this->mUnk_0C[i];
         }
     }
@@ -199,7 +196,7 @@ bool UnkDataStruct4_14::func_ov024_020d1df4(unk32 param1) const {
     return func_ov024_020d1a18(param1) & this->func_ov024_020d1da0();
 }
 
-void UnkDataStruct4_14::func_ov024_020d1e20(unk16 *param1, unk32 param2) {
+void UnkDataStruct4_14::func_ov024_020d1e20(unk16* param1, unk32 param2) {
     switch (param2) {
         case 0x10:
             param1[0] = 0;
@@ -318,7 +315,7 @@ unk32 UnkDataStruct4_14::func_ov024_020d20c0(unk32 param1, unk32 param2) const {
     var_r6  = func_ov024_020d1a18(param1);
     temp_r8 = this->func_ov024_020d1d78();
 
-    switch (func_02032784(temp_r8)) {
+    switch (MATH_CountPopulation(temp_r8)) {
         case 0:
             return 4;
         case 1:
@@ -382,7 +379,7 @@ bool UnkDataStruct4_14::func_ov024_020d21d8() const {
 }
 
 bool UnkDataStruct4_14::func_ov024_020d223c() const {
-    if (!this->func_ov024_020d21d8() && func_02032784(this->func_ov024_020d1da0()) == 2) {
+    if (!this->func_ov024_020d21d8() && MATH_CountPopulation(this->func_ov024_020d1da0()) == 2) {
         return true;
     }
 
@@ -464,7 +461,7 @@ bool UnkDataStruct4_14::func_ov024_020d23ec() const {
     bool var_r4 = false;
     u8 value    = this->func_ov024_020d1d78();
 
-    if (func_02032784(value) == 3 && (this->func_ov024_020d2464(1) || this->func_ov024_020d2464(0))) {
+    if (MATH_CountPopulation(value) == 3 && (this->func_ov024_020d2464(1) || this->func_ov024_020d2464(0))) {
         var_r4 = true;
     }
 

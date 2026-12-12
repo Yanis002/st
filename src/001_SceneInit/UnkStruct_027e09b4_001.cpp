@@ -2,12 +2,12 @@
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b4.hpp"
 
-UnkStruct_027e09b4 *UnkStruct_027e09b4::Create() {
+UnkStruct_027e09b4* UnkStruct_027e09b4::Create() {
     return new(HeapIndex_1) UnkStruct_027e09b4();
 }
 
 UnkStruct_027e09b4::UnkStruct_027e09b4() {
-    this->mUnk_300 = this;
+    this->mUnk_300 = &this->mUnk_000[0];
     this->mUnk_304 = 0x6000;
     this->mUnk_308 = 0x019A;
     this->mUnk_30A = 0x00CD;

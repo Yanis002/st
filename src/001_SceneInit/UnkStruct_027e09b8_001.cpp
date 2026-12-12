@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
@@ -6,14 +7,13 @@
 #include <nitro/mi.h>
 
 struct UnkStruct_ov000_02073080 {
-    /* 00 */ STRUCT_PAD(0x00, 0x08);
+    /* 00 */ PAD(0x00, 0x08);
     /* 08 */ CutsceneIndex csIndex;
-    /* 0C */ STRUCT_PAD(0x0C, 0x1C);
+    /* 0C */ PAD(0x0C, 0x1C);
     /* 1C */
 };
-extern "C" void func_ov000_02073080(void *);
 
-UnkStruct_027e09b8 *UnkStruct_027e09b8::Create() {
+UnkStruct_027e09b8* UnkStruct_027e09b8::Create() {
     return new(HeapIndex_1) UnkStruct_027e09b8();
 }
 
@@ -47,7 +47,7 @@ UnkStruct_027e09b8::~UnkStruct_027e09b8() {
     }
 }
 
-void UnkStruct_027e09b8::ImportAdventureFlags(AdventureFlag *pAdventureFlags) {
+void UnkStruct_027e09b8::ImportAdventureFlags(AdventureFlag* pAdventureFlags) {
     MI_CpuCopy32(pAdventureFlags, this->mAdventureFlags, sizeof(this->mAdventureFlags));
 }
 

@@ -22,13 +22,16 @@ src/Main/System/SysFault.cpp:
     .text       start:0x020127f0 end:0x02012b00
 
 src/Main/Game/Game.cpp:
+    complete
     .text       start:0x02013370 end:0x02013740
 
 src/Main/Player/TouchControl.cpp:
+    complete
     .text       start:0x02014128 end:0x020144a4
 
 src/Main/System/OverlayManager.cpp:
-    .text       start:0x02014800 end:0x02014948
+    complete
+    .text       start:0x020147ac end:0x02014a14
 
 src/Main/UnkFileSystem.cpp:
     .text       start:0x020154b0 end:0x02015720
@@ -73,14 +76,6 @@ libs/c/src/ansi_files.c:
     .data       start:0x02045c1c end:0x02045d00
     .bss        start:0x02052d20 end:0x02053020
 
-libs/c/src/float.c:
-    complete
-    .data       start:0x02045d00 end:0x02045d04
-
-libs/c/src/locale.c:
-    complete
-    .data       start:0x02045d04 end:0x02045f20
-
 libs/c/src/arith.c:
     complete
     .text       start:0x02034e04 end:0x02034e1c
@@ -108,6 +103,14 @@ libs/c/src/mem.c:
 libs/c/src/mem_funcs.c:
     complete
     .text       start:0x020352ac end:0x02035358
+
+libs/c/src/float.c:
+    complete
+    .data       start:0x02045d00 end:0x02045d04
+
+libs/c/src/locale.c:
+    complete
+    .data       start:0x02045d04 end:0x02045f20
 
 libs/c/src/secure_error.c:
     complete

@@ -1,7 +1,9 @@
 #pragma once
 
+#include "Actor/ActorUnkSCCN.hpp"
 #include "MapObject/MapObject.hpp"
 #include "MapObject/MapObjectProfile.hpp"
+#include "MapObject_10_Pot.hpp"
 #include "global.h"
 #include "types.h"
 
@@ -11,6 +13,15 @@ enum MapObjGrassState_ {
     MapObjGrassState_2,
     MapObjGrassState_3,
     MapObjGrassState_MAX
+};
+
+class MapObjectProfilePot_Base : public MapObjectProfile_Derived2 {
+public:
+    /* 00 (base) */
+    /* D4 */ MapObject_10_Pot mUnk_D4;
+
+    MapObjectProfilePot_Base(MapObjectId param1, MapObjectId param2) :
+        MapObjectProfile_Derived2(param1, param2) {}
 };
 
 class MapObjectGrass : public MapObject {
@@ -26,29 +37,28 @@ public:
 
     MapObjectGrass();
 
-    /* 00 */ virtual bool vfunc_00() override;
+    /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 14 */ virtual void vfunc_14() override;
-    /* 1C */ virtual bool vfunc_1C(ActorRef param1, unk32 param2, VecFx32 *param3) override;
+    /* 14 */ virtual void vfunc_14(unk32 param1) override;
+    /* 1C */ virtual bool vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) override;
     /* 38 */ virtual bool vfunc_38(MapObjState state, unk32 param2);
-    /* 3C */ virtual void vfunc_3C(VecFx32 *param1);
+    /* 3C */ virtual void vfunc_3C(VecFx32* param1);
 
     bool func_ov031_021016b4();
     bool func_ov031_02101778();
     void func_ov031_021018a4(unk16 param1);
     unk32 func_ov031_02101950();
     void func_ov031_02101968(unk32 param1);
-    void func_ov031_02101978(unk32 param1, VecFx32 *param2);
+    void func_ov031_02101978(unk32 param1, VecFx32* param2);
 };
 
-class MapObjectProfileGrass : public MapObjectProfile_Derived2 {
+class MapObjectProfileGrass : public MapObjectProfilePot_Base {
 public:
     /* 00 (base) */
-    /* D4 */ MapObject_10 mUnk_D4;
 
     MapObjectProfileGrass();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileGrass *GetProfile();
+    static MapObjectProfileGrass* GetProfile();
 };

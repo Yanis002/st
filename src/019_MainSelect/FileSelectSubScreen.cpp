@@ -1,18 +1,14 @@
+#include "CommonFuncs.hpp"
 #include "FileSelect/FileSelect.hpp"
 #include "FileSelect/FileSelectOptionsManager.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
 #include "global.h"
 
-#include <nitro/dc.h>
 #include <nitro/g2.h>
+#include <nitro/os.h>
 
-extern "C" {
-void func_0200a7b0(unk32 param1, void *param2, void *param3, void *param4, unk32 param5, unk32 param6, unk32 param7,
-                   unk32 param8);
-};
-
-FileSelectOptionsManager *gpFSOptionsManager = NULL;
+FileSelectOptionsManager* gpFSOptionsManager = NULL;
 
 static unk8 data_ov019_020fb8cc[0xDC00];
 static unk8 data_ov019_021094cc[0xDC00];
@@ -70,9 +66,9 @@ FileSelectSubScreen::FileSelectSubScreen() :
     this->func_ov019_020cf73c(2, 1);
 }
 
-void FileSelectSubScreen::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void FileSelectSubScreen::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     this->mUnk_0024 = this->mUnk_0020;
-    this->mUnk_0020 += 0x800;
+    this->mUnk_0020 += FX32_HALF;
 
     G2S_SetBG1Offset(ROUND_FX32(this->mUnk_0020), 0);
     G2S_SetBG2Offset(ROUND_FX32(this->mUnk_0020) + 0x100, 0);
@@ -109,7 +105,7 @@ void FileSelectSubScreen::vfunc_08(Input *pButtons, TouchControl *pTouchControl)
             this->mUnk_0020 = 0;
         } else {
             this->mUnk_0028 = 2;
-            this->mUnk_0020 += 0x800;
+            this->mUnk_0020 += FX32_HALF;
         }
     }
 
@@ -158,12 +154,12 @@ void FileSelectSubScreen::func_ov019_020cf73c(unk32 param1, unk32 param2) {
     }
 }
 
-void FileSelectSubScreen::vfunc_10(unk8 *param1) {
+void FileSelectSubScreen::vfunc_10(unk8* param1) {
     this->mUnk_002C.vfunc_04();
 }
 
 FileSelect_UnkClass7::FileSelect_UnkClass7() {
-    Random *pRandom = &gRandom;
+    Random* pRandom = &gRandom;
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_004.mUnk_000); i++) {
         this->mUnk_004.mUnk_000[i].func_ov000_0206082c(0x8F, data_ov019_020d1bcc[gRandom.Next32(3)]);
@@ -172,10 +168,10 @@ FileSelect_UnkClass7::FileSelect_UnkClass7() {
         this->mUnk_004.mUnk_000[i].func_ov000_02060bd8(value);
 
         Vec2us pos;
-        pos.x = pRandom->Next32(SUBSCREEN_WIDTH);
-        pos.y = pRandom->Next32(SUBSCREEN_HEIGHT);
+        pos.x = pRandom->Next32(GX_LCD_SIZE_X);
+        pos.y = pRandom->Next32(GX_LCD_SIZE_Y);
 
-        Vec2us *pVec = &this->mUnk_004.mUnk_E10[i];
+        Vec2us* pVec = &this->mUnk_004.mUnk_E10[i];
         pVec->x      = pos.x;
         pVec->y      = pos.y;
     }
@@ -189,10 +185,10 @@ void FileSelect_UnkClass7::vfunc_00() {
             this->mUnk_004.mUnk_000[i].func_ov000_02060b64();
 
             Vec2us pos;
-            pos.x = gRandom.Next32(SUBSCREEN_WIDTH);
-            pos.y = gRandom.Next32(SUBSCREEN_HEIGHT);
+            pos.x = gRandom.Next32(GX_LCD_SIZE_X);
+            pos.y = gRandom.Next32(GX_LCD_SIZE_Y);
 
-            Vec2us *pVec = &this->mUnk_004.mUnk_E10[i];
+            Vec2us* pVec = &this->mUnk_004.mUnk_E10[i];
             pVec->x      = pos.x;
             pVec->y      = pos.y;
         }

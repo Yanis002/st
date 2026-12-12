@@ -7,6 +7,9 @@
 
 typedef u32 ItemFlag;
 
+#define EXTERN_OVERLAY_ID(name_or_index) extern u32 OVERLAY_##name_or_index##_ID;
+#define OVERLAY_ID(name_or_index) ((u32) & OVERLAY_##name_or_index##_ID)
+
 EXTERN_OVERLAY_ID(0);
 EXTERN_OVERLAY_ID(1);
 EXTERN_OVERLAY_ID(2);
@@ -361,6 +364,7 @@ enum OverlayIndex_ {
 
 typedef u32 OverlaySlot;
 enum OverlaySlot_ {
+    /* -1 */ OverlaySlot_None = -1,
     /* 00 */ OverlaySlot_Second,
     /* 01 */ OverlaySlot_1,
     /* 02 */ OverlaySlot_2,
@@ -388,6 +392,8 @@ public:
     /* 48 */
 
     // clang-format off
+    const bool IsRabbitCapture() const { return this->mLoadedOverlays[OverlaySlot_1] == OverlayIndex_RabbitCapture; }
+
     const bool IsField() const { return this->mLoadedOverlays[OverlaySlot_7] == OverlayIndex_Field; }
 
     const bool IsTower() const { return this->mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Tower; }
@@ -397,6 +403,7 @@ public:
     const bool IsBossLast2() const { return this->mLoadedOverlays[OverlaySlot_8] == OverlayIndex_BossLast2; }
     const bool IsDungeonForest() const { return this->mLoadedOverlays[OverlaySlot_8] == OverlayIndex_DgnForest; }
     const bool IsDungeonDesert() const { return this->mLoadedOverlays[OverlaySlot_8] == OverlayIndex_DgnDesert; }
+    const bool IsShrine() const { return this->mLoadedOverlays[OverlaySlot_8] == OverlayIndex_Shrine; }
     const bool IsPirateHideout() const { return this->mLoadedOverlays[OverlaySlot_8] == OverlayIndex_FldAjito; }
 
     const bool IsASR() const { return this->mLoadedOverlays[OverlaySlot_9] == OverlayIndex_ASR; }
@@ -413,22 +420,24 @@ public:
     const bool IsMapB3() const { return this->mLoadedOverlays[OverlaySlot_14] == OverlayIndex_MapB3; }
 
     const bool IsMapC1() const { return this->mLoadedOverlays[OverlaySlot_15] == OverlayIndex_MapC1; }
+
+    const bool IsPlayerSandrock() const { return this->mLoadedOverlays[OverlaySlot_17] == OverlayIndex_PlayerSandrock; }
     // clang-format on
 
     void Load(OverlaySlot slot, OverlayIndex index);
     void LoadIfNotLoaded(OverlaySlot slot, OverlayIndex index);
     void Unload(OverlaySlot slot);
-    void LoadOverlaySetup(s32 index);
-    void UnloadOverlaySetup();
-
-    void LoadEquipItem(ItemFlag equipId);
-
+    OverlaySlot func_02014878(void* addr);
     void func_020148d0(OverlayIndex index);
     void func_02014918(OverlayIndex index);
-    void func_02014994(unk32 param1);
+    void func_02014944(OverlayIndex index);
+    void func_02014994(OverlayIndex index);
+
+    static bool func_020147a8();
+    static bool func_020147c4();
+    static bool func_020147e0(OverlayIndex index);
 };
 
 extern OverlayManager gOverlayManager;
 extern OverlayManager data_02049ba0;
-extern OverlayId data_0203e0e8[OverlayIndex_COUNT];
-extern char *data_02043c88[OverlayIndex_COUNT];
+extern char* data_02043c88[OverlayIndex_COUNT];

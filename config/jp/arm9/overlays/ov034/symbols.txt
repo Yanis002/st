@@ -216,7 +216,7 @@ _ZN16MapObjectUnkGELGD1Ev kind:function(arm,size=0x28) addr:0x02124124
 _ZN16MapObjectUnkGELGD0Ev kind:function(arm,size=0x30) addr:0x0212414c
 _ZN23MapObjectProfileUnkGELGD1Ev kind:function(arm,size=0x14) addr:0x0212417c
 _ZN19func_ov034_02124190D0Ev kind:function(arm,size=0x1c) addr:0x02124190
-func_ov034_021241ac kind:function(thumb,size=0x48) addr:0x021241ac
+_ZN15PlayerLinkActor19func_ov034_021223f0Eb kind:function(thumb,size=0x48) addr:0x021241ac
 data_ov034_021241f4 kind:data(any) addr:0x021241f4
 data_ov034_02124204 kind:data(any) addr:0x02124204
 data_ov034_02124214 kind:data(any) addr:0x02124214
@@ -246,7 +246,7 @@ __sinit_MapObjectUnkGELG.cpp kind:function(arm,size=0x84) addr:0x02124504
 .p__sinit_MapObjectUnkWPHL.cpp kind:data(word) addr:0x021245a0
 .p__sinit_MapObjectUnkGELG.cpp kind:data(word) addr:0x021245a4
 data_ov034_021245c8 kind:data(any) addr:0x021245c8
-_ZTV19data_ov034_021245c8 kind:data(any) addr:0x021245c8 ambiguous
+_ZTV19data_ov034_021245c8 kind:data(any) addr:0x021245c8
 _ZTV19data_ov034_021245e4 kind:data(any) addr:0x021245e4
 _ZTV19data_ov034_02124648 kind:data(any) addr:0x02124648
 data_ov034_0212466c kind:data(any) addr:0x0212466c

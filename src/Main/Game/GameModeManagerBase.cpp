@@ -8,11 +8,11 @@
 
 THUMB_BEGIN
 
-GameModeManagerBase *GameModeManagerBase::Create(UnkStruct_0204a110_Sub2 *param1) {
+GameModeManagerBase* GameModeManagerBase::Create(UnkStruct_0204a110_Sub2* param1) {
     return new(HeapIndex_1) GameModeManagerBase(param1);
 }
 
-GameModeManagerBase::GameModeManagerBase(UnkStruct_0204a110_Sub2 *param1) :
+GameModeManagerBase::GameModeManagerBase(UnkStruct_0204a110_Sub2* param1) :
     mUnk_100(param1),
     mNextButtonID(BTN_ID_NONE),
     mButtonID(BTN_ID_NONE),
@@ -66,11 +66,11 @@ void GameModeManagerBase::vfunc_24() {
     this->mUnk_004.func_0201bf24();
 }
 
-void GameModeManagerBase::vfunc_28(unk8 *param1) {
+void GameModeManagerBase::vfunc_28(unk8* param1) {
     this->mUnk_004.func_0201bf54();
 }
 
-void GameModeManagerBase::DrawUI(unk8 *param1) {}
+void GameModeManagerBase::DrawUI(unk8* param1) {}
 
 void GameModeManagerBase::vfunc_30(unk32 param1) {
     for (GameModeManagerBase_104::Iterator it = GetBeginIter(this->mUnk_104); it != GetEndIter(this->mUnk_104); it++) {
@@ -82,12 +82,12 @@ void GameModeManagerBase::vfunc_34(unk32 param1, unk32 param2) {}
 
 struct UnkStruct3 {
     unk32 mUnk_00;
-    unk32 *mUnk_04;
+    unk32* mUnk_04;
 };
 
 //! TODO: fake match
-void *GameModeManagerBase::func_020186f8(unk32 param1) {
-    return ((UnkStruct3 *) (((u32 *) this) + param1))->mUnk_04;
+void* GameModeManagerBase::func_020186f8(unk32 param1) {
+    return ((UnkStruct3*) (((u32*) this) + param1))->mUnk_04;
 }
 
 void GameModeManagerBase::func_02018704(void) {
@@ -109,15 +109,15 @@ void GameModeManagerBase::func_0201874c(void) {
 // non-matching
 void GameModeManagerBase::func_0201875c(void) {
     InputInformations local_30;
-    local_30.unk_00 = &this->mNextButtonID;
-    local_30.unk_04 = &this->mButtonID;
-    local_30.unk_08 = &this->mButtons;
-    local_30.unk_0C = &this->mTouchControl;
+    local_30.pNextBtnId    = &this->mNextButtonID;
+    local_30.pBtnId        = &this->mButtonID;
+    local_30.pInput        = &this->mButtons;
+    local_30.pTouchControl = &this->mTouchControl;
 
     for (GameModeManagerBase_104::Iterator it1 = GetBeginIter(this->mUnk_104); it1 != GetEndIter(this->mUnk_104); it1++) {
         if (this->func_02018af0(it1.operator->()) && this->func_02018b54(it1.operator->())) {
             //! TODO: regalloc issues when using the iterator
-            for (GameModeManagerBase_104_0C *it2 = GetBeginIter(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
+            for (GameModeManagerBase_104_0C* it2 = GetBeginIter(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
                  GetNextIter(it2)) {
                 it2->vfunc_08(&local_30);
             }
@@ -125,23 +125,18 @@ void GameModeManagerBase::func_0201875c(void) {
     }
 }
 
-struct UnkStruct6 {
-    void *a;
-    unk32 b;
-};
-
-void GameModeManagerBase::func_02018830(unk8 *param1) {
+void GameModeManagerBase::func_02018830(unk8* param1) {
     unk32 id = this->mNextButtonID;
     UnkStruct6 local_28;
-    local_28.a = param1;
-    local_28.b = id;
+    local_28.unk_00    = param1;
+    local_28.nextBtnId = id;
 
     for (GameModeManagerBase_104::Iterator it1 = GetBeginIterReverse(this->mUnk_104); it1 != GetEndIter(this->mUnk_104);
          it1--) {
         if (this->func_02018af0(it1.operator->()) && this->func_02018b54(it1.operator->()) &&
-            this->func_02018b90(it1.operator->(), (unk8 *) param1)) {
+            this->func_02018b90(it1.operator->(), (unk8*) param1)) {
             //! TODO: regalloc issues when using the iterator
-            for (GameModeManagerBase_104_0C *it2 = GetBeginIterReverse(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
+            for (GameModeManagerBase_104_0C* it2 = GetBeginIterReverse(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
                  GetPrevIter(it2)) {
                 it2->vfunc_0C(&local_28);
             }
@@ -157,7 +152,7 @@ void GameModeManagerBase::func_02018908() {
     }
 }
 
-void GameModeManagerBase::func_02018984(unk8 *param1) {
+void GameModeManagerBase::func_02018984(unk8* param1) {
     for (GameModeManagerBase_104::Iterator it = GetBeginIterReverse(this->mUnk_104); it != GetEndIter(this->mUnk_104); it--) {
         if (this->func_02018af0(it.operator->()) && this->func_02018b54(it.operator->()) &&
             this->func_02018b90(it.operator->(), param1)) {
@@ -166,7 +161,7 @@ void GameModeManagerBase::func_02018984(unk8 *param1) {
     }
 }
 
-void GameModeManagerBase::func_02018a14(unk8 *param1) {
+void GameModeManagerBase::func_02018a14(unk8* param1) {
     for (GameModeManagerBase_104::Iterator it = GetBeginIter(this->mUnk_104); it != GetEndIter(this->mUnk_104); it++) {
         if (this->func_02018af0(it.operator->()) && this->func_02018b54(it.operator->())) {
             it->vfunc_14(param1);
@@ -194,7 +189,7 @@ bool GameModeManagerBase::func_02018ad4(void) {
     return !this->mUnk_0F4 && !this->mUnk_0F5;
 }
 
-bool GameModeManagerBase::func_02018af0(GameModeManagerBase_104 *param1) {
+bool GameModeManagerBase::func_02018af0(GameModeManagerBase_104* param1) {
     if (param1->mUnk_18) {
         return true;
     }
@@ -210,7 +205,7 @@ bool GameModeManagerBase::func_02018af0(GameModeManagerBase_104 *param1) {
     return true;
 }
 
-bool GameModeManagerBase::func_02018b54(GameModeManagerBase_104 *param1) {
+bool GameModeManagerBase::func_02018b54(GameModeManagerBase_104* param1) {
     if (param1->mUnk_19) {
         return true;
     }
@@ -222,7 +217,7 @@ bool GameModeManagerBase::func_02018b54(GameModeManagerBase_104 *param1) {
     return true;
 }
 
-bool GameModeManagerBase::func_02018b90(GameModeManagerBase_104 *param1, unk8 *param2) {
+bool GameModeManagerBase::func_02018b90(GameModeManagerBase_104* param1, unk8* param2) {
     if (param1->mUnk_1A) {
         return true;
     }

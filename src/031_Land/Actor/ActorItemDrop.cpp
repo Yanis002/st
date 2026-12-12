@@ -1,21 +1,17 @@
 #include "Actor/ActorItemDrop.hpp"
+#include "CommonFuncs.hpp"
 
 #include "Actor/ActorManager.hpp"
+#include "Course/CourseManager.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0d34.hpp"
+#include "nitro/fx.h"
 #include "versions.h"
 
-extern "C" void func_01ffedac(Vec2bCpp *, VecFx32 *);
-extern "C" void func_01fff05c(u32 *, UnkStruct_027e0cd8_0C_Base *, VecFx32 *);
-extern "C" void func_ov000_0205c1f0(unk32 *, u16);
-extern "C" void func_ov000_0205c204(unk32 *, VecFx32 *, unk32, unk32, unk32);
-extern "C" void func_ov017_020bf99c();
-
-static const Cylinder data_ov031_02114ba0(0x800);
+static const Sphere data_ov031_02114ba0(FX32_HALF);
 
 static const u32 data_ov031_02110bc8[] = {
     0x1D, // ItemDropType_Arrow
@@ -31,7 +27,7 @@ static const u32 data_ov031_02110bc8[] = {
 
 DECL_PROFILE(ActorProfileArrowDrop);
 
-Actor *ActorProfileArrowDrop::Create() {
+Actor* ActorProfileArrowDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -42,7 +38,7 @@ ActorProfileArrowDrop::ActorProfileArrowDrop() :
 
 DECL_PROFILE(ActorProfileBombDrop);
 
-Actor *ActorProfileBombDrop::Create() {
+Actor* ActorProfileBombDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -53,7 +49,7 @@ ActorProfileBombDrop::ActorProfileBombDrop() :
 
 DECL_PROFILE(ActorProfileRedPotionDrop);
 
-Actor *ActorProfileRedPotionDrop::Create() {
+Actor* ActorProfileRedPotionDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -64,7 +60,7 @@ ActorProfileRedPotionDrop::ActorProfileRedPotionDrop() :
 
 DECL_PROFILE(ActorProfileTreasureDrop);
 
-Actor *ActorProfileTreasureDrop::Create() {
+Actor* ActorProfileTreasureDrop::Create() {
     return new(HeapIndex_2) ActorItemDrop();
 }
 
@@ -73,7 +69,7 @@ ActorProfileTreasureDrop::ActorProfileTreasureDrop() :
     this->mUnk_04.Init(0x400);
 }
 
-void ActorItemDrop::func_ov031_020f9f8c(ActorRef *pOutRef, const VecFx32 *pPos, u32 params, ActorRef ref) {
+void ActorItemDrop::func_ov031_020f9f8c(RefStruct* pOutRef, const VecFx32* pPos, u32 params, RefStruct ref) {
     ActorParams actorParams;
 
     actorParams.mUnk_28.Reset();
@@ -90,17 +86,16 @@ void ActorItemDrop::func_ov031_020f9f8c(ActorRef *pOutRef, const VecFx32 *pPos, 
 }
 
 ActorItemDrop::ActorItemDrop() :
-    mUnk_AE(0x0),
-    mUnk_B0(0x6),
-    mUnk_D8(FLOAT_TO_FX32(0.5f)),
+    mUnk_AE(0, 6),
+    mUnk_D8(FX_F32_TO_FX32(0.5f)),
     mUnk_DC(0),
     mUnk_E0(0),
     mUnk_E4(this),
     mUnk_108(0x0) {
 
-    this->mUnk_10C.x = FLOAT_TO_FX32(0.0f);
-    this->mUnk_10C.y = FLOAT_TO_FX32(0.0f);
-    this->mUnk_10C.z = FLOAT_TO_FX32(0.0f);
+    this->mUnk_10C.x = FX_F32_TO_FX32(0.0f);
+    this->mUnk_10C.y = FX_F32_TO_FX32(0.0f);
+    this->mUnk_10C.z = FX_F32_TO_FX32(0.0f);
     this->mUnk_118   = false;
     this->mUnk_119   = false;
 
@@ -108,7 +103,7 @@ ActorItemDrop::ActorItemDrop() :
         case ActorId_ArrowDrop:
             if (data_027e0ce0->mUnk_2C->HasItem(ItemFlag_Bow)) {
                 this->mItemTypeId = ItemDropType_Arrow;
-                this->mUnk_D8     = FLOAT_TO_FX32(0.5f);
+                this->mUnk_D8     = FX_F32_TO_FX32(0.5f);
             } else {
                 this->mItemTypeId = ItemDropType_Unknown;
             }
@@ -116,14 +111,14 @@ ActorItemDrop::ActorItemDrop() :
         case ActorId_BombDrop:
             if (data_027e0ce0->mUnk_2C->HasItem(ItemFlag_Bombs)) {
                 this->mItemTypeId = ItemDropType_Bomb;
-                this->mUnk_D8     = FLOAT_TO_FX32(0.3f);
+                this->mUnk_D8     = FX_F32_TO_FX32(0.3f);
             } else {
                 this->mItemTypeId = ItemDropType_Unknown;
             }
             break;
         case ActorId_RedPotionDrop:
             this->mItemTypeId = ItemDropType_RedPotion;
-            this->mUnk_D8     = FLOAT_TO_FX32(0.4f);
+            this->mUnk_D8     = FX_F32_TO_FX32(0.4f);
             this->mUnk_119    = true;
             break;
         case ActorId_TreasureDrop:
@@ -154,7 +149,7 @@ ActorItemDrop::ActorItemDrop() :
             }
 
             this->mItemTypeId = itemType;
-            this->mUnk_D8     = FLOAT_TO_FX32(0.3f);
+            this->mUnk_D8     = FX_F32_TO_FX32(0.3f);
             this->mUnk_119    = true;
             break;
         default:
@@ -168,23 +163,22 @@ ActorItemDrop::ActorItemDrop() :
     Vec2bCpp sp0;
     func_01ffedac(&sp0, &this->mPos);
 
-    if (data_027e0cd8->mUnk_0C->func_ov000_02080180(&sp0) == 0x5) {
-        this->mUnk_34 = (Cylinder *) &data_ov031_02114ba0;
+    if (gpCourseManager->mpMapMgr->func_ov000_02080180(&sp0) == 0x5) {
+        this->mUnk_34 = (Sphere*) &data_ov031_02114ba0;
     }
 }
 
-bool ActorItemDrop::vfunc_18(unk32 param1) {
+bool ActorItemDrop::Init(unk32 param1) {
     if (this->mItemTypeId >= ItemDropType_Unknown) {
         return false;
     }
 
-    this->mUnk_52 = FLOAT_TO_FX32(0.1173f);
-    this->mUnk_50 = FLOAT_TO_FX32(0.0f);
+    this->mTimer.Set(0, 480);
     this->SetState(ActorItemDropState_0);
     return true;
 }
 
-void ActorItemDrop::vfunc_20() {
+void ActorItemDrop::Update() {
     this->func_ov031_020fa260();
 }
 
@@ -195,21 +189,21 @@ void ActorItemDrop::vfunc_24() {
 }
 
 static PTMF<ActorItemDrop> data_ov031_02114bb0[ActorItemDropState_Max] = {
-    ActorItemDrop::func_ov031_020fa46c, // ActorItemDropState_0
-    ActorItemDrop::func_ov031_020fa4a0, // ActorItemDropState_1
-    ActorItemDrop::func_ov031_020fa568, // ActorItemDropState_2
-    ActorItemDrop::func_ov031_020fa5f0, // ActorItemDropState_3
-    ActorItemDrop::func_ov031_020fa664, // ActorItemDropState_4
-    ActorItemDrop::func_ov031_020fa678, // ActorItemDropState_5
-    ActorItemDrop::func_ov031_020fa72c, // ActorItemDropState_6
+    &ActorItemDrop::func_ov031_020fa46c, // ActorItemDropState_0
+    &ActorItemDrop::func_ov031_020fa4a0, // ActorItemDropState_1
+    &ActorItemDrop::func_ov031_020fa568, // ActorItemDropState_2
+    &ActorItemDrop::func_ov031_020fa5f0, // ActorItemDropState_3
+    &ActorItemDrop::func_ov031_020fa664, // ActorItemDropState_4
+    &ActorItemDrop::func_ov031_020fa678, // ActorItemDropState_5
+    &ActorItemDrop::func_ov031_020fa72c, // ActorItemDropState_6
 };
 
 void ActorItemDrop::func_ov031_020fa260() {
     this->mUnk_3C = &this->mUnk_B4;
 
-    CALL_PTMF(PTMF<ActorItemDrop>, data_ov031_02114bb0[this->mState]);
+    CALL_PTMF(data_ov031_02114bb0[this->mState]);
 
-    if (this->IsTimerOut()) {
+    if (this->mUnk_AE.HasExpired()) {
         this->func_ov000_020989e0();
 
         if (this->mUnk_B4.mUnk_08 & 0x3FFFF) {
@@ -219,15 +213,15 @@ void ActorItemDrop::func_ov031_020fa260() {
                     if (this->mUnk_119) {
                         bool var_r1_3 = false;
 
-                        if (this->mUnk_B4.mUnk_0C.type_index == 0x100 && this->mUnk_B4.mUnk_0C.unk_id == 0) {
+                        if (this->mUnk_B4.mUnk_0C.acRef.type_index == 0x100 && this->mUnk_B4.mUnk_0C.acRef.unk_id == 0) {
                             var_r1_3 = true;
                         }
 
-                        if (var_r1_3 || (this->mUnk_B4.mUnk_0C.type_index == 0x100 && this->mUnk_B4.mUnk_0C.unk_id == 1 &&
-                                         data_027e0ce0->func_01fff1e0())) {
+                        if (var_r1_3 || (this->mUnk_B4.mUnk_0C.acRef.type_index == 0x100 &&
+                                         this->mUnk_B4.mUnk_0C.acRef.unk_id == 1 && data_027e0ce0->func_01fff1e0())) {
                             this->SetState(ActorItemDropState_6);
                         }
-                    } else if (this->mUnk_B4.mUnk_0C.type_index & 0x100) {
+                    } else if (this->mUnk_B4.mUnk_0C.acRef.type_index & 0x100) {
                         this->SetState(ActorItemDropState_6);
                     }
                     break;
@@ -246,31 +240,30 @@ void ActorItemDrop::func_ov031_020fa260() {
         this->func_ov031_020fa900();
     }
 
-    VecFx32_Copy(&this->mPos, &this->mPrevPos);
-    VecFx32_Add(&this->mPos, &this->mVel, &this->mPos);
+    this->UpdatePos();
 
     if (this->mState != ActorItemDropState_3) {
         this->func_ov000_02098b8c(0x0, 0x0);
     }
 
     if (this->mUnk_46 & 3) {
-        this->mVel.y = FLOAT_TO_FX32(0.0f);
+        this->mVel.y = FX_F32_TO_FX32(0.0f);
     }
 
-    VecFx32_Add(&this->mPos, &this->mUnk_10C, &this->mPos);
-    this->mUnk_10C.x = FLOAT_TO_FX32(0.0f);
-    this->mUnk_10C.y = FLOAT_TO_FX32(0.0f);
-    this->mUnk_10C.z = FLOAT_TO_FX32(0.0f);
+    VEC_Add(&this->mPos, &this->mUnk_10C, &this->mPos);
+    this->mUnk_10C.x = FX_F32_TO_FX32(0.0f);
+    this->mUnk_10C.y = FX_F32_TO_FX32(0.0f);
+    this->mUnk_10C.z = FX_F32_TO_FX32(0.0f);
 }
 
 static PTMF<ActorItemDrop> data_ov031_02114be8[ActorItemDropState_Max] = {
-    ActorItemDrop::func_ov031_020fa468, // ActorItemDropState_0
-    ActorItemDrop::func_ov031_020fa494, // ActorItemDropState_1
-    ActorItemDrop::func_ov031_020fa524, // ActorItemDropState_2
-    ActorItemDrop::func_ov031_020fa5d8, // ActorItemDropState_3
-    ActorItemDrop::func_ov031_020fa650, // ActorItemDropState_4
-    ActorItemDrop::func_ov031_020fa668, // ActorItemDropState_5
-    ActorItemDrop::func_ov031_020fa6c8, // ActorItemDropState_6
+    &ActorItemDrop::func_ov031_020fa468, // ActorItemDropState_0
+    &ActorItemDrop::func_ov031_020fa494, // ActorItemDropState_1
+    &ActorItemDrop::func_ov031_020fa524, // ActorItemDropState_2
+    &ActorItemDrop::func_ov031_020fa5d8, // ActorItemDropState_3
+    &ActorItemDrop::func_ov031_020fa650, // ActorItemDropState_4
+    &ActorItemDrop::func_ov031_020fa668, // ActorItemDropState_5
+    &ActorItemDrop::func_ov031_020fa6c8, // ActorItemDropState_6
 };
 
 void ActorItemDrop::SetState(ActorState state) {
@@ -282,7 +275,7 @@ void ActorItemDrop::SetState(ActorState state) {
 
     this->mState  = state;
     this->mUnk_44 = 0x9C;
-    CALL_PTMF(PTMF<ActorItemDrop>, data_ov031_02114be8[this->mState]);
+    CALL_PTMF(data_ov031_02114be8[this->mState]);
 }
 
 void ActorItemDrop::func_ov031_020fa468() {}
@@ -290,7 +283,7 @@ void ActorItemDrop::func_ov031_020fa468() {}
 void ActorItemDrop::func_ov031_020fa46c() {
     func_ov000_02098838();
 
-    if (this->mVel.y > FLOAT_TO_FX32(0.0f)) {
+    if (this->mVel.y > FX_F32_TO_FX32(0.0f)) {
         return;
     }
 
@@ -310,7 +303,7 @@ void ActorItemDrop::func_ov031_020fa4a0() {
         return;
     }
 
-    func_01fff05c(&stack, data_027e0cd8->mUnk_0C, &this->mPos);
+    func_01fff05c(&stack, gpCourseManager->mpMapMgr, &this->mPos);
 
     if (((stack >> 0x5) & 0x3) == 0x2 && this->mItemTypeId != ItemDropType_Arrow && this->mItemTypeId != ItemDropType_Bomb) {
         this->func_ov000_020984d0();
@@ -321,13 +314,12 @@ void ActorItemDrop::func_ov031_020fa4a0() {
 }
 
 void ActorItemDrop::func_ov031_020fa524() {
-    this->mVel.x = FLOAT_TO_FX32(0.0f);
-    this->mVel.y = FLOAT_TO_FX32(0.0f);
-    this->mVel.z = FLOAT_TO_FX32(0.0f);
+    this->mVel.x = FX_F32_TO_FX32(0.0f);
+    this->mVel.y = FX_F32_TO_FX32(0.0f);
+    this->mVel.z = FX_F32_TO_FX32(0.0f);
 
-    if (!this->mUnk_118 && this->mUnk_52 - this->mUnk_50 > FLOAT_TO_FX32(0.044f)) {
-        this->mUnk_52 = FLOAT_TO_FX32(0.044f);
-        this->mUnk_50 = FLOAT_TO_FX32(0.0f);
+    if (!this->mUnk_118 && this->mTimer.GetRemainingTime() > 180) {
+        this->mTimer.Set(0, 180);
     }
 
     this->mUnk_44 = 0x9F;
@@ -349,9 +341,9 @@ void ActorItemDrop::func_ov031_020fa568() {
             this->func_ov000_02098838();
 
             if (this->mUnk_46 & 0x3) {
-                this->mVel.x   = FLOAT_TO_FX32(0.0f);
-                this->mVel.y   = FLOAT_TO_FX32(0.0f);
-                this->mVel.z   = FLOAT_TO_FX32(0.0f);
+                this->mVel.x   = FX_F32_TO_FX32(0.0f);
+                this->mVel.y   = FX_F32_TO_FX32(0.0f);
+                this->mVel.z   = FX_F32_TO_FX32(0.0f);
                 this->mUnk_108 = 0x0;
             }
 
@@ -362,7 +354,7 @@ void ActorItemDrop::func_ov031_020fa568() {
 }
 
 void ActorItemDrop::func_ov031_020fa5d8() {
-    func_ov017_020bf99c();
+    Actor::func_ov017_020bf99c();
     this->mUnk_B4.func_ov000_02097bec();
 }
 
@@ -370,36 +362,36 @@ void ActorItemDrop::func_ov031_020fa5f0() {
     this->func_ov017_020bf9c8(gpActorManager->func_01fff3b4(this->mUnk_DC));
 
     if (GET_FLAG(this->mFlags, ActorFlag_5)) {
-        this->mVel.x = FLOAT_TO_FX32(0.0f);
-        this->mVel.y = FLOAT_TO_FX32(0.0f);
-        this->mVel.z = FLOAT_TO_FX32(0.0f);
+        this->mVel.x = FX_F32_TO_FX32(0.0f);
+        this->mVel.y = FX_F32_TO_FX32(0.0f);
+        this->mVel.z = FX_F32_TO_FX32(0.0f);
         this->mUnk_B4.mUnk_04 |= 0x1000;
         this->SetState(ActorItemDropState_1);
     }
 }
 
 void ActorItemDrop::func_ov031_020fa650() {
-    this->mVel.x = FLOAT_TO_FX32(0.0f);
-    this->mVel.y = FLOAT_TO_FX32(0.0f);
-    this->mVel.z = FLOAT_TO_FX32(0.0f);
+    this->mVel.x = FX_F32_TO_FX32(0.0f);
+    this->mVel.y = FX_F32_TO_FX32(0.0f);
+    this->mVel.z = FX_F32_TO_FX32(0.0f);
 }
 
 void ActorItemDrop::func_ov031_020fa664() {}
 
 void ActorItemDrop::func_ov031_020fa668() {
-    this->mVel.x = FLOAT_TO_FX32(0.0f);
-    this->mVel.z = FLOAT_TO_FX32(0.0f);
+    this->mVel.x = FX_F32_TO_FX32(0.0f);
+    this->mVel.z = FX_F32_TO_FX32(0.0f);
 }
 
 class UnkActor_ov031_020fa678 : public Actor {
 public:
     /* 000 (base) */
-    /* 94 */ STRUCT_PAD(0x94, 0xE8);
+    /* 94 */ PAD(0x94, 0xE8);
     /* E8 */ VecFx32 mUnk_E8;
 };
 
 void ActorItemDrop::func_ov031_020fa678() {
-    UnkActor_ov031_020fa678 *actor = (UnkActor_ov031_020fa678 *) gpActorManager->func_01fff3b4(this->mUnk_E0);
+    UnkActor_ov031_020fa678* actor = (UnkActor_ov031_020fa678*) gpActorManager->func_01fff3b4(this->mUnk_E0);
 
     if (actor == NULL) {
         this->SetState(ActorItemDropState_1);
@@ -410,11 +402,10 @@ void ActorItemDrop::func_ov031_020fa678() {
 }
 
 void ActorItemDrop::func_ov031_020fa6c8() {
-    this->mUnk_52    = FLOAT_TO_FX32(15.9998f);
-    this->mUnk_50    = FLOAT_TO_FX32(0.0f);
-    this->mVel.x     = FLOAT_TO_FX32(0.0f);
-    this->mVel.y     = FLOAT_TO_FX32(0.0f);
-    this->mVel.z     = FLOAT_TO_FX32(0.0f);
+    this->mTimer.Reset();
+    this->mVel.x     = FX_F32_TO_FX32(0.0f);
+    this->mVel.y     = FX_F32_TO_FX32(0.0f);
+    this->mVel.z     = FX_F32_TO_FX32(0.0f);
     this->mUnk_4A[0] = 0x0;
     this->mUnk_44    = 0x0;
 
@@ -479,7 +470,7 @@ void ActorItemDrop::vfunc_2C(unk32 param1) {
     }
 
     vec1 = this->mPos;
-    vec1.y += FLOAT_TO_FX32(0.03113);
+    vec1.y += FX_F32_TO_FX32(0.03113);
     this->func_ov017_020bf5c4(&vec1, 0x400, 0x400, 0x1F, 0x0);
 
     func_ov000_0205c1f0(&value, data_ov031_02110bc8[this->mItemTypeId]);
@@ -508,33 +499,32 @@ void ActorItemDrop::func_ov031_020fa900() {
     if (var_r2) {
         SET_FLAG(this->mFlags, ActorFlag_Visible);
     } else if (!this->mUnk_118) {
-        if (this->Actor::IsTimerOut()) {
+        if (this->mTimer.HasExpired()) {
             this->mUnk_118 = true;
-            this->mUnk_52  = 60;
-            this->mUnk_50  = 0;
+            this->mTimer.Set(0, 60);
         }
     } else {
-        if ((this->mUnk_50 % 8) < 4) {
+        if ((this->mTimer.value % 8) < 4) {
             UNSET_FLAG(this->mFlags, ActorFlag_Visible);
         } else {
             SET_FLAG(this->mFlags, ActorFlag_Visible);
         }
 
-        if (this->Actor::IsTimerOut()) {
+        if (this->mTimer.HasExpired()) {
             this->func_ov000_020984d0();
         }
     }
 }
 
-ActorItemDrop_C4::ActorItemDrop_C4(Actor *param1) :
-    Actor_C4(param1) {
+ActorItemDrop_C4::ActorItemDrop_C4(Actor* param1) :
+    Actor_C4(&param1->mRef, false) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 0x1;
 }
 
-bool ActorItemDrop_C4::vfunc_00(ActorRef ref, unk32 param2) {
+bool ActorItemDrop_C4::vfunc_00(RefStruct ref, bool param2) {
     if (param2 != 0) {
-        ActorItemDrop *actorDroppedItem = this->GetActorPtr<ActorItemDrop>();
+        ActorItemDrop* actorDroppedItem = this->GetActorPtr<ActorItemDrop>();
         actorDroppedItem->mUnk_E0       = ref;
         actorDroppedItem->SetState(ActorItemDropState_4);
     }
@@ -547,12 +537,12 @@ bool ActorItemDrop_C4::vfunc_04() {
     return Actor_C4::vfunc_04();
 }
 
-void ActorItemDrop_C4::vfunc_0C(unk32 param1) {
+bool ActorItemDrop_C4::vfunc_0C(VecFx32* param1) {
     this->GetActorPtr<ActorItemDrop>()->SetState(ActorItemDropState_1);
-    Actor_C4::vfunc_0C(param1);
+    return this->Actor_C4::vfunc_0C(param1);
 }
 
-void ActorItemDrop_C4::vfunc_08() {
+bool ActorItemDrop_C4::vfunc_08() {
     this->GetActorPtr<ActorItemDrop>()->SetState(ActorItemDropState_6);
-    Actor_C4::vfunc_08();
+    return this->Actor_C4::vfunc_08();
 }

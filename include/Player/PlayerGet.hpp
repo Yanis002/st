@@ -4,9 +4,9 @@
 #include "types.h"
 #include "versions.h"
 
+#include "Player/LinkStateBase.hpp"
 #include "Render/ModelRender.hpp"
 #include "Unknown/Common.hpp"
-#include "Unknown/UnkStruct_ov000_0208f820.hpp"
 #include "math.hpp"
 
 enum GIModel_ {
@@ -103,73 +103,58 @@ public:
 class UnkStruct_PlayerGet_74 : public UnkStruct_PlayerGet_74_base {
 public:
     /* 00 (base) */
-    /* 04 */ unk32 mUnk_04;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */ unk32 mUnk_0C;
-    /* 10 */ unk32 mUnk_10;
-    /* 14 */ UnkStruct_ov000_0208f820 *mUnk_14;
+    /* 14 */ LinkStateBase* mUnk_14;
 
-    /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 00 */ virtual void vfunc_00(unk32 param1, unk32 param2) override;
 
-    UnkStruct_PlayerGet_74(UnkStruct_ov000_0208f820 *param1) {
+    UnkStruct_PlayerGet_74(LinkStateBase* param1) {
         this->mUnk_14 = param1;
     }
 };
 
-class UnkStruct_PlayerGet_50 {
-public:
-    unk32 func_01ff8fa8();
-    unk32 func_02015080(unk32 param1);
-};
-
 class UnkStruct_PlayerGet_fc {
 public:
-    /* 00 */ UnkStruct_PlayerGet_ec *mUnk_00;
+    /* 00 */ UnkStruct_PlayerGet_ec* mUnk_00;
 };
 
-class UnkStruct_PlayerGet_48 {
+class PlayerGet_04 {
 public:
-    /* 00 */ unk32 mUnk_00;
-    /* 04 */ STRUCT_PAD(0x04, 0x40);
-    /* 40 */ unk16 mUnk_40;
-    /* 42 */ unk16 mUnk_42;
-    /* 44 */ unk8 mUnk_44;
-    /* 45 */ unk8 mUnk_45;
-    /* 46 */ unk8 mUnk_46;
-    /* 47 */ unk8 mUnk_47;
-    /* 48 */ STRUCT_PAD(0x48, 0x5E);
-    /* 5E */ unk16 mUnk_5E;
-    /* 60 */ unk8 mUnk_60;
-    /* 61 */ unk8 mUnk_61;
-    /* 62 */ unk8 mUnk_62;
-    /* 63 */ unk8 mUnk_63;
+    /* 00 */ RefStruct mUnk_00;
+    /* 04 */ RefStruct mUnk_04;
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */ ItemId mItemId;
+    /* 10 */
+
+    PlayerGet_04(unk32 param1, unk32 param2, unk32 param3, ItemId itemId) {
+        this->mUnk_00.data = param1;
+        this->mUnk_04.data = param2;
+        this->mUnk_08      = param3;
+        this->mItemId      = itemId;
+    }
 };
 
-class PlayerGet : public UnkStruct_ov000_0208f820 {
+class PlayerGet : public LinkStateBase {
 public:
     /* 000 (base) */
-    /* 048 */ UnkStruct_PlayerGet_48 *mUnk_48;
-    /* 04C */ unk32 *mUnk_4C;
-    /* 050 */ UnkStruct_PlayerGet_50 *mUnk_50;
-    /* 054 */ UnkStruct_ov000_0208f820_04 mUnk_54;
+    /* 054 */ PlayerGet_04 mUnk_54;
     /* 064 */ UnkStruct_PlayerGet_64_2 mUnk_64;
     /* 068 */ unk32 mUnk_68;
     /* 06C */ unk32 mUnk_6C; // scale
-    /* 070 */ unk16 mUnk_70; // angle/rotation
-    /* 070 */ u8 mUnk_72;    // probably bools
-    /* 070 */ u8 mUnk_73;    // probably bools
+    /* 070 */ UnkAngleStruct mAngle;
+    /* 070 */ u8 mUnk_72; // probably bools
+    /* 070 */ u8 mUnk_73; // probably bools
     /* 074 */ UnkStruct_PlayerGet_74 mUnk_74;
     /* 08C */ ModelRender mUnk_8C;
     /* 0EC */ UnkStruct_PlayerGet_ec mUnk_EC[4];
-    /* 0FC */ void *mUnk_FC;
+    /* 0FC */ void* mUnk_FC;
     /* 100 */
 
     /* 04 */ virtual ~PlayerGet() override;
-    /* 0C */ virtual void vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) override;
-    /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2) override;
-    /* 18 */ virtual void vfunc_18(unk32 param1, unk32 param2, unk32 param3) override;
+    /* 0C */ virtual void vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) override;
+    /* 10 */ virtual void vfunc_10(LinkState state, unk32 param2) override;
+    /* 18 */ virtual void vfunc_18(unk32 param1, LinkState state, unk32 param3) override;
 
-    PlayerGet();
+    PlayerGet(PlayerLinkActor_A0_84* param1);
 
 #if IS_JP
     bool func_ov110_02186b8c();

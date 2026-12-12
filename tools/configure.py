@@ -4,8 +4,9 @@ import json
 import argparse
 import subprocess
 import glob
+import ninja_syntax
 
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Callable
 from pathlib import Path
 from project import ProjectConfig, Object, process_project
 
@@ -17,17 +18,20 @@ parser.add_argument("--no-extract", action="store_true", help="Skip extract step
 parser.add_argument("--dsd", type=Path, required=False, help="Path to pre-installed dsd CLI")
 parser.add_argument("--version", "-v", help='Game version', required=False)
 parser.add_argument("--noclangd", "-c", help='Do not create clangd config', required=False, action="store_true")
+parser.add_argument("--no-auto-delink", "-a", help='Do not automatically delink', required=False, action="store_true")
 args = parser.parse_args()
 
 config = ProjectConfig("st", args.compiler, "dsi/1.2p1", args.wine, args.dsd, Path(__file__).resolve())
-config.dsd_tag = "v0.11.0"
+config.dsd_tag = "v0.12.0"
 config.wibo_tag = "1.1.0"
 config.objdiff_tag = "v3.7.1"
 config.sjiswrap_tag = "v1.2.2"
 
 GAME_VERSIONS = [
     "eur",
+    "eur1",
     "jp",
+    "usa",
 ]
 
 # Only configure versions for which a baserom file exists
@@ -65,6 +69,15 @@ config.cflags_base = [
     "-ipa file",            # InterProcedural Analysis
 ]
 
+config.asflags = [
+    "-proc arm5TE",         # Target processor
+]
+
+# add symbols to that list to prevent the linker from killing them
+force_symbols = [
+    "data_ov063_02162524",
+]
+
 config.ldflags = [
     "-proc arm946e",        # Target processor
     "-dead",                # Strip unused code
@@ -72,8 +85,21 @@ config.ldflags = [
     "-interworking",        # Enable ARM/Thumb interworking
     "-map closure,unused",  # Generate map file
     "-msgstyle gcc",        # Use GCC-like messages (some IDEs will make file names clickable)
+
+    # forced active
+    (f"-force_active {','.join(force_symbols)}" if len(force_symbols) > 0 else "")
 ]
 
+config.precompiled_headers = [
+    {
+        "source": "st.pch",
+        "mw_version": "dsi/1.2p1",
+        "cflags": [*config.cflags_base, "-str reuse"],
+    },
+]
+
+
+type NinjaBuild = Callable[[ProjectConfig, str, ninja_syntax.Writer], None]
 
 # Helper function for Nitro libraries
 def NitroLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
@@ -96,6 +122,57 @@ def NNSLib(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
         "objects": objects,
     }
 
+# Helper function for dsprot library
+DSPROT_SRC = "libs/dsprot/src"
+DSPROT_MW_VERSION = "2.0/sp2p3"
+def DSProtLib(lib_name: str, objects: List[Object], extra_builds: list[NinjaBuild]) -> Dict[str, Any]:
+    return {
+        "lib": lib_name,
+        "mw_version": DSPROT_MW_VERSION,
+        "src_dir": DSPROT_SRC,
+        "cflags": [*config.cflags_base, "-lang c"],
+        "objects": objects,
+        "rules": [dsprot_asmwriter_rule],
+        "extra_builds": extra_builds,
+    }
+
+def dsprot_asmwriter_rule(cfg: ProjectConfig, n: ninja_syntax.Writer):
+    n.rule(
+        name="dsprot_asmwriter",
+        command=f"{cfg.python_path} libs/dsprot/tools/asmwriter.py -i $in -o $out $flags"
+    )
+
+def DSProtAsmwriter(asm_file: str, src_objects: list[str], *, flags: list[str]):
+    def build(cfg: ProjectConfig, version: str, n: ninja_syntax.Writer):
+        src_obj_path: list[Path] = [
+            cfg.get_game_build(version) / DSPROT_SRC / src_object
+            for src_object in src_objects
+        ]
+        asm_path: Path = cfg.get_game_build(version) / DSPROT_SRC / asm_file
+        asm_obj_path = asm_path.with_suffix(".o")
+        n.build(
+            inputs=list(map(str, src_obj_path)),
+            implicit="libs/dsprot/tools/asmwriter.py",
+            rule="dsprot_asmwriter",
+            outputs=str(asm_path),
+            variables={
+                "flags": " ".join(flags)
+            },
+        )
+        n.build(
+            inputs=str(asm_path),
+            rule="mwas",
+            outputs=str(asm_obj_path),
+            variables={
+                "game_version": version.upper(),
+                "mw_version": DSPROT_MW_VERSION,
+                "as_flags": " ".join(cfg.asflags or []),
+                "basedir": str(asm_obj_path.parent),
+                "basefile": str(asm_obj_path.with_suffix("")),
+            },
+        )
+        n.newline()
+    return build
 
 # Helper function for libc libraries
 def LibC(lib_name: str, objects: List[Object]) -> Dict[str, Any]:
@@ -167,6 +244,7 @@ config.libs = [
             Object("000_Second/code_020657fc.cpp"),
             Object("000_Second/UnkSystem1_Base.cpp"),
             Object("000_Second/UnkSystem1_Derived1.cpp"),
+            Object("000_Second/UnkStruct_ov000_020b1c10.cpp"),
             Object("000_Second/data_ov000_020af58c.cpp"),
             Object("000_Second/Actor/Actor.cpp"),
             Object("000_Second/Actor/ActorManager.cpp"),
@@ -178,12 +256,17 @@ config.libs = [
             Object("000_Second/MapObject/MapObjectProfile.cpp"),
             Object("000_Second/MapObject/MapObjectProfile_Derived2_20.cpp"),
             Object("000_Second/MapObject/MapObject.cpp"),
+            Object("000_Second/MapObject/MapObjectPot_Base.cpp"),
             Object("000_Second/MapObject/MapObjectSwitchStep.cpp"),
             Object("000_Second/MapObject/MapObjectMiniBlocks.cpp"),
             Object("000_Second/Cutscene/Cutscene.cpp"),
             Object("000_Second/Item/ItemManager.cpp"),
             Object("000_Second/Actor/Actor_Derived1.cpp"),
             Object("000_Second/Item/TreasureManager.cpp"),
+            Object("000_Second/data_020aa88c.cpp"),
+            Object("000_Second/Player/PlayerLinkActor_A0_000.cpp"),
+            Object("000_Second/Player/data_ov000_020b2e60.cpp"),
+            Object("000_Second/Player/data_ov000_020ad02c.cpp"),
         ]
     ),
     GameLib(
@@ -192,8 +275,8 @@ config.libs = [
             Object("001_SceneInit/SceneInitializers_001.cpp"),
             Object("001_SceneInit/CourseList.cpp"),
             Object("001_SceneInit/UnkStruct_027e09b8_001.cpp"),
-            Object("001_SceneInit/UnkStruct_027e0cd8_001.cpp"),
-            Object("001_SceneInit/UnkStruct_027e0cd8_0C_001.cpp"),
+            Object("001_SceneInit/Course/CourseManager_001.cpp"),
+            Object("001_SceneInit/Course/MapManagerBase_001.cpp"),
             Object("001_SceneInit/ZeldaArrangeBinary.cpp"),
             Object("001_SceneInit/ZeldaMapBinary.cpp"),
             Object("001_SceneInit/UnkStruct_027e095c_001.cpp"),
@@ -240,7 +323,35 @@ config.libs = [
     GameLib(
         "Overlay 17",
         [
+            Object("017_CourseExec/UnkStruct_027e09a4_017.cpp"),
+            Object("017_CourseExec/UnkStruct_ov017_020c3f70.cpp"),
+            Object("017_CourseExec/Player/PlayerActorBase_70_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e0ce0_30_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e0ce0_40_017.cpp"),
+            Object("017_CourseExec/ItemManager_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e0ce0_40_Base_94_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e0ce0_017.cpp"),
+            Object("017_CourseExec/Player/PlayerLinkActor_017.cpp"),
+            Object("017_CourseExec/Player/PlayerLinkActor_A0_20_017.cpp"),
+            Object("017_CourseExec/code_020be2ec_017.cpp"),
             Object("017_CourseExec/CargoManager_017.cpp"),
+            Object("017_CourseExec/Actor/ActorManager_017.cpp"),
+            Object("017_CourseExec/Actor/Actor_017.cpp"),
+            Object("017_CourseExec/Actor/ActorEventIcon_017.cpp"),
+            Object("017_CourseExec/MapObject/MapObjectManager_017.cpp"),
+            Object("017_CourseExec/MapObject/MapObject_017.cpp"),
+            Object("017_CourseExec/MapObject/MapObjectSwitchStep_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e09b4_017.cpp"),
+            Object("017_CourseExec/UnkStackStruct_ov017_020c1104_017.cpp"),
+            Object("017_CourseExec/Game/AdventureModeManager_15C_20_00_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e0cec_017.cpp"),
+            Object("017_CourseExec/Actor/code_020c201c_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e0cec_18_017.cpp"),
+            Object("017_CourseExec/Save/SaveManager_017.cpp"),
+            Object("017_CourseExec/UnkStruct_027e09c0_017.cpp"),
+            Object("017_CourseExec/Unknown/UnkStruct_ov024_020d86a0_017.cpp"),
+            Object("017_CourseExec/Train/UnkStruct_027e0cf8_017.cpp"),
+            Object("017_CourseExec/Game/AdventureModeManager_15C_017.cpp"),
         ]
     ),
     GameLib(
@@ -469,12 +580,48 @@ config.libs = [
     GameLib(
         "Overlay 31",
         [
+            Object("031_Land/Course/MapManagerLand.cpp"),
+            Object("031_Land/UnkStruct_ov031_Items_02_031.cpp"),
+            Object("031_Land/Render/SkyboxLand.cpp"),
+            Object("031_Land/Course/UnkStruct_027e0cd8_0C_1D0_031.cpp"),
+            Object("031_Land/UnkStruct_ov031_Items_01_Derived1.cpp"),
+            Object("031_Land/UnkStruct_ov031_Items_01_Derived2.cpp"),
+            Object("031_Land/UnkStruct_027e0d2c_031.cpp"),
+            Object("031_Land/UnkStruct_027e0d30_031.cpp"),
             Object("031_Land/UnkStruct_027e0d34.cpp"),
+            Object("031_Land/UnkStruct_027e0d38.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_04_32C_031.cpp"),
+            Object("031_Land/code_020d9c64_031.cpp"),
+            Object("031_Land/UnkStruct_ov031_02112b40_031.cpp"),
+            Object("031_Land/Player/LinkStateDamage_031.cpp"),
+            Object("031_Land/code_020db0fc_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_10_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_04_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_08_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_14_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_0C_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_00_031.cpp"),
+            Object("031_Land/UnkStruct_027e0ce0_40_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_04_08_031.cpp"),
+            Object("031_Land/UnkStruct_027e0ce0_40_Base_7C_04_031.cpp"),
+            Object("031_Land/Player/PlayerActors_031.cpp"),
+            Object("031_Land/UnkStruct_027e0ce0_40_Base_78_031.cpp"),
+            Object("031_Land/Player/PlayerLinkActor_A0_14_031.cpp"),
+            Object("031_Land/Player/LinkStateGrabbed_031.cpp"),
+            Object("031_Land/Player/PlayerLinkActor_A0_031.cpp"),
+            Object("031_Land/Player/LinkStateHit_031.cpp"),
+            Object("031_Land/Player/LinkStateHit_BC_031.cpp"),
+            Object("031_Land/Player/PlayerLinkActor_A0_10_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_00_20_031.cpp"),
+            Object("031_Land/code_020e0c34_031.cpp"),
+            Object("031_Land/UnkStruct_ItemManager_20_00_08_031.cpp"),
+            Object("031_Land/Actor/ActorCharacter.cpp"),
             Object("031_Land/Actor/ActorRupee.cpp"),
             Object("031_Land/Actor/ActorShotArrow.cpp"),
             Object("031_Land/Actor/ActorUnkATTG.cpp"),
             Object("031_Land/Actor/ActorBlast.cpp"),
-            Object("031_Land/Actor/ActorUnkBOMB.cpp"),
+            Object("031_Land/Actor/ActorBomb.cpp"),
             Object("031_Land/Actor/ActorUnkCLLT.cpp"),
             Object("031_Land/Actor/ActorUnkEFSB.cpp"),
             Object("031_Land/Actor/ActorUnkFLEN.cpp"),
@@ -483,7 +630,7 @@ config.libs = [
             Object("031_Land/Actor/ActorItemTornado.cpp"),
             Object("031_Land/Actor/ActorUnkMLCK.cpp"),
             Object("031_Land/Actor/ActorUnkNFSP.cpp"),
-            Object("031_Land/Actor/ActorUnkNITF.cpp"),
+            Object("031_Land/Actor/ActorItemFlower.cpp"),
             Object("031_Land/Actor/ActorUnkNORE.cpp"),
             Object("031_Land/Actor/ActorUnkNTTZ.cpp"),
             Object("031_Land/Actor/ActorPot.cpp"),
@@ -501,7 +648,7 @@ config.libs = [
             Object("031_Land/Actor/ActorUnkZLSL_ZSRS.cpp"),
             Object("031_Land/MapObject/MapObjectDoorBase.cpp"),
             Object("031_Land/MapObject/MapObjectUnkBLCC.cpp"),
-            Object("031_Land/MapObject/MapObjectUnkBMFL.cpp"),
+            Object("031_Land/MapObject/MapObjectBombFlower.cpp"),
             Object("031_Land/MapObject/MapObjectUnkBREX.cpp"),
             Object("031_Land/MapObject/MapObjectUnkCRWL.cpp"),
             Object("031_Land/MapObject/MapObjectDoorClick.cpp"),
@@ -531,14 +678,33 @@ config.libs = [
             Object("031_Land/MapObject/MapObjectUnkTREW.cpp"),
             Object("031_Land/MapObject/MapObjectUnkTRWS.cpp"),
             Object("031_Land/MapObject/MapObjectPot.cpp"),
+            Object("031_Land/Actor/ActorUnkTLKTnCLLT_Base_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhip_031.cpp"),
+            Object("031_Land/ActorUnkZSRS_120_Base_031.cpp"),
+            Object("031_Land/ActorUnkZLSL_1690_031.cpp"),
+            Object("031_Land/Actor/ActorItemDropper_031.cpp"),
+            Object("031_Land/Actor/ActorItemWhipBase_031.cpp"),
+            Object("031_Land/Actor/Actor_Derived3_031.cpp"),
+            Object("031_Land/Actor/Actor_C4_031.cpp"),
+            Object("031_Land/ActorUnkZLSL_1690_Base_031.cpp"),
+            Object("031_Land/Actor/Actor_Derived5_031.cpp"),
+            Object("031_Land/UnkActorSystem3_031.cpp"),
+            Object("031_Land/UnkActorSystem4_031.cpp"),
+            Object("031_Land/code_020f7bdc_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_168_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_188_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_194_031.cpp"),
+            Object("031_Land/UICounter_Items_031.cpp"),
+            Object("031_Land/AdventureModeManager_168_14_1C_031.cpp"),
+            Object("031_Land/Game/AdventureModeManager_1B0_031.cpp"),
         ]
     ),
     GameLib(
         "Overlay 32",
         [
-            Object("032_MapA1/Actor/ActorUnkKETH.cpp"),
-            Object("032_MapA1/Actor/ActorUnkKURI.cpp"),
-            Object("032_MapA1/Actor/ActorUnkMKUR.cpp"),
+            Object("032_MapA1/Actor/ActorKeese.cpp"),
+            Object("032_MapA1/Actor/ActorSpinut.cpp"),
+            Object("032_MapA1/Actor/ActorFleeingSpinut.cpp"),
             Object("032_MapA1/Actor/ActorUnkNSSW.cpp"),
             Object("032_MapA1/MapObject/MapObjectUnkSWSW.cpp"),
         ]
@@ -709,6 +875,7 @@ config.libs = [
     GameLib(
         "Overlay 48",
         [
+            Object("048_MapC2/UnkStruct_ov048_02137600.cpp"),
             Object("048_MapC2/Actor/ActorUnkPBK2.cpp"),
             Object("048_MapC2/Actor/ActorUnkPSBK.cpp"),
             Object("048_MapC2/MapObject/MapObjectUnkDRTW.cpp"),
@@ -796,17 +963,17 @@ config.libs = [
         "Overlay 58",
         [
             Object("058_Field/Actor/ActorUnkBSTG.cpp"),
-            Object("058_Field/Actor/ActorUnkCRFT.cpp"),
+            Object("058_Field/Actor/ActorKenzo.cpp"),
             Object("058_Field/Actor/ActorUnkFBRD.cpp"),
             Object("058_Field/Actor/ActorUnkFBSC.cpp"),
             Object("058_Field/Actor/ActorUnkKOAT.cpp"),
             Object("058_Field/Actor/ActorUnkKOCH.cpp"),
             Object("058_Field/Actor/ActorUnkKOKO.cpp"),
             Object("058_Field/Actor/ActorUnkNSTN.cpp"),
-            Object("058_Field/Actor/ActorUnkSYDE_SYDL_SYDS_SYFI_SYFO_SYIL_SYIS_SYOL_SYOS_SYSL_SYSN_SYSS_SYWA_SYWL_SYWS.cpp"),
+            Object("058_Field/Actor/ActorLokomos.cpp"),
             Object("058_Field/Actor/ActorUnkTMNA.cpp"),
             Object("058_Field/Actor/ActorUnkTMNC.cpp"),
-            Object("058_Field/Actor/ActorUnkWPBD.cpp"),
+            Object("058_Field/Actor/ActorWhipBird.cpp"),
             Object("058_Field/Actor/ActorUnkWPCH.cpp"),
             Object("058_Field/MapObject/MapObjectUnkBBFL.cpp"),
             Object("058_Field/MapObject/MapObjectUnkDRHS.cpp"),
@@ -909,9 +1076,10 @@ config.libs = [
     GameLib(
         "Overlay 63",
         [
-            Object("063_Shrine/Actor/ActorUnkCANS.cpp"),
-            Object("063_Shrine/Actor/ActorUnkCASE.cpp"),
+            Object("063_Shrine/Actor/ActorLobarrier.cpp"),
+            Object("063_Shrine/Actor/ActorLobarrierShield.cpp"),
             Object("063_Shrine/Actor/ActorUnkRBLS.cpp"),
+            Object("063_Shrine/Actor/ActorUnkRMSBase.cpp"),
             Object("063_Shrine/Actor/ActorUnkRMSD.cpp"),
             Object("063_Shrine/Actor/ActorUnkRMSF.cpp"),
             Object("063_Shrine/Actor/ActorUnkRMSS.cpp"),
@@ -1366,6 +1534,7 @@ config.libs = [
             Object("094_Land2/Actor/ActorUnkSYRN.cpp"),
             Object("094_Land2/Actor/ActorUnkVLCR.cpp"),
             Object("094_Land2/Actor/ActorUnkVRGN.cpp"),
+            Object("094_Land2/MapObject/UnkStruct_ov094_02177ff8.cpp"),
             Object("094_Land2/MapObject/MapObjectUnkBRGW.cpp"),
             Object("094_Land2/MapObject/MapObjectUnkCLMN.cpp"),
             Object("094_Land2/MapObject/MapObjectUnkFNCE.cpp"),
@@ -1424,15 +1593,25 @@ config.libs = [
             Object("101_SceneInitLand/UnkStruct_027e0ce0_40_101.cpp"),
             Object("101_SceneInitLand/Player/PlayerLinkActor_A0_1C_101.cpp"),
             Object("101_SceneInitLand/UnkStruct_027e09a4_54_101.cpp"),
-            Object("101_SceneInitLand/UnkStruct_027e0cd8_0C_101.cpp"),
+            Object("101_SceneInitLand/Course/MapManagerLand_101.cpp"),
             Object("101_SceneInitLand/MapObjectProfile_Derived6_101.cpp"),
         ],
         extra_cflags=["-thumb"],
     ),
     GameLib(
+        "Overlay 102",
+        [
+            Object("102_CourseExecLand/UnkStruct_027e0ce0_40_102.cpp"),
+            Object("102_CourseExecLand/MapObjectUnkSAND_102.cpp"),
+            Object("102_CourseExecLand/MapObjectUnkPTFL_102.cpp"),
+            Object("102_CourseExecLand/Course/MapManagerLand_102.cpp"),
+            Object("102_CourseExecLand/ActorUnkMLCK_102.cpp", extra_cflags=["-ipa off"]), # fixes data order
+        ]
+    ),
+    GameLib(
         "Overlay 105",
         [
-            Object("105_PlayerWhip/Actor/ActorUnkITWP.cpp"),
+            Object("105_PlayerWhip/Actor/ActorItemWhip_105.cpp"),
         ]
     ),
     GameLib(
@@ -1494,6 +1673,65 @@ config.libs = [
         [
             Object("g3d/sbc.c"),
         ]
+    ),
+    DSProtLib(
+        "dsprot",
+        [
+            Object("dsprot_main.c"),
+            Object("integrity.c"),
+            Object("encryptor.c"),
+            Object("mac_owner.c"),
+            Object("rom_util.c"),
+            Object("rom_test.c"),
+            Object("rc4.c"),
+            Object("extra.c"),
+        ],
+        extra_builds=[
+            DSProtAsmwriter("dsprot_main_decryptor.s", ["dsprot_main.o"], flags=[
+                "--key 0x2e8b",
+                "--prefix DSProt_",
+                "--symbols DetectFlashcart DetectNotFlashcart DetectEmulator DetectNotEmulator DetectDummy DetectNotDummy",
+            ]),
+            DSProtAsmwriter("dsprot_main_decoder.s", ["dsprot_main_decryptor.o"], flags=[
+                "--garbage DSProt_Garbage",
+                "--prefix DSProt_",
+                "--symbols DetectFlashcart DetectNotFlashcart DetectEmulator DetectNotEmulator DetectDummy DetectNotDummy",
+            ]),
+            DSProtAsmwriter("integrity_decryptor.s", ["integrity.o"], flags=[
+                "--key 0xbe28",
+                "--symbols Integrity_MACOwner_IsBad Integrity_MACOwner_IsGood Integrity_ROMTest_IsBad Integrity_ROMTest_IsGood",
+            ]),
+            DSProtAsmwriter("integrity_decoder.s", ["integrity_decryptor.o"], flags=[
+                "--symbols Integrity_MACOwner_IsBad Integrity_MACOwner_IsGood Integrity_ROMTest_IsBad Integrity_ROMTest_IsGood",
+            ]),
+            DSProtAsmwriter("encryptor_decryptor.s", ["encryptor.o"], flags=[
+                "--prefix ''",
+                "--symbols Encryptor_EncryptFunction Encryptor_DecryptFunction",
+            ]),
+            DSProtAsmwriter("mac_owner_decryptor.s", ["mac_owner.o"], flags=[
+                "--key 0xc7ea",
+                "--symbols MACOwner_IsBad MACOwner_IsGood",
+            ]),
+            DSProtAsmwriter("rom_util_decryptor.s", ["rom_util.o"], flags=[
+                "--key 0xc7ea",
+                "--symbols ROMUtil_Read ROMUtil_CRC32",
+            ]),
+            DSProtAsmwriter("rom_test_decryptor.s", ["rom_test.o"], flags=[
+                "--key 0xc7ea",
+                "--symbols ROMTest_IsBad ROMTest_IsGood",
+            ]),
+            DSProtAsmwriter(
+                "coretests_decoder.s",
+                ["mac_owner_decryptor.o", "rom_util_decryptor.o", "rom_test_decryptor.o"],
+                flags=[
+                    "--symbols ROMTest_IsBad ROMTest_IsGood MACOwner_IsBad MACOwner_IsGood ROMUtil_Read ROMUtil_CRC32",
+                ]
+            ),
+            DSProtAsmwriter("rc4_decoder.s", ["rc4.o"], flags=[
+                "--prefix ''",
+                "--symbols RC4_Init RC4_Byte RC4_InitSBox RC4_EncryptInstructions RC4_DecryptInstructions RC4_InitAndEncryptInstructions RC4_InitAndDecryptInstructions",
+            ]),
+        ],
     )
 ]
 
@@ -1504,7 +1742,7 @@ def main():
         config.relocs_files[version] = config.get_config_files(version, "relocs.txt")
         config.symbols_files[version] = config.get_config_files(version, "symbols.txt")
 
-        if config.check_can_run_dsd():
+        if config.check_can_run_dsd(args):
             out = subprocess.run([
                 str(config.dsd_path),
                 "--force-color",

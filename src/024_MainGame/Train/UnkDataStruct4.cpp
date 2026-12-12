@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkFileSystem.hpp"
@@ -7,10 +8,6 @@
 
 #include <nitro/mi.h>
 #include <printf.h>
-
-extern "C" unk32 func_02032784(unk32 param1);
-extern "C" unk32 func_ov000_0205c7ac(unk32, unk32);
-extern "C" bool func_ov000_0205c74c(unk32, unk32, unk32, unk32);
 
 static const u8 data_ov024_020d756c[] = {0x01, 0x04, 0x10, 0x40};
 
@@ -28,11 +25,11 @@ void UnkDataStruct4::func_ov024_020d2518() {}
 
 void UnkDataStruct4::func_ov024_020d251c() {}
 
-void UnkDataStruct4::func_ov024_020d2520(EntranceInfo *param1) {
+void UnkDataStruct4::func_ov024_020d2520(EntranceInfo* param1) {
     this->func_ov024_020d2538(param1->sceneIndex, param1->roomIndex, NULL);
 }
 
-void UnkDataStruct4::func_ov024_020d2538(u32 sceneIndex, u8 roomIndex, UnkDataStruct4_14_2 *param3) {
+void UnkDataStruct4::func_ov024_020d2538(u32 sceneIndex, u8 roomIndex, UnkDataStruct4_14_2* param3) {
     this->mUnk_64 = param3;
     this->func_ov024_020d258c(sceneIndex, roomIndex);
     this->func_ov024_020d3140();
@@ -49,28 +46,28 @@ void UnkDataStruct4::func_ov024_020d258c(u32 sceneIndex, u8 roomIndex) {
     wchar_t sp34[16];
     wchar_t sp10[2];
     FileInfos sp8;
-    CourseListEntry *pEntry;
+    CourseListEntry* pEntry;
 
     this->mSceneIndex = sceneIndex;
 
     sp10[0] = L'\0';
     sp10[1] = L'\0';
-    snprintf((char *) sp10, sizeof(sp10), "T%02d", roomIndex);
+    OS_SNPrintf((char*) sp10, sizeof(sp10), "T%02d", roomIndex);
 
     sp34[0]            = L'\0';
     sp34[15]           = L'\0';
     pEntry             = data_027e09a0->GetCourseEntry(sceneIndex);
-    const char *string = "Map/%s/train%02d.bin";
-    snprintf((char *) sp34, sizeof(sp34), string, pEntry->name, roomIndex);
+    const char* string = "Map/%s/train%02d.bin";
+    OS_SNPrintf((char*) sp34, sizeof(sp34), string, pEntry->name, roomIndex);
 
     UnkStruct2 sp24(NULL, 1);
-    sp24.mUnk_04 = (char *) sp34;
-    sp24.func_020154ec((char *) sp10);
+    sp24.mUnk_04 = (char*) sp34;
+    sp24.func_020154ec((char*) sp10);
 
     pEntry = data_027e09a0->GetCourseEntry(sceneIndex);
-    snprintf((char *) sp34, sizeof(sp34), "%s:ztb/%s_%02d.ztb", sp10, pEntry->name, roomIndex);
+    OS_SNPrintf((char*) sp34, sizeof(sp34), "%s:ztb/%s_%02d.ztb", sp10, pEntry->name, roomIndex);
 
-    UnkFileSystem3 sp14((char *) sp34);
+    UnkFileSystem3 sp14((char*) sp34);
     sp14.vfunc_08(0x10);
     sp8.pFile = sp14.mpFile;
     sp8.size  = sp14.mFileSize;
@@ -79,8 +76,8 @@ void UnkDataStruct4::func_ov024_020d258c(u32 sceneIndex, u8 roomIndex) {
 
 void UnkDataStruct4::func_ov024_020d26b0(unk32 param1) {
     fx32 pos1 = INT_TO_FX32(param1);
-    fx32 pos3 = MUL_FX32(pos1 >> 1, INT_TO_FX32(this->mUnk_06));
-    fx32 pos2 = MUL_FX32(pos1 >> 1, INT_TO_FX32(this->mUnk_04));
+    fx32 pos3 = FX_MUL(pos1 >> 1, INT_TO_FX32(this->mUnk_06));
+    fx32 pos2 = FX_MUL(pos1 >> 1, INT_TO_FX32(this->mUnk_04));
 
     this->mUnk_08 = pos1;
     this->mUnk_0C = pos2;
@@ -91,7 +88,7 @@ void UnkDataStruct4::func_ov024_020d26b0(unk32 param1) {
             this->mUnk_14[i] = &this->mUnk_64[i];
         }
     } else {
-        for (UnkDataStruct4_14_2 **ptr = this->mUnk_14; ptr != &this->mUnk_14[ARRAY_LEN(this->mUnk_14)]; ptr++) {
+        for (UnkDataStruct4_14_2** ptr = this->mUnk_14; ptr != &this->mUnk_14[ARRAY_LEN(this->mUnk_14)]; ptr++) {
             *ptr = new(HeapIndex_1) UnkDataStruct4_14_2();
         }
     }
@@ -101,7 +98,7 @@ void UnkDataStruct4::func_ov024_020d26b0(unk32 param1) {
 
 void UnkDataStruct4::func_ov024_020d277c() {
     if (this->mUnk_64 == NULL) {
-        for (UnkDataStruct4_14_2 **ptr = this->mUnk_14; ptr != &this->mUnk_14[ARRAY_LEN(this->mUnk_14)]; ptr++) {
+        for (UnkDataStruct4_14_2** ptr = this->mUnk_14; ptr != &this->mUnk_14[ARRAY_LEN(this->mUnk_14)]; ptr++) {
             delete *ptr;
         }
     }
@@ -113,8 +110,8 @@ void UnkDataStruct4::func_ov024_020d277c() {
 }
 
 void UnkDataStruct4::func_ov024_020d27cc() {
-    UnkDataStruct4_14_2 **new_var;
-    UnkDataStruct4_14_2 **new_var2;
+    UnkDataStruct4_14_2** new_var;
+    UnkDataStruct4_14_2** new_var2;
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_14); i++) {
         for (int j = 0; j < ARRAY_LEN(this->mUnk_14[0]->mUnk_00); j++) {
@@ -126,7 +123,7 @@ void UnkDataStruct4::func_ov024_020d27cc() {
 }
 
 void UnkDataStruct4::func_ov024_020d280c() {
-    UnkDataStruct4_14_2 **ppUnk_14;
+    UnkDataStruct4_14_2** ppUnk_14;
     int i;
     int j;
     int k;
@@ -187,7 +184,7 @@ bool UnkDataStruct4::func_ov024_020d2a18(unk32 param1, unk32 param2, unk32 param
     return false;
 }
 
-void UnkDataStruct4::func_ov024_020d2b08(unk32 param1, unk32 param2, VecFx32 *param3) const {
+void UnkDataStruct4::func_ov024_020d2b08(unk32 param1, unk32 param2, VecFx32* param3) const {
     VecFx32 result;
     result.x = param1 * this->mUnk_08 - this->mUnk_0C + (this->mUnk_08 >> 1);
     result.y = 0;
@@ -195,7 +192,7 @@ void UnkDataStruct4::func_ov024_020d2b08(unk32 param1, unk32 param2, VecFx32 *pa
     VecFx32_Copy(&result, param3);
 }
 
-void UnkDataStruct4::func_ov024_020d2b40(Vec2s *param1, const UnkDataStruct4 *thisx) {
+void UnkDataStruct4::func_ov024_020d2b40(Vec2s* param1, const UnkDataStruct4* thisx) {
     param1->x = -1;
     param1->y = -1;
 
@@ -221,7 +218,7 @@ void UnkDataStruct4::func_ov024_020d2b40(Vec2s *param1, const UnkDataStruct4 *th
     }
 }
 
-void UnkDataStruct4::func_ov024_020d2bcc(Vec2s *param1, const UnkDataStruct4 *thisx) {
+void UnkDataStruct4::func_ov024_020d2bcc(Vec2s* param1, const UnkDataStruct4* thisx) {
     param1->x = -1;
     param1->y = -1;
 
@@ -249,7 +246,7 @@ void UnkDataStruct4::func_ov024_020d2bcc(Vec2s *param1, const UnkDataStruct4 *th
 
 void UnkDataStruct4::func_ov024_020d2c54(UnkArrayDataType1 param1, unk32 param2) {
     MI_CpuFill8(param1, 0, sizeof(UnkArrayDataType1));
-    UnkDataStruct4_14_2 **ppUnk_14 = this->mUnk_14;
+    UnkDataStruct4_14_2** ppUnk_14 = this->mUnk_14;
 
     for (int k = 0; k < ARRAY_LEN(data_ov024_020d7684) - 2; k++) {
         //! TODO: fake match, how is this accessed??
@@ -268,19 +265,19 @@ void UnkDataStruct4::func_ov024_020d2cfc(UnkArrayDataType1 param1, unk32 param2,
     unk32 sp40;
     unk32 sp3C;
     u8 sp38[4];
-    UnkDataStruct4_14_2 **sp24;
+    UnkDataStruct4_14_2** sp24;
     unk32 sp20;
-    UnkDataStruct4_14 *sp1C;
+    UnkDataStruct4_14* sp1C;
     unk32 sp18;
     unk32 var_r9;
     u8 temp_r10;
     unk32 temp_r8;
     unk32 temp_r4;
-    UnkDataStruct4_14 *temp_r5;
+    UnkDataStruct4_14* temp_r5;
     unk32 var_r7;
     unk32 var_r11;
-    UnkDataStruct4_14_2 **dummy;
-    UnkDataStruct4_14_2 *ptr;
+    UnkDataStruct4_14_2** dummy;
+    UnkDataStruct4_14_2* ptr;
 
     MI_CpuFill8(param1, 0, sizeof(UnkArrayDataType1));
 
@@ -327,7 +324,7 @@ void UnkDataStruct4::func_ov024_020d2cfc(UnkArrayDataType1 param1, unk32 param2,
                             if (this->func_ov024_020d2a18(sp20, var_r9, temp_r8, temp_r4, var_r7)) {
                                 temp_r5 = &this->mUnk_14[temp_r8]->mUnk_00[temp_r4];
 
-                                if (func_02032784(temp_r5->func_ov024_020d1d78()) > 0) {
+                                if (MATH_CountPopulation(temp_r5->func_ov024_020d1d78()) > 0) {
                                     param1[sp20][var_r9] |= temp_r10;
                                     param1[temp_r8][temp_r4] |= UnkDataStruct4_14::func_ov024_020d1eac(temp_r10);
                                     param1[temp_r8][temp_r4] |= temp_r5->func_ov024_020d1d78();
@@ -384,11 +381,11 @@ s32 UnkDataStruct4::func_ov024_020d3068() const {
     return ((s32) this->mUnk_C8 - (s32) this->mUnk_68) / (s32) sizeof(VecFx32);
 }
 
-bool UnkDataStruct4::func_ov024_020d308c(fx32 *param1, fx32 *param2, unk16 param3) const {
+bool UnkDataStruct4::func_ov024_020d308c(fx32* param1, fx32* param2, unk16 param3) const {
     s32 arrayLen = this->func_ov024_020d3068();
 
     for (int i = 0; i < arrayLen; i++) {
-        const VecFx32 *pUnk_68 = &this->mUnk_68[i];
+        const VecFx32* pUnk_68 = &this->mUnk_68[i];
 
         if (pUnk_68->x == param3) {
             if (param1 != NULL) {
@@ -407,8 +404,8 @@ bool UnkDataStruct4::func_ov024_020d308c(fx32 *param1, fx32 *param2, unk16 param
 }
 
 void UnkDataStruct4::func_ov024_020d3100() {
-    UnkDataStruct4_14_2 **new_var;
-    UnkDataStruct4_14_2 **new_var2;
+    UnkDataStruct4_14_2** new_var;
+    UnkDataStruct4_14_2** new_var2;
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_14); i++) {
         for (int j = 0; j < ARRAY_LEN(this->mUnk_14[0]->mUnk_00); j++) {

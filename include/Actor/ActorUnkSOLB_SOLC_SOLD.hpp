@@ -11,12 +11,12 @@
 
 class ActorUnkSOLB_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLB_C4(Actor *param1);
+    ActorUnkSOLB_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkSOLB : public Actor {
@@ -36,21 +36,21 @@ public:
     ActorProfileUnkSOLB();
     ~ActorProfileUnkSOLB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLB *GetProfile();
+    static ActorProfileUnkSOLB* GetProfile();
 };
 
 // --- Actor SOLC ---
 
 class ActorUnkSOLC_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLC_C4(Actor *param1);
+    ActorUnkSOLC_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkSOLC : public Actor {
@@ -70,21 +70,21 @@ public:
     ActorProfileUnkSOLC();
     ~ActorProfileUnkSOLC();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLC *GetProfile();
+    static ActorProfileUnkSOLC* GetProfile();
 };
 
 // --- Actor SOLD ---
 
 class ActorUnkSOLD_C4 : public Actor_C4 {
 public:
-    ActorUnkSOLD_C4(Actor *param1);
+    ActorUnkSOLD_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkSOLD : public Actor {
@@ -104,7 +104,7 @@ public:
     ActorProfileUnkSOLD();
     ~ActorProfileUnkSOLD();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSOLD *GetProfile();
+    static ActorProfileUnkSOLD* GetProfile();
 };

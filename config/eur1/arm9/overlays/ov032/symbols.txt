@@ -1,0 +1,290 @@
+_ZN18ActorProfileSpinut10GetProfileEv kind:function(arm,size=0xc) addr:0x02119100
+_ZN18ActorProfileSpinut6CreateEv kind:function(arm,size=0x24) addr:0x0211910c
+_ZN18ActorProfileSpinutC1Ev kind:function(arm,size=0x5c) addr:0x02119130
+_ZN11ActorSpinutC1Ev kind:function(arm,size=0x1fc) addr:0x0211918c
+_ZN15ActorSpinut_110D1Ev kind:function(arm,size=0x14) addr:0x02119388
+_ZN15ActorSpinut_1BCD1Ev kind:function(arm,size=0x14) addr:0x0211939c
+_ZN11ActorSpinutD1Ev kind:function(arm,size=0x8c) addr:0x021193b0
+_ZN11ActorSpinutD0Ev kind:function(arm,size=0x94) addr:0x0211943c
+_ZN11ActorSpinut4InitEi kind:function(arm,size=0xc8) addr:0x021194d0
+_ZN11ActorSpinut5SetupEv kind:function(arm,size=0x84) addr:0x02119598
+_ZN11ActorSpinut19func_ov032_021194dcEs kind:function(arm,size=0x60) addr:0x0211961c
+_ZN11ActorSpinut8SetStateEs kind:function(arm,size=0x48) addr:0x0211967c
+_ZN11ActorSpinut6UpdateEv kind:function(arm,size=0x358) addr:0x021196c4
+_ZN11ActorSpinut8vfunc_2CEi kind:function(arm,size=0xb4) addr:0x02119a1c
+_ZN11ActorSpinut19func_ov032_02119990Ev kind:function(arm,size=0x7c) addr:0x02119ad0
+_ZN11ActorSpinut19func_ov032_02119a0cEv kind:function(arm,size=0x1dc) addr:0x02119b4c
+_ZN11ActorSpinut19func_ov032_02119be8Ev kind:function(arm,size=0x98) addr:0x02119d28
+_ZN11ActorSpinut19func_ov032_02119c80Ev kind:function(arm,size=0xfc) addr:0x02119dc0
+_ZN11ActorSpinut19func_ov032_02119d7cEv kind:function(arm,size=0x78) addr:0x02119ebc
+_ZN11ActorSpinut19func_ov032_02119df4Ev kind:function(arm,size=0x9c) addr:0x02119f34
+_ZN11ActorSpinut19func_ov032_02119e90Ev kind:function(arm,size=0xb0) addr:0x02119fd0
+_ZN11ActorSpinut19func_ov032_02119f40Ev kind:function(arm,size=0x200) addr:0x0211a080
+_ZN11ActorSpinut19func_ov032_0211a140Ev kind:function(arm,size=0xcc) addr:0x0211a280
+_ZN11ActorSpinut19func_ov032_0211a20cEv kind:function(arm,size=0x278) addr:0x0211a34c
+_ZN11ActorSpinut19func_ov032_0211a484Ev kind:function(arm,size=0xa8) addr:0x0211a5c4
+_ZN11ActorSpinut19func_ov032_0211a52cEv kind:function(arm,size=0x28c) addr:0x0211a66c
+_ZN11ActorSpinut19func_ov032_0211a7b8Ev kind:function(arm,size=0xb4) addr:0x0211a8f8
+_ZN11ActorSpinut19func_ov032_0211a86cEv kind:function(arm,size=0xe4) addr:0x0211a9ac
+_ZN11ActorSpinut19func_ov032_0211a950Ev kind:function(arm,size=0x78) addr:0x0211aa90
+_ZN11ActorSpinut19func_ov032_0211a9c8Ev kind:function(arm,size=0x78) addr:0x0211ab08
+_ZN11ActorSpinut19func_ov032_0211aa40Ev kind:function(arm,size=0x88) addr:0x0211ab80
+_ZN11ActorSpinut19func_ov032_0211aac8Ev kind:function(arm,size=0x58) addr:0x0211ac08
+_ZN11ActorSpinut19func_ov032_0211ab20Ev kind:function(arm,size=0xa0) addr:0x0211ac60
+_ZN11ActorSpinut19func_ov032_0211abc0Ev kind:function(arm,size=0x60) addr:0x0211ad00
+_ZN11ActorSpinut19func_ov032_0211ac20Ev kind:function(arm,size=0x74) addr:0x0211ad60
+_ZN11ActorSpinut19func_ov032_0211ac94Ev kind:function(arm,size=0xac) addr:0x0211add4
+_ZN11ActorSpinut19func_ov032_0211ad40Ev kind:function(arm,size=0xb4) addr:0x0211ae80
+_ZN11ActorSpinut19func_ov032_0211adf4Ev kind:function(arm,size=0x230) addr:0x0211af34
+_ZN11ActorSpinut19func_ov032_0211b024Ev kind:function(arm,size=0x40) addr:0x0211b164
+_ZNK11ActorSpinut19func_ov032_0211b064Ei kind:function(arm,size=0xb0) addr:0x0211b1a4
+_ZN11ActorSpinut19func_ov032_0211b114Ev kind:function(arm,size=0x68) addr:0x0211b254
+_ZN11ActorSpinut19func_ov032_0211b17cEv kind:function(arm,size=0x14) addr:0x0211b2bc
+_ZN11ActorSpinut19func_ov032_0211b190Eii kind:function(arm,size=0x50) addr:0x0211b2d0
+_ZN11ActorSpinut19func_ov032_0211b1e0Ev kind:function(arm,size=0xb8) addr:0x0211b320
+_ZN11ActorSpinut19func_ov032_0211b298Ev kind:function(arm,size=0xe4) addr:0x0211b3d8
+_ZN11ActorSpinut19func_ov032_0211b37cEP5ActorP14Actor_vfunc_30 kind:function(arm,size=0x34) addr:0x0211b4bc
+_ZN11ActorSpinut19func_ov032_0211b3b0Ev kind:function(arm,size=0x58) addr:0x0211b4f0
+_ZN11ActorSpinut8vfunc_54Ei kind:function(arm,size=0x168) addr:0x0211b548
+_ZN15ActorSpinut_268C1Ev kind:function(arm,size=0x30) addr:0x0211b6b0
+_ZN15ActorSpinut_268D1Ev kind:function(arm,size=0x14) addr:0x0211b6e0
+_ZN15ActorSpinut_268D0Ev kind:function(arm,size=0x1c) addr:0x0211b6f4
+_ZN15ActorSpinut_2688vfunc_08EPK24UnkStruct_ov031_020f3310i kind:function(arm,size=0x24) addr:0x0211b710
+_ZN15ActorSpinut_1BC8vfunc_3CEv kind:function(arm,size=0x24) addr:0x0211b734
+_ZN15ActorSpinut_1BC8vfunc_38Eii kind:function(arm,size=0x10) addr:0x0211b758
+_ZN15ActorSpinut_1BC8vfunc_30Ev kind:function(arm,size=0x8) addr:0x0211b768
+_ZN15ActorSpinut_1108vfunc_3CEv kind:function(arm,size=0x24) addr:0x0211b770
+_ZN15ActorSpinut_1108vfunc_38Eii kind:function(arm,size=0x2c) addr:0x0211b794
+_ZN15ActorSpinut_110D0Ev kind:function(arm,size=0x1c) addr:0x0211b7c0
+_ZN15ActorSpinut_1BCD0Ev kind:function(arm,size=0x1c) addr:0x0211b7dc
+_ZN18ActorProfileSpinutD1Ev kind:function(arm,size=0x14) addr:0x0211b7f8
+_ZN25ActorProfileFleeingSpinut10GetProfileEv kind:function(arm,size=0xc) addr:0x0211b80c
+_ZN25ActorProfileFleeingSpinut6CreateEv kind:function(arm,size=0x24) addr:0x0211b818
+_ZN25ActorProfileFleeingSpinutC1Ev kind:function(arm,size=0x4c) addr:0x0211b83c
+_ZN18ActorFleeingSpinutC1Ev kind:function(arm,size=0x1d8) addr:0x0211b888
+_ZN18ActorFleeingSpinutD1Ev kind:function(arm,size=0x30) addr:0x0211ba60
+_ZN18ActorFleeingSpinutD0Ev kind:function(arm,size=0x38) addr:0x0211ba90
+_ZN18ActorFleeingSpinut4InitEi kind:function(arm,size=0x1c) addr:0x0211bac8
+_ZN18ActorFleeingSpinut8SetStateEs kind:function(arm,size=0x68) addr:0x0211bae4
+_ZN18ActorFleeingSpinut6UpdateEv kind:function(arm,size=0x268) addr:0x0211bb4c
+_ZN18ActorFleeingSpinut8vfunc_30EP14Actor_vfunc_30 kind:function(arm,size=0x104) addr:0x0211bdb4
+_ZN18ActorFleeingSpinut8vfunc_2CEi kind:function(arm,size=0x8c) addr:0x0211beb8
+_ZN18ActorFleeingSpinut19func_ov032_0211be04Ev kind:function(arm,size=0x2c) addr:0x0211bf44
+_ZN18ActorFleeingSpinut19func_ov032_0211be30Ev kind:function(arm,size=0x78) addr:0x0211bf70
+_ZN18ActorFleeingSpinut19func_ov032_0211bea8Ev kind:function(arm,size=0xdc) addr:0x0211bfe8
+_ZN18ActorFleeingSpinut19func_ov032_0211bf84Ev kind:function(arm,size=0x78) addr:0x0211c0c4
+_ZN18ActorFleeingSpinut19func_ov032_0211bffcEv kind:function(arm,size=0x80) addr:0x0211c13c
+_ZN18ActorFleeingSpinut19func_ov032_0211c07cEv kind:function(arm,size=0x8c) addr:0x0211c1bc
+_ZN18ActorFleeingSpinut19func_ov032_0211c108Ev kind:function(arm,size=0x1bc) addr:0x0211c248
+_ZN18ActorFleeingSpinut19func_ov032_0211c2c4Ev kind:function(arm,size=0x7c) addr:0x0211c404
+_ZN18ActorFleeingSpinut19func_ov032_0211c340Ev kind:function(arm,size=0x104) addr:0x0211c480
+_ZN18ActorFleeingSpinut19func_ov032_0211c444Ev kind:function(arm,size=0x90) addr:0x0211c584
+_ZN18ActorFleeingSpinut19func_ov032_0211c4d4Ev kind:function(arm,size=0x68) addr:0x0211c614
+_ZN18ActorFleeingSpinut19func_ov032_0211c53cEv kind:function(arm,size=0x90) addr:0x0211c67c
+_ZN18ActorFleeingSpinut19func_ov032_0211c5ccEv kind:function(arm,size=0x170) addr:0x0211c70c
+_ZN18ActorFleeingSpinut19func_ov032_0211c73cEv kind:function(arm,size=0x80) addr:0x0211c87c
+_ZN18ActorFleeingSpinut19func_ov032_0211c7bcEv kind:function(arm,size=0x17c) addr:0x0211c8fc
+_ZN18ActorFleeingSpinut19func_ov032_0211c938Ev kind:function(arm,size=0xa0) addr:0x0211ca78
+_ZN18ActorFleeingSpinut19func_ov032_0211c9d8Ev kind:function(arm,size=0x48) addr:0x0211cb18
+_ZN18ActorFleeingSpinut19func_ov032_0211ca20Ev kind:function(arm,size=0x4c) addr:0x0211cb60
+_ZN18ActorFleeingSpinut19func_ov032_0211ca6cEv kind:function(arm,size=0x4c) addr:0x0211cbac
+_ZN18ActorFleeingSpinut19func_ov032_0211cab8E11PlayerType_i kind:function(arm,size=0x74) addr:0x0211cbf8
+_ZN18ActorFleeingSpinut19func_ov032_0211cb2cEv kind:function(arm,size=0xe4) addr:0x0211cc6c
+_ZN22ActorFleeingSpinut_1ECC1Ev kind:function(arm,size=0x38) addr:0x0211cd50
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211cc48EPK7VecFx32 kind:function(arm,size=0xd8) addr:0x0211cd88
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211cd20EPK7VecFx32 kind:function(arm,size=0x40) addr:0x0211ce60
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211cd60EP7VecFx32PsS1_isi kind:function(arm,size=0x214) addr:0x0211cea0
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211cf74Ev kind:function(arm,size=0x38) addr:0x0211d0b4
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211cfacE11PlayerType_ kind:function(arm,size=0x7c) addr:0x0211d0ec
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d028Ev kind:function(arm,size=0x18) addr:0x0211d168
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d040EP7VecFx32 kind:function(arm,size=0x4c) addr:0x0211d180
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d08cEP7VecFx32 kind:function(arm,size=0x258) addr:0x0211d1cc
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d2e4EP37UnkStruct_027e0960_TableEntry_04_Basei kind:function(arm,size=0xa0) addr:0x0211d424
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d384EP7VecFx32 kind:function(arm,size=0x1e4) addr:0x0211d4c4
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d568EP7VecFx32P37UnkStruct_027e0960_TableEntry_04_BaseS3_ kind:function(arm,size=0x10c) addr:0x0211d6a8
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d674EP7VecFx32P37UnkStruct_027e0960_TableEntry_04_Base kind:function(arm,size=0x64) addr:0x0211d7b4
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d6d8EP7VecFx32P37UnkStruct_027e0960_TableEntry_04_Base11PlayerType_ kind:function(arm,size=0x110) addr:0x0211d818
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d7e8EP7VecFx32 kind:function(arm,size=0x24) addr:0x0211d928
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d80cEv kind:function(arm,size=0x24) addr:0x0211d94c
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d830EP32UnkStruct_027e0960_TableEntry_04 kind:function(arm,size=0x34) addr:0x0211d970
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d864EP7VecFx32 kind:function(arm,size=0xac) addr:0x0211d9a4
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d910Ev kind:function(arm,size=0x10) addr:0x0211da50
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211d920EP7VecFx32 kind:function(arm,size=0xec) addr:0x0211da60
+_ZN22ActorFleeingSpinut_1EC19func_ov032_0211da0cE11PlayerType_P7VecFx32 kind:function(arm,size=0x120) addr:0x0211db4c
+_ZN25ActorProfileFleeingSpinutD1Ev kind:function(arm,size=0x14) addr:0x0211dc6c
+_ZN17ActorProfileKeese10GetProfileEv kind:function(arm,size=0xc) addr:0x0211dc80
+_ZN17ActorProfileKeese6CreateEv kind:function(arm,size=0x24) addr:0x0211dc8c
+_ZN17ActorProfileKeeseC1Ev kind:function(arm,size=0x5c) addr:0x0211dcb0
+_ZN26ModelRender_ov032_02122568C1EP10G3d_Model_ kind:function(arm,size=0x34) addr:0x0211dd0c
+_ZN10ActorKeeseC1Ev kind:function(arm,size=0x20c) addr:0x0211dd40
+_ZN26ModelRender_ov032_02122568D1Ev kind:function(arm,size=0x14) addr:0x0211df4c
+_ZN14ActorKeese_284D1Ev kind:function(arm,size=0x14) addr:0x0211df60
+_ZN14ActorKeese_2ACC1EP10ActorKeese kind:function(arm,size=0x38) addr:0x0211df74
+_ZN14ActorKeese_2ACD1Ev kind:function(arm,size=0x1c) addr:0x0211dfac
+_ZN14ActorKeese_2ACD0Ev kind:function(arm,size=0x24) addr:0x0211dfc8
+_ZN14ActorKeese_2AC8vfunc_08EPK24UnkStruct_ov031_020f3310i kind:function(arm,size=0x24) addr:0x0211dfec
+_ZN14ActorKeese_2AC8vfunc_0CE9RefStructP24UnkStruct_ov031_020e54d4PK7VecFx32S5_ kind:function(arm,size=0x144) addr:0x0211e010
+_ZN10ActorKeese4InitEi kind:function(arm,size=0xac) addr:0x0211e154
+_ZN10ActorKeese19func_ov032_0211e0c0Ev kind:function(arm,size=0x14) addr:0x0211e200
+_ZN10ActorKeese19func_ov032_0211e0d4Esi kind:function(arm,size=0x234) addr:0x0211e214
+_ZN10ActorKeese19func_ov032_0211e308Ev kind:function(arm,size=0x78) addr:0x0211e448
+_ZN10ActorKeese19func_ov032_0211e380Ev kind:function(arm,size=0x8c) addr:0x0211e4c0
+_ZN10ActorKeese19func_ov032_0211e40cEv kind:function(arm,size=0x14) addr:0x0211e54c
+_ZN10ActorKeese8SetStateEs kind:function(arm,size=0x48) addr:0x0211e560
+_ZN10ActorKeese19func_ov032_0211e468Ev kind:function(arm,size=0x310) addr:0x0211e5a8
+_ZN10ActorKeese6UpdateEv kind:function(arm,size=0x1b8) addr:0x0211e8b8
+_ZN10ActorKeese8vfunc_2CEi kind:function(arm,size=0xbc) addr:0x0211ea70
+_ZN10ActorKeese19func_ov032_0211e9ecEv kind:function(arm,size=0x174) addr:0x0211eb2c
+_ZN10ActorKeese19func_ov032_0211eb60Ev kind:function(arm,size=0x188) addr:0x0211eca0
+_ZN10ActorKeese19func_ov032_0211ece8Ev kind:function(arm,size=0x174) addr:0x0211ee28
+_ZN10ActorKeese19func_ov032_0211ee5cEv kind:function(arm,size=0x1f8) addr:0x0211ef9c
+_ZN10ActorKeese19func_ov032_0211f054Ev kind:function(arm,size=0x54) addr:0x0211f194
+_ZN10ActorKeese19func_ov032_0211f0a8Ev kind:function(arm,size=0x148) addr:0x0211f1e8
+_ZN10ActorKeese19func_ov032_0211f1f0Ev kind:function(arm,size=0x4) addr:0x0211f330
+_ZN10ActorKeese19func_ov032_0211f1f4Ev kind:function(arm,size=0x10c) addr:0x0211f334
+_ZN10ActorKeese19func_ov032_0211f300Ev kind:function(arm,size=0x10) addr:0x0211f440
+_ZN10ActorKeese19func_ov032_0211f310Ev kind:function(arm,size=0x9c) addr:0x0211f450
+_ZN10ActorKeese19func_ov032_0211f3acEv kind:function(arm,size=0x58) addr:0x0211f4ec
+_ZN10ActorKeese19func_ov032_0211f404Ev kind:function(arm,size=0xa0) addr:0x0211f544
+_ZN10ActorKeese19func_ov032_0211f4a4Ev kind:function(arm,size=0x68) addr:0x0211f5e4
+_ZN10ActorKeese19func_ov032_0211f50cEv kind:function(arm,size=0x54) addr:0x0211f64c
+_ZN10ActorKeese19func_ov032_0211f560Ev kind:function(arm,size=0x2c) addr:0x0211f6a0
+_ZN10ActorKeese19func_ov032_0211f58cEv kind:function(arm,size=0x78) addr:0x0211f6cc
+_ZN10ActorKeese19func_ov032_0211f604Ev kind:function(arm,size=0x10) addr:0x0211f744
+_ZN10ActorKeese19func_ov032_0211f614Ev kind:function(arm,size=0xa8) addr:0x0211f754
+_ZN10ActorKeese19func_ov032_0211f6bcEv kind:function(arm,size=0x148) addr:0x0211f7fc
+_ZN10ActorKeese19func_ov032_0211f804Ev kind:function(arm,size=0x138) addr:0x0211f944
+_ZN10ActorKeese19func_ov032_0211f93cEP7VecFx32i kind:function(arm,size=0x88) addr:0x0211fa7c
+_ZN10ActorKeese19func_ov032_0211f9c4Ev kind:function(arm,size=0x88) addr:0x0211fb04
+_ZN10ActorKeese19func_ov032_0211fa4cE11PlayerType_ kind:function(arm,size=0xa4) addr:0x0211fb8c
+_ZN10ActorKeese19func_ov032_0211faf0EP5ActorP16G3d_RenderState_ kind:function(arm,size=0xac) addr:0x0211fc30
+_ZN24UnkStruct_ov032_0212251cC1Ev kind:function(arm,size=0x18) addr:0x0211fcdc
+_ZN24UnkStruct_ov032_0212251c8vfunc_00EP9MapObject kind:function(arm,size=0x38) addr:0x0211fcf4
+_ZN14ActorKeese_284C1Ev kind:function(arm,size=0x14) addr:0x0211fd2c
+_ZN26ModelRender_ov032_02122568D0Ev kind:function(arm,size=0x1c) addr:0x0211fd40
+_ZN10ActorKeeseD1Ev kind:function(arm,size=0xa4) addr:0x0211fd5c
+_ZN10ActorKeeseD0Ev kind:function(arm,size=0xac) addr:0x0211fe00
+_ZN17ActorProfileKeeseD1Ev kind:function(arm,size=0x14) addr:0x0211feac
+_ZN19ActorProfileUnkNSSW10GetProfileEv kind:function(arm,size=0xc) addr:0x0211fec0
+_ZN19ActorProfileUnkNSSW6CreateEv kind:function(arm,size=0x24) addr:0x0211fecc
+_ZN19ActorProfileUnkNSSWC1Ev kind:function(arm,size=0x44) addr:0x0211fef0
+_ZN12ActorUnkNSSWC1Ev kind:function(arm,size=0x108) addr:0x0211ff34
+_ZN16ActorUnkNSSW_104D1Ev kind:function(arm,size=0x14) addr:0x0212003c
+_ZN12ActorUnkNSSW4InitEi kind:function(arm,size=0x28) addr:0x02120050
+_ZN12ActorUnkNSSW6UpdateEv kind:function(arm,size=0x200) addr:0x02120078
+_ZN12ActorUnkNSSW19func_ov032_02120118Ev kind:function(arm,size=0x78) addr:0x02120278
+_ZN12ActorUnkNSSW19func_ov032_02120190Ev kind:function(arm,size=0xcc) addr:0x021202f0
+_ZN12ActorUnkNSSW19func_ov032_0212025cEv kind:function(arm,size=0x7c) addr:0x021203bc
+_ZN12ActorUnkNSSW19func_ov032_021202d8Ev kind:function(arm,size=0x124) addr:0x02120438
+_ZN12ActorUnkNSSW19func_ov032_021203fcEv kind:function(arm,size=0x350) addr:0x0212055c
+_ZN12ActorUnkNSSW8vfunc_2CEi kind:function(arm,size=0x134) addr:0x021208ac
+_ZN12ActorUnkNSSW19func_ov032_02120880Ev kind:function(arm,size=0x14) addr:0x021209e0
+_ZN12ActorUnkNSSW19func_ov032_02120894Ei kind:function(arm,size=0x2ec) addr:0x021209f4
+_ZN12ActorUnkNSSW19func_ov032_02120b34E9RefStruct kind:function(arm,size=0x38) addr:0x02120ce0
+_ZN12ActorUnkNSSW19func_ov032_02120b6cEv kind:function(arm,size=0x10) addr:0x02120d18
+_ZN12ActorUnkNSSW19func_ov032_02120b7cEP7VecFx32 kind:function(arm,size=0x44) addr:0x02120d28
+_ZN12ActorUnkNSSW19func_ov032_02120bc0Ev kind:function(arm,size=0x3c) addr:0x02120d6c
+_ZN12ActorUnkNSSW19func_ov032_02120bfcEP5Actor kind:function(arm,size=0x78) addr:0x02120da8
+_ZN12ActorUnkNSSW19func_ov032_02120c64EP16MapObjectUnkSWSW kind:function(arm,size=0x8c) addr:0x02120e20
+_ZN16ActorUnkNSSW_0E0C1EP12ActorUnkNSSW kind:function(arm,size=0x34) addr:0x02120eac
+_ZN16ActorUnkNSSW_0E08vfunc_00E9RefStructb kind:function(arm,size=0x3c) addr:0x02120ee0
+_ZN16ActorUnkNSSW_0E08vfunc_04Ev kind:function(arm,size=0x1c) addr:0x02120f1c
+_ZN16ActorUnkNSSW_0E08vfunc_0CEP7VecFx32 kind:function(arm,size=0x40) addr:0x02120f38
+_ZN16ActorUnkNSSW_104C1EP12ActorUnkNSSW kind:function(arm,size=0x3c) addr:0x02120f78
+_ZN16ActorUnkNSSW_1048vfunc_10EPK5Actor kind:function(arm,size=0x10) addr:0x02120fb4
+_ZN16ActorUnkNSSW_104D0Ev kind:function(arm,size=0x1c) addr:0x02120fc4
+_ZN12ActorUnkNSSWD1Ev kind:function(arm,size=0x28) addr:0x02120fe0
+_ZN12ActorUnkNSSWD0Ev kind:function(arm,size=0x30) addr:0x02121008
+_ZN19ActorProfileUnkNSSWD1Ev kind:function(arm,size=0x14) addr:0x02121038
+_ZN23MapObjectProfileUnkSWSW10GetProfileEv kind:function(arm,size=0xc) addr:0x0212104c
+_ZN23MapObjectProfileUnkSWSW6CreateEv kind:function(arm,size=0x24) addr:0x02121058
+_ZN23MapObjectProfileUnkSWSWC1Ev kind:function(arm,size=0xb8) addr:0x0212107c
+_ZN19MapObjectUnkSWSW_40C1EP10G3d_Model_ kind:function(arm,size=0x6c) addr:0x02121134
+_ZN19MapObjectUnkSWSW_408vfunc_1CEP16G3d_RenderState_ kind:function(arm,size=0xbc) addr:0x021211a0
+_ZN19MapObjectUnkSWSW_4019func_ov032_021210a0Ei kind:function(arm,size=0x64) addr:0x0212125c
+_ZN16MapObjectUnkSWSWC1Ev kind:function(arm,size=0xc4) addr:0x021212c0
+_ZN19MapObjectUnkSWSW_40D1Ev kind:function(arm,size=0x14) addr:0x02121384
+_ZN16MapObjectUnkSWSW4InitEv kind:function(arm,size=0x240) addr:0x02121398
+_ZN16MapObjectUnkSWSW8vfunc_08Ev kind:function(arm,size=0x4b4) addr:0x021215d8
+_ZN16MapObjectUnkSWSW8vfunc_1CE9RefStructiP7VecFx32 kind:function(arm,size=0x278) addr:0x02121a8c
+_ZN16MapObjectUnkSWSW8vfunc_38Ev kind:function(arm,size=0x48) addr:0x02121d04
+_ZN16MapObjectUnkSWSW19func_ov032_02121b90Ev kind:function(arm,size=0x88) addr:0x02121d4c
+_ZN16MapObjectUnkSWSW8vfunc_3CEi kind:function(arm,size=0x158) addr:0x02121dd4
+_ZN16MapObjectUnkSWSW8vfunc_14Ei kind:function(arm,size=0x58) addr:0x02121f2c
+_ZN16MapObjectUnkSWSW19func_ov032_02121dc8EP7VecFx32 kind:function(arm,size=0x90) addr:0x02121f84
+_ZN19MapObjectUnkSWSW_40D0Ev kind:function(arm,size=0x1c) addr:0x02122014
+_ZN16MapObjectUnkSWSWD1Ev kind:function(arm,size=0x20) addr:0x02122030
+_ZN16MapObjectUnkSWSWD0Ev kind:function(arm,size=0x28) addr:0x02122050
+_ZN23MapObjectProfileUnkSWSWD1Ev kind:function(arm,size=0x14) addr:0x02122078
+data_ov032_02121ed0 kind:data(any) addr:0x0212208c local
+data_ov032_02121ee4 kind:data(any) addr:0x021220a0 local
+data_ov032_021220b0 kind:data(any) addr:0x021220b0
+data_ov032_021220c0 kind:data(any) addr:0x021220c0
+data_ov032_021220d0 kind:data(any) addr:0x021220d0
+data_ov032_021220e0 kind:data(any) addr:0x021220e0
+__sinit_ActorSpinut.cpp kind:function(arm,size=0x6c) addr:0x021220f0 local
+__sinit_ActorFleeingSpinut.cpp kind:function(arm,size=0x80) addr:0x0212215c local
+__sinit_ActorKeese.cpp kind:function(arm,size=0x6c) addr:0x021221dc local
+__sinit_ActorUnkNSSW.cpp kind:function(arm,size=0x50) addr:0x02122248 local
+__sinit_MapObjectUnkSWSW.cpp kind:function(arm,size=0x50) addr:0x02122298 local
+.p__sinit_ActorSpinut.cpp kind:data(word) addr:0x021222e8 local
+.p__sinit_ActorFleeingSpinut.cpp kind:data(word) addr:0x021222ec local
+.p__sinit_ActorKeese.cpp kind:data(word) addr:0x021222f0 local
+.p__sinit_ActorUnkNSSW.cpp kind:data(word) addr:0x021222f4 local
+.p__sinit_MapObjectUnkSWSW.cpp kind:data(word) addr:0x021222f8 local
+data_ov032_02122160 kind:data(any) addr:0x02122300 local
+data_ov032_0212216c kind:data(any) addr:0x0212230c local
+data_ov032_02122184 kind:data(any) addr:0x02122324 local
+data_ov032_0212219c kind:data(any) addr:0x0212233c local
+_ZTV15ActorSpinut_268 kind:data(any) addr:0x02122354
+_ZTV18ActorProfileSpinut kind:data(any) addr:0x02122370
+_ZTV15ActorSpinut_1BC kind:data(any) addr:0x02122394
+_ZTV15ActorSpinut_110 kind:data(any) addr:0x021223dc
+data_ov032_02122288 kind:data(any) addr:0x02122428 local
+_ZTV11ActorSpinut kind:data(any) addr:0x02122488
+data_ov032_02122348 kind:data(any) addr:0x021224e8 local
+data_ov032_021223a8 kind:data(any) addr:0x02122548 local
+data_ov032_021223b4 kind:data(any) addr:0x02122554 local
+data_ov032_021223cc kind:data(any) addr:0x0212256c local
+data_ov032_021223e4 kind:data(any) addr:0x02122584 local
+data_ov032_0212241c kind:data(any) addr:0x021225bc local
+_ZTV25ActorProfileFleeingSpinut kind:data(any) addr:0x021225f4
+_ZTV18ActorFleeingSpinut kind:data(any) addr:0x02122618
+data_ov032_021224d8 kind:data(any) addr:0x02122678 local
+data_ov032_021224e4 kind:data(any) addr:0x02122684 local
+data_ov032_021224fc kind:data(any) addr:0x0212269c local
+_ZTV24UnkStruct_ov032_0212251c kind:data(any) addr:0x021226b4
+_ZTV14ActorKeese_2AC kind:data(any) addr:0x021226c0
+_ZTV17ActorProfileKeese kind:data(any) addr:0x021226dc
+_ZTV26ModelRender_ov032_02122568 kind:data(any) addr:0x02122700
+data_ov032_0212258c kind:data(any) addr:0x0212272c local
+data_ov032_021225dc kind:data(any) addr:0x0212277c local
+_ZTV10ActorKeese kind:data(any) addr:0x021227cc
+_ZTV16ActorUnkNSSW_0E0 kind:data(any) addr:0x0212282c
+_ZTV16ActorUnkNSSW_104 kind:data(any) addr:0x02122844
+_ZTV19ActorProfileUnkNSSW kind:data(any) addr:0x02122860
+_ZTV12ActorUnkNSSW kind:data(any) addr:0x02122884
+_ZTV23MapObjectProfileUnkSWSW kind:data(any) addr:0x021228e4
+_ZTV28MapObjectProfileUnkSWSW_Base kind:data(any) addr:0x02122900
+_ZTV17MapObject_10_SWSW kind:data(any) addr:0x0212291c
+_ZTV19MapObjectUnkSWSW_40 kind:data(any) addr:0x02122944
+_ZTV16MapObjectUnkSWSW kind:data(any) addr:0x02122970
+_ZGVN15ProfileInstanceI18ActorProfileSpinutE8sProfileE kind:bss addr:0x021229c0
+@11136 kind:bss addr:0x021229c4 local
+_ZN15ProfileInstanceI18ActorProfileSpinutE8sProfileE kind:bss addr:0x021229d0
+_ZGVN15ProfileInstanceI25ActorProfileFleeingSpinutE8sProfileE kind:bss addr:0x02122aa8
+data_ov032_0212290c kind:bss addr:0x02122aac local
+@11142 kind:bss addr:0x02122ab8 local
+data_ov032_02122924 kind:bss addr:0x02122ac4 local
+_ZN15ProfileInstanceI25ActorProfileFleeingSpinutE8sProfileE kind:bss addr:0x02122ad0
+_ZGVN15ProfileInstanceI17ActorProfileKeeseE8sProfileE kind:bss addr:0x02122b14
+@11148 kind:bss addr:0x02122b18 local
+_ZN15ProfileInstanceI17ActorProfileKeeseE8sProfileE kind:bss addr:0x02122b24
+_ZGVN15ProfileInstanceI19ActorProfileUnkNSSWE8sProfileE kind:bss addr:0x02122bfc
+@11154 kind:bss addr:0x02122c00 local
+_ZN15ProfileInstanceI19ActorProfileUnkNSSWE8sProfileE kind:bss addr:0x02122c0c
+_ZGVN15ProfileInstanceI23MapObjectProfileUnkSWSWE8sProfileE kind:bss addr:0x02122c48
+@11149 kind:bss addr:0x02122c4c local
+_ZN15ProfileInstanceI23MapObjectProfileUnkSWSWE8sProfileE kind:bss addr:0x02122c58
+data_ov032_02122c78 kind:bss addr:0x02122c78
+data_ov032_02122d2c kind:bss addr:0x02122d2c

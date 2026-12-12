@@ -12,7 +12,7 @@ public:
 
     ActorUnkSWON();
 
-    /* 18 */ virtual bool vfunc_18(unk32 param1) override;
+    /* 18 */ virtual bool Init(unk32 param1) override;
     /* 4C */ virtual ~ActorUnkSWON() override;
 };
 
@@ -23,7 +23,7 @@ public:
     ActorProfileUnkSWON();
     ~ActorProfileUnkSWON();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWON *GetProfile();
+    static ActorProfileUnkSWON* GetProfile();
 };

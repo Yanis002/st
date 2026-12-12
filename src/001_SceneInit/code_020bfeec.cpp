@@ -3,7 +3,7 @@
 
 #include <dsprot.h>
 
-static ActorUnkLBCK *data_ov001_020c46f8 = NULL;
+static ActorUnkLBCK* data_ov001_020c46f8 = NULL;
 
 void func_ov001_020bfeec(void) {
     data_ov001_020c46f8->func_ov000_020984d0();
@@ -22,7 +22,7 @@ void func_ov001_020bff1c(void) {
 }
 
 void Actor_Derived1::func_ov001_020bff2c(void) {
-    this->Actor_Derived1::vfunc_1C();
+    this->Actor_Derived1::Setup();
 }
 
 void ActorUnkLBCK::func_ov001_020bff34() {

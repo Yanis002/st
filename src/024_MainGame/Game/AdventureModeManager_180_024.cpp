@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "MapObject/MapObjectManager.hpp"
 #include "MapObject/MapObjectUnkSPTB.hpp"
@@ -7,15 +8,13 @@
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_ov000_020b4f70.hpp"
 
-extern "C" unk32 func_ov014_020b6520(void *, int, int);
-
 THUMB_BEGIN
 
-bool AdventureModeManager_180_18::vfunc_0C(void) {
+void AdventureModeManager_180_18::vfunc_0C(void) {
     data_0204a088->func_ov000_02061224();
 }
 
-AdventureModeManager_180::AdventureModeManager_180(GameModeManagerBase_104 *param1) :
+AdventureModeManager_180::AdventureModeManager_180(GameModeManagerBase_104* param1) :
     mUnk_0C(0),
     mUnk_10(0),
     mUnk_14(param1),
@@ -27,19 +26,19 @@ AdventureModeManager_180::AdventureModeManager_180(GameModeManagerBase_104 *para
 
 AdventureModeManager_180::~AdventureModeManager_180() {}
 
-void AdventureModeManager_180::vfunc_08(unk32 param1) {
+void AdventureModeManager_180::vfunc2_08(unk32 param1) {
     this->mUnk_0C = 1;
 
     switch (param1) {
         case 5:
-            this->mUnk_18.mUnk_18 = true;
-            this->mUnk_18.mUnk_19 = true;
+            this->mUnk_18.mDoBottomScreen = true;
+            this->mUnk_18.mDoTopScreen    = true;
             this->mUnk_18.func_0201bb84(0x10, 2, 0x10);
             data_0204e5f8.func_0201b9a8(&this->mUnk_18);
             break;
         case 1:
-            this->mUnk_18.mUnk_18 = false;
-            this->mUnk_18.mUnk_19 = true;
+            this->mUnk_18.mDoBottomScreen = false;
+            this->mUnk_18.mDoTopScreen    = true;
             this->mUnk_18.func_0201bb84(0x14, 2, 0x14);
             data_0204e5f8.func_0201b9a8(&this->mUnk_18);
             break;
@@ -48,7 +47,7 @@ void AdventureModeManager_180::vfunc_08(unk32 param1) {
     }
 }
 
-void AdventureModeManager_180::vfunc_0C(unk32 param1) {
+void AdventureModeManager_180::vfunc2_0C(unk32 param1) {
     switch (param1) {
         case 5:
             if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10) {
@@ -85,7 +84,7 @@ void AdventureModeManager_180::vfunc_0C(unk32 param1) {
 }
 
 #pragma opt_dead_assignments off
-void AdventureModeManager_180::vfunc_10(unk32 param1, unk32 param2) {
+void AdventureModeManager_180::vfunc_54(unk32 param1, unk32 param2) {
     if (param2 != 1) {
         return;
     }
@@ -121,7 +120,7 @@ void AdventureModeManager_180::func_ov024_020c9430(unk32 param1, unk32 param2) {
     this->mUnk_10 = func_ov014_020b6520(&this->mUnk_14, param1, param2);
 }
 
-void AdventureModeManager_180::vfunc_18(unk32 param1) {
+void AdventureModeManager_180::vfunc2_18(unk32 param1) {
     switch (param1) {
         case 5:
             this->mUnk_18.func_0201bb84(0x10, 2, 0x10);
@@ -135,7 +134,7 @@ void AdventureModeManager_180::vfunc_18(unk32 param1) {
     }
 }
 
-void AdventureModeManager_180::vfunc_1C(unk32 param1) {
+void AdventureModeManager_180::vfunc_5C(unk32 param1) {
     switch (param1) {
         case 5:
             if (this->mUnk_18.mUnk_0D == this->mUnk_18.mUnk_10) {
@@ -165,7 +164,7 @@ void AdventureModeManager_180::vfunc_1C(unk32 param1) {
     }
 }
 
-void AdventureModeManager_180::vfunc_20(unk32 param1, unk32 param2) {
+void AdventureModeManager_180::vfunc_58(unk32 param1, unk32 param2) {
     if (param2 != 1) {
         return;
     }
@@ -200,23 +199,17 @@ void AdventureModeManager_180::vfunc_20(unk32 param1, unk32 param2) {
     }
 }
 
-void AdventureModeManager_180::vfunc_24() {}
+void AdventureModeManager_180::vfunc_60() {}
 
 void AdventureModeManager_180::func_ov024_020c957c() {
     data_0204a110.mUnk_DA8.func_0201ced8();
     this->mUnk_0C = 2;
 
-    struct {
-        void *ptr;
-        unk32 actorId;
-    } local_10;
-    local_10.ptr     = &data_ov000_020b34c4;
-    local_10.actorId = MapObjectId_SPTB;
+    UnkStruct_ov000_020b34c4 local_10(MapObjectId_SPTB);
 
-    MapObject **ppMapObj =
-        gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4 *) &local_10, gpMapObjManager->mMapObjTable);
+    MapObject** ppMapObj = gpMapObjManager->func_01fff520(&local_10, gpMapObjManager->mMapObjTable);
     if (gpMapObjManager->mUnk_08 != ppMapObj) {
-        MapObjectUnkSPTB *pStampStation = (MapObjectUnkSPTB *) *ppMapObj;
+        MapObjectUnkSPTB* pStampStation = (MapObjectUnkSPTB*) *ppMapObj;
         pStampStation->func_ov031_0210b9c4();
     }
 }
@@ -225,17 +218,11 @@ void AdventureModeManager_180::func_ov024_020c95c4() {
     data_0204a110.mUnk_DA8.func_0201cf30();
     this->mUnk_0C = 3;
 
-    struct {
-        void *ptr;
-        unk32 actorId;
-    } local_10;
-    local_10.ptr     = &data_ov000_020b34c4;
-    local_10.actorId = MapObjectId_SPTB;
+    UnkStruct_ov000_020b34c4 local_10(MapObjectId_SPTB);
 
-    MapObject **ppMapObj =
-        gpMapObjManager->func_01fff520((UnkStruct_ov000_020b34c4 *) &local_10, gpMapObjManager->mMapObjTable);
+    MapObject** ppMapObj = gpMapObjManager->func_01fff520(&local_10, gpMapObjManager->mMapObjTable);
     if (gpMapObjManager->mUnk_08 != ppMapObj) {
-        MapObjectUnkSPTB *pStampStation = (MapObjectUnkSPTB *) *ppMapObj;
+        MapObjectUnkSPTB* pStampStation = (MapObjectUnkSPTB*) *ppMapObj;
         pStampStation->func_ov031_0210b9e0();
     }
 }

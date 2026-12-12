@@ -7,7 +7,7 @@
 class GameModeBattle : public GameModeBase {
 public:
     /* 00 (base) */
-    /* 04 */ STRUCT_PAD(0x04, 0x4C);
+    /* 04 */ PAD(0x04, 0x4C);
     /* 4C */
 
     GameModeBattle(unk32 param1);
@@ -25,5 +25,5 @@ public:
     // overlay 1
     void func_ov001_020bfd84(unk32 param1);
 
-    static GameModeBase *Create();
+    static GameModeBase* Create();
 };

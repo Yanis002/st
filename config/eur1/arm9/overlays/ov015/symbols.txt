@@ -1,0 +1,38 @@
+func_ov015_020b6520 kind:function(arm,size=0x90) addr:0x020b6560
+func_ov015_020b65b0 kind:function(arm,size=0x33c) addr:0x020b65f0
+func_ov015_020b68ec kind:function(arm,size=0x30) addr:0x020b692c
+func_ov015_020b691c kind:function(arm,size=0x14) addr:0x020b695c
+_ZN19func_ov015_020b6930D1Ev kind:function(arm,size=0x14c) addr:0x020b6970
+_ZN19func_ov015_020b6a7cD0Ev kind:function(arm,size=0x154) addr:0x020b6abc
+func_ov015_020b6bd0 kind:function(arm,size=0x68) addr:0x020b6c10
+func_ov015_020b6c38 kind:function(arm,size=0x58) addr:0x020b6c78
+func_ov015_020b6c90 kind:function(arm,size=0x24) addr:0x020b6cd0
+func_ov015_020b6cb4 kind:function(arm,size=0x44) addr:0x020b6cf4
+func_ov015_020b6cf8 kind:function(arm,size=0x50) addr:0x020b6d38
+func_ov015_020b6d48 kind:function(arm,size=0x164) addr:0x020b6d88
+func_ov015_020b6eac kind:function(arm,size=0x2f0) addr:0x020b6eec
+func_ov015_020b719c kind:function(arm,size=0x2c) addr:0x020b71dc
+func_ov015_020b71c8 kind:function(arm,size=0x9c) addr:0x020b7208
+func_ov015_020b7264 kind:function(arm,size=0xa0) addr:0x020b72a4
+func_ov015_020b7304 kind:function(arm,size=0x8) addr:0x020b7344
+func_ov015_020b730c kind:function(arm,size=0x20) addr:0x020b734c
+func_ov015_020b732c kind:function(arm,size=0x34) addr:0x020b736c
+func_ov015_020b7360 kind:function(arm,size=0x28) addr:0x020b73a0
+func_ov015_020b7388 kind:function(arm,size=0xc) addr:0x020b73c8
+func_ov015_020b7394 kind:function(arm,size=0x4) addr:0x020b73d4
+func_ov015_020b7398 kind:function(arm,size=0x10) addr:0x020b73d8
+func_ov015_020b73a8 kind:function(arm,size=0x14) addr:0x020b73e8
+_ZN19func_ov015_020b73bcD0Ev kind:function(arm,size=0x38) addr:0x020b73fc
+_ZN19func_ov015_020b73f4D0Ev kind:function(arm,size=0x1c) addr:0x020b7434
+data_ov015_020b7450 kind:data(any) addr:0x020b7450
+data_ov015_020b7480 kind:data(any) addr:0x020b7480
+data_ov015_020b748c kind:data(any) addr:0x020b748c
+data_ov015_020b74a4 kind:data(any) addr:0x020b74a4
+data_ov015_020b74bc kind:data(any) addr:0x020b74bc
+data_ov015_020b74e0 kind:bss addr:0x020b74e0
+data_ov015_020b74e4 kind:bss addr:0x020b74e4
+data_ov015_020b74f0 kind:bss addr:0x020b74f0
+data_ov015_020b7705 kind:bss addr:0x020b7705 ambiguous
+data_ov015_020b7810 kind:bss addr:0x020b7810 ambiguous
+data_ov015_020b7b15 kind:bss addr:0x020b7b15 ambiguous
+data_ov015_020b7b24 kind:bss addr:0x020b7b24 ambiguous

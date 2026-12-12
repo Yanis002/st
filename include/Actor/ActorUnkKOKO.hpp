@@ -9,12 +9,20 @@
 
 class ActorUnkKOKO_C4 : public Actor_C4 {
 public:
-    ActorUnkKOKO_C4(Actor *param1);
+    ActorUnkKOKO_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
+};
+
+class ActorUnkKOKO_unk : public UnkSystem7 {
+public:
+    /* 00 (base) */
+    /* 04 */ unk32 mUnk_04;
+    /* 08 */ unk32 mUnk_08;
+    /* 0C */
 };
 
 class ActorUnkKOKO : public Actor {
@@ -30,7 +38,6 @@ public:
     void func_ov058_0213f540(void);
     void func_ov058_0213f554(void);
     void func_ov058_0213f568(void);
-    void func_ov058_0213f57c(void);
     void func_ov058_0213f590(void);
     void func_ov058_0213f790(void);
     void func_ov058_0213f874(void);
@@ -81,7 +88,6 @@ public:
     void func_ov058_02141d04(void);
     void func_ov058_02141d0c(void);
     void func_ov058_02141d30(void);
-    void func_ov058_02141d5c(void);
     void func_ov058_02141d70(void);
     void func_ov058_02141d8c(void);
     void func_ov058_02141da8(void);
@@ -94,7 +100,7 @@ public:
     ActorProfileUnkKOKO();
     ~ActorProfileUnkKOKO();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkKOKO *GetProfile();
+    static ActorProfileUnkKOKO* GetProfile();
 };

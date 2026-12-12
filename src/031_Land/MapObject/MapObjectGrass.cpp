@@ -7,17 +7,25 @@
 
 DECL_PROFILE(MapObjectProfileGrass);
 
-MapObject *MapObjectProfileGrass::Create() {
+MapObject* MapObjectProfileGrass::Create() {
     return new(HeapIndex_ITCM) MapObjectGrass();
 }
 
 // non-matching
 MapObjectProfileGrass::MapObjectProfileGrass() :
-    MapObjectProfile_Derived2(MapObjectId_Grass, MapObjectId_Grass) {}
+    MapObjectProfilePot_Base(MapObjectId_Grass, MapObjectId_Grass) {
+    this->mUnk_D4.mUnk_08 = 0x2A807003;
+    VecFx32_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), &this->mUnk_D4.mUnk_0C);
+    this->mUnk_D4.mUnk_18 = FX_F32_TO_FX32(0.35f);
+    this->mUnk_D4.mUnk_1C = FX_F32_TO_FX32(1.0f);
+    this->mUnk_D4.mUnk_04 &= 0xFD;
+    this->mUnk_06 = -0x1;
+    this->mUnk_1E &= ~0x1;
+}
 
 MapObjectGrass::MapObjectGrass() :
     mUnk_58(0x0),
-    mUnk_5C(FLOAT_TO_FX32(0.0f)),
+    mUnk_5C(FX_F32_TO_FX32(0.0f)),
     mUnk_64(-1) {
     this->mUnk_62 = 0x0;
     this->mUnk_60 = 0x0;
@@ -25,7 +33,7 @@ MapObjectGrass::MapObjectGrass() :
 }
 
 // non-matching
-bool MapObjectGrass::vfunc_00() {}
+bool MapObjectGrass::Init() {}
 
 void MapObjectGrass::vfunc_08() {
     MapObjState state = this->mState;
@@ -42,10 +50,10 @@ void MapObjectGrass::vfunc_08() {
 }
 
 // non-matching
-void MapObjectGrass::vfunc_14() {
+void MapObjectGrass::vfunc_14(unk32 param1) {
     VecFx32 vec;
     for (unk32 i = 0; i < ARRAY_LEN(this->mUnk_40); ++i) {
-        VecFx32_Add(&this->mUnk_40[i], &this->mPos, &vec);
+        VEC_Add(&this->mUnk_40[i], &this->mPos, &vec);
         vec.x += this->mUnk_5C;
     }
 }
@@ -57,19 +65,19 @@ bool MapObjectGrass::vfunc_38(MapObjState state, unk32 param2) {
     this->mState = state;
     switch (this->mState) {
         case MapObjGrassState_0:
-            this->mUnk_5C = FLOAT_TO_FX32(0.0f);
+            this->mUnk_5C = FX_F32_TO_FX32(0.0f);
             if (param2 != 0) {
                 this->func_ov031_021018a4(0x0);
             }
             break;
         case MapObjGrassState_2:
             this->mUnk_58 = 0x0;
-            this->mUnk_5C = FLOAT_TO_FX32(0.0f);
+            this->mUnk_5C = FX_F32_TO_FX32(0.0f);
 
             VecFx32 vec;
             for (unk32 i = 0; i < ARRAY_LEN(this->mUnk_40); ++i) {
-                VecFx32_Init(this->mUnk_40[i].x, this->mUnk_40[i].y + FLOAT_TO_FX32(0.35f), this->mUnk_40[i].z, &vec);
-                VecFx32_Add(&vec, &this->mPos, &vec);
+                VecFx32_Init(this->mUnk_40[i].x, this->mUnk_40[i].y + FX_F32_TO_FX32(0.35f), this->mUnk_40[i].z, &vec);
+                VEC_Add(&vec, &this->mPos, &vec);
                 this->vfunc_3C(&vec);
             }
 
@@ -81,11 +89,11 @@ bool MapObjectGrass::vfunc_38(MapObjState state, unk32 param2) {
             this->func_ov031_021018a4(0x1);
             break;
         case MapObjGrassState_1:
-            this->mUnk_5C = FLOAT_TO_FX32(0.0f);
+            this->mUnk_5C = FX_F32_TO_FX32(0.0f);
             this->mUnk_58 = 0x0;
             break;
         case MapObjGrassState_3:
-            this->mUnk_5C = FLOAT_TO_FX32(0.0f);
+            this->mUnk_5C = FX_F32_TO_FX32(0.0f);
             this->func_ov031_021018a4(0x1);
             break;
         default:
@@ -97,7 +105,7 @@ bool MapObjectGrass::vfunc_38(MapObjState state, unk32 param2) {
 // non-matching
 bool MapObjectGrass::func_ov031_021016b4() {}
 
-void MapObjectGrass::vfunc_3C(VecFx32 *param1) {
+void MapObjectGrass::vfunc_3C(VecFx32* param1) {
     data_027e0cec->func_ov000_0209feac(0x923, param1, 0x4, 0x0, 0x0);
 }
 
@@ -110,7 +118,7 @@ bool MapObjectGrass::func_ov031_02101778() {
     return false;
 }
 
-bool MapObjectGrass::vfunc_1C(ActorRef param1, unk32 param2, VecFx32 *param3) {
+bool MapObjectGrass::vfunc_1C(RefStruct param1, unk32 param2, VecFx32* param3) {
     if (this->mUnk_64 != -0x1) {
         return false;
     }
@@ -162,6 +170,6 @@ void MapObjectGrass::func_ov031_02101968(unk32 param1) {
 }
 
 // non-matching
-void MapObjectGrass::func_ov031_02101978(unk32 param1, VecFx32 *param2) {
+void MapObjectGrass::func_ov031_02101978(unk32 param1, VecFx32* param2) {
     VecFx32_Copy(param2, &this->mUnk_40[param1]);
 }

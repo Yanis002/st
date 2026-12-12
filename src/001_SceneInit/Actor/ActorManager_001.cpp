@@ -1,22 +1,16 @@
 #include "Actor/ActorManager.hpp"
+#include "Actor/ActorUnkZLSL_ZSRS.hpp"
+#include "CommonFuncs.hpp"
+#include "Course/CourseManager.hpp"
 #include "System/OverlayManager.hpp"
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0cf4.hpp"
 #include "Unknown/UnkStruct_027e0d70.hpp"
 #include "flags.h"
 #include "global.h"
 #include <nitro/mi.h>
-
-extern "C" {
-void func_ov000_020977e4();
-void func_ov021_020f8818();
-void func_ov071_0215e8d4();
-}
-
-extern "C" void func_ov031_020ea100();
 
 struct UnkStruct_ov000_020ab1ac {
     /* 00 */ u32 mUnk_00;
@@ -31,7 +25,7 @@ const ActorId data_ov001_020c2638[] = {ActorId_FOMC, ActorId_FOMA, ActorId_FOMB,
 const u16 data_ov001_020c2624[]     = {0x01AE, 0x01AF, 0x01B0, 0x01B1, 0x01B2};
 const u16 data_ov001_020c262e[]     = {0x01CB, 0x01CC, 0x01CD, 0x01CE, 0x01CF};
 
-ActorManager *ActorManager::Create() {
+ActorManager* ActorManager::Create() {
     return new(1, 4) ActorManager();
 }
 
@@ -63,15 +57,15 @@ ActorManager::~ActorManager() {
 }
 
 void ActorManager::func_ov001_020bafdc() {
-    Actor **ppActorTable = this->mActorTable;
+    Actor** ppActorTable = this->mActorTable;
 
     while (ppActorTable != this->mUnk_08) {
-        Actor *pActor = *ppActorTable;
+        Actor* pActor = *ppActorTable;
 
         if (pActor != NULL) {
             // alive and uninitialized?
             if (GET_FLAG(pActor->mFlags, ActorFlag_Alive) && !GET_FLAG(pActor->mFlags, ActorFlag_4)) {
-                pActor->vfunc_1C();
+                pActor->Setup();
                 SET_FLAG(pActor->mFlags, ActorFlag_4);
             }
         }
@@ -80,7 +74,7 @@ void ActorManager::func_ov001_020bafdc() {
     }
 }
 
-void ActorManager::func_ov001_020bb018(ZOBHeader *pHeader) {
+void ActorManager::func_ov001_020bb018(ZOBHeader* pHeader) {
     u16 unk_0A = pHeader->unk_0A;
     u16 unk_08 = pHeader->unk_08;
 
@@ -105,8 +99,8 @@ void ActorManager::func_ov001_020bb018(ZOBHeader *pHeader) {
         delete this->mActorTable;
     }
 
-    this->mActorTable    = (Actor **) ::operator new(allocCount * 4, HeapIndex_1);
-    this->mActorTableEnd = (Actor **) ((uintptr_t) this->mActorTable + allocCount * 4);
+    this->mActorTable    = (Actor**) ::operator new(allocCount * 4, HeapIndex_1);
+    this->mActorTableEnd = (Actor**) ((uintptr_t) this->mActorTable + allocCount * 4);
 
     MI_CpuFill32(0, this->mActorTable, (this->mActorTableEnd - this->mActorTable) * 4);
     this->mUnk_08 = this->mActorTable;
@@ -115,7 +109,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader *pHeader) {
     if (!data_027e09a4->IsSceneModeTitleScreen()) {
         if (data_027e09a4->IsLand() != 0) {
             unk32 iVar5 = data_027e09a4->CurrentSceneIndex();
-            OverlayManager *pMgr;
+            OverlayManager* pMgr;
 
             if (iVar5 == SceneIndex_f_rabbit) {
                 this->mUnk_34 = 0xFFFFECCD; // ~0x1332
@@ -129,7 +123,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader *pHeader) {
                 auStack_28.func_ov000_02059270(0x08, "zdf_sword02", 0x19150000);
                 auStack_28.func_ov000_02059270(0x0A, "whip", 0x28000000);
 
-                char *str = "rupy0";
+                char* str = "rupy0";
                 auStack_28.func_ov000_02059270(0x0C, str, 0x2D200000);
                 auStack_28.func_ov000_02059288(0x0D, "rupy1", 0x0C);
                 auStack_28.func_ov000_02059288(0x0E, "rupy2", 0x0C);
@@ -149,7 +143,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader *pHeader) {
                 auStack_28.func_ov000_02059270(0x24, "drop4", 0x2D200000);
                 auStack_28.func_ov000_02059270(0x25, "drop5", 0x2D200000);
 
-                CourseListEntry *ptr = data_027e09a0->GetCourseEntry(iVar5);
+                CourseListEntry* ptr = data_027e09a0->GetCourseEntry(iVar5);
                 if ((ptr->unk_1D - 1) == 1) {
                     auStack_28.func_ov000_02059270(0x38, "mic_0", 0x35B00000);
                     auStack_28.func_ov000_02059270(0x39, "mic_1", 0x35B00000);
@@ -182,7 +176,7 @@ void ActorManager::func_ov001_020bb018(ZOBHeader *pHeader) {
             if (pMgr->IsBossLast2()) {
                 UnkStruct_StackTitleScreen auStack_64("Screen/tex2d.bin", 1);
                 auStack_64.func_ov000_02059270(0x32, "zeldahit", 0x29200000);
-                char *str = "zeldatarget";
+                char* str = "zeldatarget";
                 auStack_64.func_ov000_02059270(0x33, str, 0x2D200000);
             }
         } else if (data_027e09a4->IsTrain()) {
@@ -227,8 +221,8 @@ void ActorManager::func_ov001_020bb488() {
             case 0x01:
             case 0x03:
             case 0x06:
-                if (data_027e0cd8->GetUnk0C()->mUnk_128 & 0x800) {
-                    func_ov031_020ea100();
+                if (gpCourseManager->GetMapMgrLand()->mUnk_128 & 0x800) {
+                    ActorUnkZLSL::func_ov031_020ea100();
                 }
                 break;
             default:
@@ -246,11 +240,11 @@ void ActorManager::func_ov001_020bb488() {
 }
 
 void ActorManager::func_ov001_020bb548() {
-    Actor **ppActorTable = this->mActorTable;
+    Actor** ppActorTable = this->mActorTable;
     int i                = 0;
 
     while (ppActorTable < this->mUnk_08) {
-        Actor *pActor = *ppActorTable;
+        Actor* pActor = *ppActorTable;
 
         if (pActor != NULL && pActor->vfunc_34() != 0) {
             this->func_ov000_02096e44(i);
@@ -275,11 +269,11 @@ void ActorManager::func_ov001_020bb548() {
 }
 
 void ActorManager::func_ov001_020bb630() {
-    ActorProfile **piVar2 = data_ov000_020b539c_eur.func_ov000_02073dc();
-    ActorProfile **piVar3 = data_ov000_020b539c_eur.func_ov000_02073e8();
+    ActorProfile** piVar2 = data_ov000_020b539c_eur.func_ov000_02073dc();
+    ActorProfile** piVar3 = data_ov000_020b539c_eur.func_ov000_02073e8();
 
     while (piVar2 != piVar3) {
-        ActorProfile *iVar4 = *piVar2;
+        ActorProfile* iVar4 = *piVar2;
 
         if (iVar4 != NULL) {
             bool run_vfunc_08 = false;
@@ -306,16 +300,16 @@ void ActorManager::func_ov001_020bb630() {
     }
 }
 
-void ActorManager::func_ov001_020bb6b0(EntranceInfo *param1) {
-    ActorProfile **piVar1 = data_ov000_020b539c_eur.func_ov000_02073dc();
-    ActorProfile **piVar2 = data_ov000_020b539c_eur.func_ov000_02073e8();
+void ActorManager::func_ov001_020bb6b0(EntranceInfo* param1) {
+    ActorProfile** piVar1 = data_ov000_020b539c_eur.func_ov000_02073dc();
+    ActorProfile** piVar2 = data_ov000_020b539c_eur.func_ov000_02073e8();
 
     while (piVar1 != piVar2) {
-        ActorProfile *iVar5 = *piVar1;
+        ActorProfile* iVar5 = *piVar1;
 
         if (iVar5 != NULL && iVar5->mUnk_38 == 0) {
             for (int i = 0; i < ARRAY_LEN(data_ov000_020ab1ac); i++) {
-                UnkStruct_ov000_020ab1ac *pEntry = &data_ov000_020ab1ac[i];
+                UnkStruct_ov000_020ab1ac* pEntry = &data_ov000_020ab1ac[i];
 
                 if (pEntry->mUnk_00 == iVar5->mActorId && pEntry->mUnk_04 == param1->sceneIndex &&
                     pEntry->mUnk_08 == param1->roomIndex) {
@@ -331,7 +325,7 @@ void ActorManager::func_ov001_020bb6b0(EntranceInfo *param1) {
 }
 
 bool ActorManager::func_ov001_020bb728(ActorId actorId) {
-    EntranceInfo *piVar1 = data_027e09a4->func_ov000_02070560();
+    EntranceInfo* piVar1 = data_027e09a4->func_ov000_02070560();
 
     if (piVar1->sceneIndex != SceneIndex_f_water || piVar1->roomIndex != 0) {
         return false;
@@ -361,10 +355,10 @@ bool ActorManager::func_ov001_020bb728(ActorId actorId) {
     return false;
 }
 
-void ActorManager::func_ov001_020bb7b0(ZeldaObjectList *pObjList) {
+void ActorManager::func_ov001_020bb7b0(ZeldaObjectList* pObjList) {
     for (s32 i = 0; i < pObjList->header.nEntries; i++) {
         u32 id                      = pObjList->aIdList[i];
-        ActorProfile *pActorProfile = data_ov000_020b539c_eur.GetProfileFromId(id);
+        ActorProfile* pActorProfile = data_ov000_020b539c_eur.GetProfileFromId(id);
 
         if (!this->func_ov001_020bb728(id) && pActorProfile != NULL) {
             pActorProfile->vfunc_08();
@@ -373,8 +367,8 @@ void ActorManager::func_ov001_020bb7b0(ZeldaObjectList *pObjList) {
 }
 
 void ActorManager::func_ov001_020bb7f0() {
-    ActorProfile **ptr1 = data_ov000_020b539c_eur.func_ov000_02073dc();
-    ActorProfile **ptr2 = data_ov000_020b539c_eur.func_ov000_02073e8();
+    ActorProfile** ptr1 = data_ov000_020b539c_eur.func_ov000_02073dc();
+    ActorProfile** ptr2 = data_ov000_020b539c_eur.func_ov000_02073e8();
 
     while (ptr1 != ptr2) {
         if (*ptr1 != NULL) {

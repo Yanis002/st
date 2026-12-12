@@ -1,4 +1,5 @@
 #include "Unknown/UICounterManager.hpp"
+#include "CommonFuncs.hpp"
 #include "MainGame/CargoManager.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
@@ -11,10 +12,7 @@
 #include "Unknown/UnkStruct_ov024_020d8660.hpp"
 #include "versions.h"
 
-extern "C" s16 func_020196b0(unk32 param1);
-extern "C" unk32 func_02015788(u16 param1);
-
-UICounterManager *gpUICounterManager = NULL;
+UICounterManager* gpUICounterManager = NULL;
 
 static const u16 data_ov024_020d73d8[] = {
     0x09,
@@ -46,7 +44,7 @@ static const u16 data_ov024_020d7432[] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x00,
 };
 
-UICounterManager *UICounterManager::Create() {
+UICounterManager* UICounterManager::Create() {
     return new(HeapIndex_1) UICounterManager();
 }
 
@@ -114,7 +112,7 @@ void UICounterManager::func_ov024_020cd094() {
 #if __MWERKS__
     local.data = data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_028.data;
 #else
-    UnkTextStruct1 *pData = &data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_028;
+    UnkTextStruct1* pData = &data_ov000_020b504c.func_ov000_02067bc4(0)->mUnk_028;
 
     local.mUnk_00 = pData->mUnk_00;
     local.mUnk_02 = pData->mUnk_02;
@@ -152,7 +150,7 @@ void UICounterManager::func_ov024_020cd150() {
     }
 }
 
-void UICounterManager::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void UICounterManager::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     if (this->mUnk_020 && !this->func_ov024_020cd604()) {
         this->mpHealth->func_ov024_020cd9f0();
     }
@@ -174,7 +172,7 @@ void UICounterManager::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
     }
 }
 
-void UICounterManager::vfunc_10(unk8 *param1) {
+void UICounterManager::vfunc_10(unk8* param1) {
     if (data_0204a110.mUnk_DF4 == 0 && !this->func_ov024_020cd604()) {
         if (this->mUnk_020) {
             this->mpHealth->func_ov024_020cdaac();
@@ -430,8 +428,8 @@ void UICounter_Health::func_ov024_020cdaac() {
             }
 
             //! TODO: regalloc fix
-            Vec2s *ptr2          = &sp4;
-            CellAnimObject *ptr3 = &this->mUnk_3E4[1];
+            Vec2s* ptr2          = &sp4;
+            CellAnimObject* ptr3 = &this->mUnk_3E4[1];
 
             switch (this->GetIterValue(var_r8)) {
                 case 0:
@@ -484,7 +482,7 @@ void UICounter_Health::func_ov024_020cdd3c(u8 param1, u8 param2) {
         var_r4 *= 4;
     }
 
-#if IS_JP
+#if IS_JP || IS_EUR1
     if (var_r5 < var_r4 && (var_r4 - var_r5) >= 4) {
         this->mUnk_008 = var_r5 / 4;
         this->mUnk_009 = var_r4 / 4;
@@ -697,7 +695,7 @@ void UICounter_Health::func_ov024_020cdfd8() {
                             this->mUnk_4D4 = 0x12;
                         }
                     } else if (this->mUnk_00A != 0) {
-#if IS_JP
+#if IS_JP || IS_EUR1
                         switch (this->mUnk_00A) {
                             case 1:
                                 this->SetIterValue(this->mUnk_008, 0x06);
@@ -867,7 +865,7 @@ void UICounter_Rupees::func_ov024_020ce5cc() {
     this->mUnk_05C.func_ov000_02065b48(data_027e0ce0->mUnk_2C->GetNumRupees(), 1);
 
     if (data_0204a110.mUnk_000 == 1) {
-        switch (func_02015788(this->mUnk_05C.mUnk_94)) {
+        switch (func_02015788(this->mUnk_05C.mAmount)) {
             case 1:
                 this->mUnk_106.x = this->mUnk_05C.mUnk_04 * 3;
                 this->mUnk_106.y = 0;
@@ -900,14 +898,14 @@ void UICounter_Rupees::func_ov024_020ce5cc() {
     }
 }
 
-void UICounter_Rupees::func_ov024_020ce88c(unk8 *param1) {
+void UICounter_Rupees::func_ov024_020ce88c(unk8* param1) {
     UnkDataStruct1 sp14;
     Vec2s sp10;
     Vec2s spC;
     Vec2s sp8;
     Vec2s sp4;
 
-    Vec2s *pSpC = (Vec2s *) &spC;
+    Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(pSpC, &this->mUnk_018);
     Vec2s_Add(pSpC, &this->mUnk_106, &sp10);
     data_0204af1c.func_0201aa44(&this->mUnk_000, &sp10, 2, NULL);
@@ -915,7 +913,7 @@ void UICounter_Rupees::func_ov024_020ce88c(unk8 *param1) {
     sp14.Init();
     sp14.SetUnk04(2);
 
-    Vec2s *pSp4 = (Vec2s *) &sp4;
+    Vec2s* pSp4 = (Vec2s*) &sp4;
     func_0201e8d4(pSp4, &this->mUnk_018);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_0FC, &this->mUnk_106, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_05C.mUnk_00);
@@ -1031,7 +1029,7 @@ void UICounter_Cargo::func_ov024_020cee64() {
     if (gpCargoManager->GetCargo()->IsTypeSet()) {
         this->mUnk_143 = true;
     } else {
-#if IS_JP
+#if IS_JP || IS_EUR1
         this->mUnk_141 = false;
         this->mUnk_04C.Subprocess2_UnkValueSets();
         this->mUnk_04C.UnkOperations3();
@@ -1050,7 +1048,7 @@ void UICounter_Cargo::func_ov024_020cee84() {
 
     this->mUnk_14C.func_ov000_02060e3c(0, "Cargo.ncgr", path);
 
-#if IS_JP
+#if IS_JP || IS_EUR1
     if (!gpCargoManager->GetCargo()->IsTypeSet()) {
         this->mUnk_141 = false;
         return;
@@ -1058,7 +1056,7 @@ void UICounter_Cargo::func_ov024_020cee84() {
 #endif
 
     CargoType eType = gpCargoManager->GetCargo()->GetType();
-    this->mUnk_14C.func_ov000_02060c50(path, &this->mUnk_198, 0x80, &this->mUnk_004);
+    this->mUnk_14C.func_ov000_02060c50(path, &this->mUnk_198, sizeof(this->mUnk_198), &this->mUnk_004);
     this->mUnk_14C.func_ov000_02060db8(data_ov024_020d73ec[eType]);
     this->mUnk_14C.func_ov000_02060c7c(0);
     this->mUnk_14C.func_ov000_02060d7c(0x1D, data_ov024_020d73de[eType]);
@@ -1069,7 +1067,7 @@ void UICounter_Cargo::func_ov024_020cef58() {
     this->mUnk_090.func_ov000_02065b48(gpCargoManager->GetCargo()->GetAmount(), 1);
 
     if (data_0204a110.mUnk_000 == 1) {
-        switch (func_02015788(this->mUnk_090.mUnk_94)) {
+        switch (func_02015788(this->mUnk_090.mAmount)) {
             case 1:
                 this->mUnk_218.x = this->mUnk_090.mUnk_04;
                 this->mUnk_218.y = 0;
@@ -1154,7 +1152,7 @@ void UICounter_Cargo::func_ov024_020cef58() {
     }
 }
 
-void UICounter_Cargo::func_ov024_020cf2b8(unk8 *param1) {
+void UICounter_Cargo::func_ov024_020cf2b8(unk8* param1) {
     UnkDataStruct1 sp24;
     Vec2s sp20;
     Vec2s sp1C;
@@ -1165,17 +1163,17 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8 *param1) {
     Vec2s sp8;
     Vec2s sp4;
 
-    Vec2s *pSp1C = (Vec2s *) &sp1C;
+    Vec2s* pSp1C = (Vec2s*) &sp1C;
     func_0201e8d4(pSp1C, &this->mUnk_04C);
     Vec2s_Add(pSp1C, &this->mUnk_218, &sp20);
     data_0204af1c.func_0201aa44(&this->mUnk_004, &sp20, 2, NULL);
 
-    Vec2s *pSp14 = (Vec2s *) &sp14;
+    Vec2s* pSp14 = (Vec2s*) &sp14;
     func_0201e8d4(&sp14, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSp14, &this->mUnk_138, &this->mUnk_218, &sp18);
     data_0204af1c.func_0201aa44(&this->mUnk_01C, &sp18, 2, NULL);
 
-    Vec2s *pSpC = (Vec2s *) &spC;
+    Vec2s* pSpC = (Vec2s*) &spC;
     func_0201e8d4(&spC, &this->mUnk_04C);
     Vec2s_OffsetAdd2(pSpC, &this->mUnk_134, &this->mUnk_218, &sp10);
     data_0204af1c.func_0201aa44(&this->mUnk_034, &sp10, 2, NULL);
@@ -1183,7 +1181,7 @@ void UICounter_Cargo::func_ov024_020cf2b8(unk8 *param1) {
     sp24.Init();
     sp24.SetUnk04(2);
 
-    Vec2s *pSp4 = (Vec2s *) &sp4;
+    Vec2s* pSp4 = (Vec2s*) &sp4;
     func_0201e8d4(&sp4, &this->mUnk_04C);
     Vec2s_OffsetAdd(pSp4, &this->mUnk_130, &this->mUnk_218, &sp8);
     Vec2s_Copy(&sp8, &this->mUnk_090.mUnk_00);

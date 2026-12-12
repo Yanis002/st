@@ -4,7 +4,7 @@
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_ov000_020b50c0.hpp"
 
-FileSelectManager_164::FileSelectManager_164(GameModeManagerBase_104 *param1, FileSelectMain *param2) {
+FileSelectManager_164::FileSelectManager_164(GameModeManagerBase_104* param1, FileSelectMain* param2) {
     this->mUnk_10 = param2;
     this->mUnk_14 = param1;
     this->mUnk_18 = param1;
@@ -17,7 +17,7 @@ FileSelectManager_164::~FileSelectManager_164() {
     }
 }
 
-void FileSelectManager_164::vfunc_08(unk32 param1) {
+void FileSelectManager_164::vfunc2_08(unk32 param1) {
     if (param1 == 0) {
         this->mUnk_0C = 0;
         this->mUnk_10->func_ov019_020cb6e8();
@@ -25,7 +25,7 @@ void FileSelectManager_164::vfunc_08(unk32 param1) {
     }
 }
 
-void FileSelectManager_164::vfunc_0C(unk32 param1) {
+void FileSelectManager_164::vfunc2_0C(unk32 param1) {
     if (param1 == 0) {
         switch (this->mUnk_0C) {
             case 0:
@@ -43,9 +43,9 @@ void FileSelectManager_164::vfunc_0C(unk32 param1) {
     }
 }
 
-void FileSelectManager_164::vfunc_14(unk32 param1) {}
+void FileSelectManager_164::vfunc2_14(unk32 param1) {}
 
-void FileSelectManager_164::vfunc_10(unk32 param1, unk32 param2) {
+void FileSelectManager_164::vfunc_54(unk32 param1, unk32 param2) {
     data_0204999c.func_02013014();
     data_0204999c.mUnk_60 = 0xD6D8;
     data_ov000_020b50c0.func_ov000_0206a758();
@@ -54,14 +54,14 @@ void FileSelectManager_164::vfunc_10(unk32 param1, unk32 param2) {
     data_0204a110.func_02019538(0x26, 1);
     FileSelectOptionsManager::Create(this->mUnk_18, this->mUnk_10->mSaveSlotIndex);
 
-    FileSelectOptionsManager *pVar1 = gpFSOptionsManager;
+    FileSelectOptionsManager* pVar1 = gpFSOptionsManager;
     this->mUnk_14->Append(pVar1);
     pVar1->vfunc_18();
 
     data_0204999c.func_02013070();
 }
 
-void FileSelectManager_164::vfunc_18(unk32 param1) {
+void FileSelectManager_164::vfunc2_18(unk32 param1) {
     if (param1 == 0) {
         this->mUnk_0C = 1;
         gpFSOptionsManager->func_ov019_020cc85c(2);
@@ -69,7 +69,7 @@ void FileSelectManager_164::vfunc_18(unk32 param1) {
     }
 }
 
-void FileSelectManager_164::vfunc_1C(unk32 param1) {
+void FileSelectManager_164::vfunc_5C(unk32 param1) {
     if (param1 == 0) {
         switch (this->mUnk_0C) {
             case 1:
@@ -89,13 +89,13 @@ void FileSelectManager_164::vfunc_1C(unk32 param1) {
     }
 }
 
-void FileSelectManager_164::vfunc_20(unk32 param1, unk32 param2) {
+void FileSelectManager_164::vfunc_58(unk32 param1, unk32 param2) {
     data_0204999c.func_02013014();
     data_0204999c.mUnk_60 = 0xD6D8;
     FileSelectManager_164::func_ov019_020d02f4();
     data_0204a110.func_02019538(0x25, 1);
 
-    FileSelectMain *temp_r4 = this->mUnk_10;
+    FileSelectMain* temp_r4 = this->mUnk_10;
     this->mUnk_14->Append(temp_r4);
     temp_r4->vfunc_18();
 

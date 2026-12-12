@@ -81,7 +81,7 @@ public:
     /* 83 */ unk8 mUnk_83;       // pad?
     /* 84 */ unk32 mLettersRead; // bitfield
     /* 88 */ unk32 mStampsFlag;  // bitfield, related to the checkmarks from the stampbook
-    /* 8C */ unk16 mSongs;       // bitfield
+    /* 8C */ u16 mSongs;         // bitfield
     /* 8E */ unk16 mUnk_8E;      // pad?
     /* 90 */
 
@@ -93,26 +93,26 @@ public:
     }
 
     // overlay 24
-    void func_ov024_020d6310(MiscAdvManager *pSrc);
+    void func_ov024_020d6310(MiscAdvManager* pSrc);
     void GiveLetterOrPriceCard(ItemId itemId);
     void GiveLetter(AdventureFlag_Half flag);
     unk32 GetObtainedLetterCount();
     bool GotUnreadLetters();
     unk32 func_ov024_020d6468();
     unk32 GetStamp(unk32 index);
-    u16 *GetStampDate(unk32 index);
-    Vec2bCpp *GetStampPos(unk32 index);
-    void func_ov024_020d64b4(s8 param1, unk32 param2, const u16 *param3);
+    u16* GetStampDate(unk32 index);
+    Vec2bCpp* GetStampPos(unk32 index);
+    void func_ov024_020d64b4(s8 param1, unk32 param2, const u16* param3);
     void func_ov024_020d6530();
     unk32 GetNumPostcards();
     void GivePriceCard(unk32 amount);
     void PostPriceCard(unk32 amount, unk32 param2);
     void func_ov024_020d6610();
 
-    static MiscAdvManager *Create();
+    static MiscAdvManager* Create();
 
     // overlay 1
     static void Destroy();
 };
 
-extern MiscAdvManager *gpMiscAdvManager;
+extern MiscAdvManager* gpMiscAdvManager;

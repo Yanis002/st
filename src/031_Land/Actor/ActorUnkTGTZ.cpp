@@ -1,4 +1,5 @@
 #include "Actor/ActorUnkTGTZ.hpp"
+#include "CommonFuncs.hpp"
 
 #include "Actor/ActorManager.hpp"
 #include "Actor/ActorUnkNTTZ.hpp"
@@ -7,114 +8,98 @@
 #include "Unknown/UnkStruct_027e0998.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-
-struct UnkStruct_ov000_02077590 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ unk32 mUnk_08;
-    /* 0C */ VecFx32 mUnk_0C;
-    /* 18 */ u16 mUnk_18;
-    /* 1A */ u16 mUnk_1A;
-    /* 1C */ u16 mUnk_1C;
-    /* 1E */ u16 mUnk_1E;
-};
-
-extern "C" bool func_01ff916c(void *, int, int);
-extern "C" void func_01ff9638(VecFx32 *, s16);
-extern "C" void func_01ffa7a0(VecFx32 *, Mat3p *, VecFx32 *);
-extern "C" void func_ov000_02072fd0(UnkStackStruct1 *);
-extern "C" UnkStruct_ov000_02077590 *func_ov000_02077590(unk32);
+#include "global.h"
+#include "math.hpp"
+#include "nitro/mi.h"
 
 #if IS_JP
-static const Vec3p data_ov031_02116344(FLOAT_TO_FX32(1.5f), FLOAT_TO_FX32(2.0f), FLOAT_TO_FX32(0.0f));
+static const VecFx32Cpp data_ov031_02116344(FX_F32_TO_FX32(1.5f), FX_F32_TO_FX32(2.0f), FX_F32_TO_FX32(0.0f));
 #else
-static unk32 data_ov031_02114584[0x2]  = {0};
-static const char *data_ov031_021145a4 = "target";
+static char* data_ov031_021145a4 = "target";
 #endif
-unk32 data_ov031_02116b54 = 0x0;
-UnkStruct_ov019_020d24c8_28_258_00 data_ov031_02116b58(NULL, 0);
+
+UnkStruct_ov019_020d24c8_28_258_00_Derived1 data_ov031_02116b58;
+UnkStruct_ov019_020d24c8_28_258_00_Derived1 data_ov031_02116b64;
 
 DECL_PROFILE(ActorProfileUnkTGTZ);
 
-Actor *ActorProfileUnkTGTZ::Create() {
+DUMMY_RODATA();
+DUMMY_DATA(1);
+
+Actor* ActorProfileUnkTGTZ::Create() {
     return new(HeapIndex_2) ActorUnkTGTZ();
 }
 
 ActorProfileUnkTGTZ::ActorProfileUnkTGTZ() :
     ActorProfile_Derived1(ActorId_TGTZ) {
-    this->mUnk_04.Init(FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(2.0f), FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.5f));
+    this->mUnk_04.Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(2.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.5f));
 }
 
-// non-matching
 ActorUnkTGTZ::ActorUnkTGTZ() :
 #if IS_JP
-    mUnk_094(NULL),
-    mUnk_09C(true),
+    mUnk_094(NNS_G3dGetMdl(GET_PROFILE(ActorProfileUnkTGTZ)->mUnk_3C.mUnk_50), true),
 #else
-    mUnk_094(NULL, 0xC, NULL),
+    mUnk_094(NNS_G3dGetMdl(GET_PROFILE(ActorProfileUnkTGTZ)->mUnk_3C.mUnk_50), 0xC, &this->mUnk_100),
 #endif
     mUnk_1B4(NULL),
     mUnk_1B8(0x0),
     mUnk_1BC(-0x1),
-    mUnk_1C0(0x0),
-    mUnk_1C2(0x0),
-    mUnk_1C4(FLOAT_TO_FX32(0.0f)),
-    mUnk_1CC(0x0),
-    mUnk_1D0(0x0),
-    mUnk_1D2(0x0),
-    mUnk_1D4(0x0),
-    mUnk_1D6(0x0),
+    mUnk_1C0(0, 0),
+    mUnk_1C4(FX_F32_TO_FX32(0.0f)),
+    mUnk_1CC(0),
+    mUnk_1D0(0, 0),
+    mUnk_1D4(0),
+    mUnk_1D6(0),
     mUnk_1D8(false),
-    mUnk_1DC(0x0) {
-    Mat3p_InitIdentity(&this->mUnk_190);
+    mUnk_1DC(0) {
+    MtxFx33_InitIdentity(&this->mUnk_190);
     this->func_ov000_0209862c(0x0);
 }
 
-// non-matching
-void ActorUnkTGTZ::func_ov031_020f6984() {}
+bool ActorUnkTGTZ::Init(unk32 param1) {
+#pragma unused(param1)
 
-// non-matching
-bool ActorUnkTGTZ::vfunc_18(unk32 param1) {
-    if (this->mUnk_5C.mUnk_1A[0] != 0x0) {
-        this->mPos.y = MUL_FX32(this->mUnk_5C.mUnk_1A[0] << 0xC, 0x1333);
+    if (this->mUnk_5C.mParams[3] != 0x0) {
+        this->mPos.y = FX_MUL(this->mUnk_5C.mParams[3] << 0xC, 0x1333);
     }
-    Mat3p_InitYRotation(&this->mUnk_190, SIN((u16) this->mAngle), COS((u16) this->mAngle));
+
+    MTX_RotY33_(&this->mUnk_190, SIN(this->mAngle.angle_s), COS(this->mAngle.angle_s));
     data_ov031_02116b58.func_ov000_0205fc20(0x5D, 0x32, NULL, NULL);
-    ((UnkStruct_ov019_020d24c8_28_258_00 *) GET_PROFILE(ActorProfileUnkNTTZ))->func_ov000_0205fc20(0x5D, 0x31, NULL, NULL);
+    data_ov031_02116b64.func_ov000_0205fc20(0x5D, 0x31, NULL, NULL);
 
-    unk32 temp_r3_2 = this->mUnk_5C.mParams[1];
-    unk32 temp_r0   = (u16) (((s16) this->mAngle + 0x2000)) >> 0xE;
-    if ((temp_r0 != 0) && (temp_r0 != 2)) {
-        this->mUnk_1C8 = (UnkStruct_ov019_020d24c8_28_258_00 *) GET_PROFILE(ActorProfileUnkNTTZ);
-    } else {
+    int temp_r0 = GET_DIRECTION(this->mAngle.angle_s);
+
+    if (!(temp_r0 != 0 && temp_r0 != 2)) {
         this->mUnk_1C8 = &data_ov031_02116b58;
-    }
-    if (temp_r3_2 != 0) {
-        unk32 temp_r1_3 = this->mUnk_5C.mParams[2];
-        if (temp_r1_3 != 0) {
-            this->mUnk_1D4 = temp_r1_3;
-        }
-        this->mUnk_1CC = 1;
-        this->mUnk_1D6 = temp_r3_2;
-        if (temp_r1_3 == 0) {
-            this->mUnk_1D4 = temp_r3_2;
-        }
-    }
-    if (this->mUnk_5C.mUnk_1A[0] == 0 || !this->func_ov000_02098a60(0x0)) {
-        this->func_ov031_020f6f20(0x2);
     } else {
-        this->func_ov031_020f6f20(0x0);
+        this->mUnk_1C8 = &data_ov031_02116b64;
+    }
+
+    if (this->mUnk_5C.mParams[1] != 0) {
+        this->mUnk_1CC = 1;
+        this->mUnk_1D6 = this->mUnk_5C.mParams[1];
+
+        if (this->mUnk_5C.mParams[2] != 0) {
+            this->mUnk_1D4 = this->mUnk_5C.mParams[2];
+        } else {
+            this->mUnk_1D4 = this->mUnk_5C.mParams[1];
+        }
+    }
+
+    if (this->mUnk_5C.mUnk_1A[0] == 0) {
+        this->func_ov031_020f6f20(2);
+    } else if (this->func_ov000_02098a60(0x0)) {
+        this->func_ov031_020f6f20(2);
+    } else {
+        this->func_ov031_020f6f20(0);
     }
 
     return true;
 }
 
-// non-matching
-void ActorUnkTGTZ::vfunc_20() {
+void ActorUnkTGTZ::Update() {
     switch (this->mUnk_1B8) {
-        case 0x0:
+        case 0x0: {
             if (!this->func_ov000_02098a60(0x0)) {
                 break;
             }
@@ -124,34 +109,17 @@ void ActorUnkTGTZ::vfunc_20() {
             stack.mUnk_08 = 0x4B;
             stack.mUnk_00 = 0x80;
             stack.mUnk_3A = 0x7;
-
-            UnkStruct_ov000_02077590 *r3 = func_ov000_02077590(0x1);
-            stack.mUnk_18                = r3->mUnk_00;
-            stack.mUnk_1A                = r3->mUnk_02;
-            stack.mUnk_1C                = r3->mUnk_04;
-            stack.mUnk_1E                = r3->mUnk_06;
-            stack.mUnk_20                = r3->mUnk_08;
-
-            stack.mUnk_24 = r3->mUnk_0C;
-
-            u16 unk_1A    = r3->mUnk_1A;
-            u16 unk_18    = r3->mUnk_18;
-            stack.mUnk_30 = unk_18;
-            stack.mUnk_32 = unk_1A;
-
-            u16 unk_1C    = r3->mUnk_1C;
-            u16 unk_1E    = r3->mUnk_1E;
-            stack.mUnk_36 = unk_1E;
-            stack.mUnk_34 = unk_1C;
+            stack.mUnk_18.Copy(1);
             stack.mUnk_38 |= 0x80;
 
             stack.mUnk_0C.x = this->mPos.x;
             stack.mUnk_0C.y = this->mPos.y;
             stack.mUnk_0C.z = this->mPos.z;
-            stack.mUnk_0C.y = this->mPos.y + FLOAT_TO_FX32(1.0f);
-            this->mUnk_1BC  = data_027e09b8->func_ov000_02073388(&stack, 0x0);
+            stack.mUnk_0C.y += FX_F32_TO_FX32(1.0f);
+            this->mUnk_1BC = data_027e09b8->func_ov000_02073388(&stack, 0x0);
             this->func_ov031_020f6f20(0x1);
             break;
+        }
         case 0x2:
             if (this->mUnk_5C.mUnk_1A[0] == 0x0) {
                 break;
@@ -165,13 +133,14 @@ void ActorUnkTGTZ::vfunc_20() {
             }
             this->func_ov031_020f6f20(0x0);
             break;
-        case 0x1:
+        case 0x1: {
             if (data_027e09b8->func_ov000_020732ec(this->mUnk_1BC) == 0x0) {
                 return;
             }
-            u16 var1 = this->mUnk_1C2;
-            u16 var2 = this->mUnk_1C0;
-            if (var2 >= var1) {
+
+            u16 max  = this->mUnk_1C0.max;
+            u16 time = this->mUnk_1C0.value;
+            if (time >= max) {
                 data_027e09a8->func_ov000_02071b30(0xF0, &this->mPos, 0x0);
                 this->func_ov031_020f6f20(0x2);
                 if (!this->mUnk_5C.mUnk_0F) {
@@ -180,12 +149,13 @@ void ActorUnkTGTZ::vfunc_20() {
                 data_027e09a8->func_ov000_020716dc(0x1E);
                 return;
             }
-            if (var2 >= var1) {
+            if (time >= max) {
                 func_01ff916c(&this->mUnk_1C4, 0x0, 0x333);
             }
             break;
+        }
         case 0x3:
-            if (!this->IsInternalTimerOut()) {
+            if (!this->mUnk_1D0.HasExpired()) {
                 break;
             }
             this->func_ov031_020f6f20(0x5);
@@ -209,7 +179,7 @@ void ActorUnkTGTZ::vfunc_20() {
             this->func_ov031_020f6f20(0x3);
             break;
         case 0x6:
-            if (!this->IsInternalTimerOut()) {
+            if (!this->mUnk_1D0.HasExpired()) {
                 break;
             }
             this->func_ov031_020f6f20(0x4);
@@ -217,35 +187,35 @@ void ActorUnkTGTZ::vfunc_20() {
         default:
             break;
     }
+
     if (this->mUnk_1CC == 0x1) {
-        ActorUnkNTTZ *actor = this->mUnk_1B4;
+        ActorUnkNTTZ* actor = this->mUnk_1B4;
         VecFx32 vecSp0C     = actor->mPos;
-        vecSp0C.y           = this->mPos.y + this->mUnk_1C4 + FLOAT_TO_FX32(1.5f);
+        vecSp0C.y           = this->mPos.y + this->mUnk_1C4 + FX_F32_TO_FX32(1.5f);
 
         VecFx32 vecSp00 = vecSp0C;
         VecFx32_Init(vecSp00.x, vecSp00.y, vecSp00.z, &actor->mPos);
         VecFx32_Init(vecSp00.x, vecSp00.y, vecSp00.z, &actor->mPrevPos);
     }
-    if (this->mUnk_1C0 < this->mUnk_1C2) {
-        ++this->mUnk_1C0;
-    }
+
+    this->mUnk_1C0.Update();
 }
 
 void ActorUnkTGTZ::vfunc_24() {
-    this->vfunc_20();
+    this->Update();
 }
 
-void ActorUnkTGTZ::func_ov031_020f6e5c(ActorRef param1) {
-    if (param1.type_index == 0x0) {
+void ActorUnkTGTZ::func_ov031_020f6e5c(RefStruct param1) {
+    if (param1.common.unk_00 == 0x0) {
         return;
     }
-    Actor *actor = gpActorManager->func_01fff3b4(param1);
+    Actor* actor = gpActorManager->func_01fff3b4(param1);
     if (actor != NULL) {
         UNSET_FLAG(actor->mFlags, ActorFlag_Alive);
     }
 }
 
-void ActorUnkTGTZ::func_ov031_020f6ea8(ActorRef *param0, u16 param1, const VecFx32 *param2, s16 param3, u16 param4) {
+void ActorUnkTGTZ::func_ov031_020f6ea8(RefStruct* param0, u16 param1, const VecFx32* param2, s16 param3, u16 param4) {
     ActorParams params;
 
     params.mUnk_28 = 0;
@@ -264,40 +234,39 @@ void ActorUnkTGTZ::func_ov031_020f6ea8(ActorRef *param0, u16 param1, const VecFx
 
 void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
     this->mUnk_1B8 = param1;
-    this->mUnk_1C2 = 0xFFFF;
-    this->mUnk_1C0 = 0x0;
+    this->mUnk_1C0.Reset();
 
     switch (param1) {
         case 0x0:
             this->mUnk_1BC = -0x1;
-            this->mUnk_1C4 = FLOAT_TO_FX32(3.0f);
+            this->mUnk_1C4 = FX_F32_TO_FX32(3.0f);
             UNSET_FLAG(this->mFlags, ActorFlag_Visible);
             this->func_ov031_020f6e5c(this->mUnk_1DC);
             this->mUnk_1DC = 0x0;
             break;
-        case 0x1:
-            this->mUnk_1C2 = 0x1E;
-            this->mUnk_1C0 = 0x0;
+        case 0x1: {
+            this->mUnk_1C0.Set(0, 30);
             SET_FLAG(this->mFlags, ActorFlag_Visible);
-            ActorRef ref;
+            RefStruct ref;
             this->func_ov031_020f6ea8(&ref, 0x0, &this->mPos, 0x0, 0x1);
             this->mUnk_1DC = ref;
             break;
-        case 0x2:
+        }
+        case 0x2: {
             this->mUnk_1BC = -0x1;
-            this->mUnk_1C4 = FLOAT_TO_FX32(0.0f);
+            this->mUnk_1C4 = FX_F32_TO_FX32(0.0f);
             SET_FLAG(this->mFlags, ActorFlag_Visible);
 
             VecFx32 vec1;
 #if IS_JP
-            func_01ffa7a0((VecFx32 *) &data_ov031_02116344, &this->mUnk_190, &vec1);
+            MTX_MultVec33((VecFx32*) &data_ov031_02116344, &this->mUnk_190, &vec1);
 #else
             this->mUnk_094.func_ov000_02057d9c();
-            VecFx32 *pVec = this->mUnk_094.func_ov000_0205a7a8(this->mUnk_094.func_ov000_0205a778(data_ov031_021145a4));
-            func_01ffa7a0(pVec, &this->mUnk_190, &vec1);
+            VecFx32* pVec = this->mUnk_094.func_ov000_0205a7a8(this->mUnk_094.func_ov000_0205a778(data_ov031_021145a4));
+            MTX_MultVec33(pVec, &this->mUnk_190, &vec1);
 #endif
 
-            vec1.y -= FLOAT_TO_FX32(0.5f);
+            vec1.y -= FX_F32_TO_FX32(0.5f);
 
             this->func_ov031_020f7358();
 
@@ -308,7 +277,7 @@ void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
 
             VecFx32 vec3 = vec2;
 
-            ActorUnkNTTZ *actor = this->mUnk_1B4;
+            ActorUnkNTTZ* actor = this->mUnk_1B4;
             VecFx32_Init(vec3.x, vec3.y, vec3.z, &actor->mPos);
             VecFx32_Init(vec3.x, vec3.y, vec3.z, &actor->mPrevPos);
 
@@ -318,11 +287,11 @@ void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
 
             this->func_ov031_020f6f20(0x3);
             break;
+        }
         case 0x3:
-            this->mUnk_1C4 = FLOAT_TO_FX32(-1.0002f);
+            this->mUnk_1C4 = FX_F32_TO_FX32(-1.0002f);
             SET_FLAG(this->mFlags, ActorFlag_Visible);
-            this->mUnk_1D2 = this->mUnk_1D4;
-            this->mUnk_1D0 = 0x0;
+            this->mUnk_1D0.Set(0, this->mUnk_1D4);
             break;
         case 0x5:
             data_027e09a8->func_ov000_02071b30(0x10E, &this->mPos, 0x0);
@@ -332,52 +301,67 @@ void ActorUnkTGTZ::func_ov031_020f6f20(unk32 param1) {
             SET_FLAG(this->mFlags, ActorFlag_Visible);
             break;
         case 0x6:
-            this->mUnk_1C4 = FLOAT_TO_FX32(1.0f);
-            this->mUnk_1D2 = this->mUnk_1D6;
-            this->mUnk_1D0 = 0x0;
+            this->mUnk_1C4 = FX_F32_TO_FX32(1.0f);
+            this->mUnk_1D0.Set(0, this->mUnk_1D6);
             break;
         default:
             break;
     }
 }
 
-// non-matching
-void ActorUnkTGTZ::vfunc_30(Actor_vfunc_30 *param1) {
+void ActorUnkTGTZ::vfunc_30(Actor_vfunc_30* param1) {
+    Vec2s sp10;
+    struct {
+        /* 00 */ unk32 unk_00;
+        /* 04 */ unk8 unk_04;
+        /* 05 */ unk8 unk_05;
+        /* 06 */ u16 unk_06;
+    } sp8;
+    Vec2s sp4;
+    unk32 var_r2;
+    Vec2s var_r5;
+
     if (this->mUnk_1B8 == 0x0) {
         return;
     }
-    unk32 var;
+
     if (this->mUnk_1C8->mUnk_04 & 0x1) {
-        var = 0x1;
+        var_r2 = 0x1;
     } else {
-        var = 0x0;
+        var_r2 = 0x0;
     }
 
-    if (param1->mUnk_00 != var || param1->mUnk_01 != var) {
-        return;
-    }
-    Vec2s vec2s;
-
-    if (!data_027e0998->vfunc_00(&this->mPos, &vec2s, (u16 *) &this->mRef)) {
+    if (param1->mUnk_00.unk_00 != var_r2 && param1->mUnk_00.unk_01 != var_r2) {
         return;
     }
 
-    unk32 var_r5 = 0;
-    unk32 var_r6 = 0;
-    switch (((u16) (((s16) this->mAngle + 0x2000)) >> 0xE)) {
+    if (!data_027e0998->vfunc_00(&this->mPos, &sp10, &this->mRef)) {
+        return;
+    }
+
+    var_r5.x = 0;
+    var_r5.y = 0;
+
+    switch (GET_DIRECTION(this->mAngle.angle_s)) {
         case 0x3:
-            var_r5 = 0x10000 >> 0x10;
+            var_r5.x++;
             break;
         case 0x0:
-            var_r6 = -0x10000 >> 0x10;
+            var_r5.y--;
             break;
         default:
             break;
     }
 
-    data_027e0998->func_ov000_02061a70();
+    sp8.unk_06 = 0;
+    MI_CpuFill32(0, &sp8, sizeof(sp8));
+    sp8.unk_05 = -1;
+    sp8.unk_00 = data_027e0998->func_ov000_02061a70();
+    sp8.unk_06 |= 0x01;
 
-    data_0204af1c.func_0201aa44(this->mUnk_1C8, NULL, 0x2, NULL);
+    sp4.x = sp10.x + var_r5.x;
+    sp4.y = sp10.y + var_r5.y;
+    data_0204af1c.func_0201aa44(this->mUnk_1C8, &sp4, 0x2, &sp8);
 }
 
 void ActorUnkTGTZ::vfunc_2C(unk32 param1) {
@@ -387,34 +371,34 @@ void ActorUnkTGTZ::vfunc_2C(unk32 param1) {
     VecFx32 vec1;
 
     if (this->mUnk_1CC == 0x0) {
-        VecFx32_Init(-this->mUnk_1C4, FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.0f), &vec1);
-        func_01ff9638(&vec1, this->mAngle);
+        VecFx32_Init(-this->mUnk_1C4, FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), &vec1);
+        func_01ff9638(&vec1, this->mAngle.angle_s);
     } else {
-        VecFx32_Init(FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.0f), FLOAT_TO_FX32(0.0f), &vec1);
-        func_01ff9638(&vec1, this->mAngle);
+        VecFx32_Init(FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), FX_F32_TO_FX32(0.0f), &vec1);
+        func_01ff9638(&vec1, this->mAngle.angle_s);
         vec1.y = this->mUnk_1C4;
     }
 
     VecFx32 vec2 = this->mPos;
 
-    VecFx32_Add(&vec2, &vec1, &vec2);
+    VEC_Add(&vec2, &vec1, &vec2);
 
     this->mUnk_094.vfunc_14(&this->mUnk_190, &vec2);
 }
 
 void ActorUnkTGTZ::func_ov031_020f7358() {
     ActorParams params;
-    ActorRef ref;
+    RefStruct ref;
 
     params.mUnk_28 = 0x0;
     params.func_ov000_020975f8();
 
-    params.mInitialAngle = this->mAngle;
+    params.mInitialAngle = this->mAngle.angle_s;
     params.mUnk_28       = this->mRef;
 
     Actor::func_ov000_020973f4(&ref, &data_ov000_020b539c_eur, ActorId_NTTZ, &params, 0x0);
 
-    ActorUnkNTTZ *actor = (ActorUnkNTTZ *) gpActorManager->func_01fff3b4(ref);
+    ActorUnkNTTZ* actor = (ActorUnkNTTZ*) gpActorManager->func_01fff3b4(ref);
     this->mUnk_1B4      = actor;
 
     u16 value = this->mUnk_5C.mParams[0];

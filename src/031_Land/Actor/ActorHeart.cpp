@@ -1,53 +1,47 @@
 #include "Actor/ActorHeart.hpp"
+#include "CommonFuncs.hpp"
+#include "Course/CourseManager.hpp"
+#include "Physics/Cylinder.hpp"
 #include "System/Random.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
+#include "nitro/fx.h"
+#include "nitro/math.h"
 
-typedef struct {
-    unk16 mUnk_00;
-    unk16 mUnk_02;
-    unk16 mUnk_04;
-    unk16 mUnk_06;
-    unk16 mUnk_08;
-    STRUCT_PAD(0x0A, 0x14);
-    unk16 mUnk_14;
-    STRUCT_PAD(0x16, 0x18);
-    unk16 mUnk_18;
-    STRUCT_PAD(0x1A, 0x1C);
-    unk16 mUnk_1C;
-    STRUCT_PAD(0x1E, 0x28);
-    unk16 mUnk_28;
-    STRUCT_PAD(0x2A, 0x3C);
-} UnkStruct_ov031_020eeee8;
+extern unk32 data_ov000_020aecf8;
 
-extern "C" void func_01ffce1c(unk16 *, unk16 *);
-extern "C" int func_01ffcea0(unk32, UnkStruct_ov031_020eeee8 *);
-extern "C" void func_01ffedac(Vec2bCpp *, VecFx32 *);
-extern "C" void func_01fff17c(UnkStruct_ov031_020eeee8 *, UnkStruct_027e0ce0 *, unk32);
-extern "C" void func_02018114(unk16 *, unk16);
-extern "C" void func_02098388(void);
-extern "C" void func_02097bb8(void);
-extern "C" void func_ov000_0205c1f0(unk32 *, unk16);
-extern "C" void func_ov000_0205c204(unk32 *, VecFx32 *, unk32, unk32, unk32);
-extern "C" void func_ov000_0208bc00(UnkStruct_027e0ce0 *, unk16, unk16 *);
-extern "C" void func_ov017_020bf99c(void);
-extern "C" void func_ov017_02097bec(Actor_9C *);
+const Sphere data_ov031_02113d64(FX32_HALF);
 
-const Cylinder data_ov031_02113d64(0x800);
+static PTMF<ActorHeart> data_ov031_02113da4[ActorHeartState_Max] = {
+    &ActorHeart::func_ov031_020ef2ec, // ActorHeartState_InitFallDown
+    &ActorHeart::func_ov031_020ef320, // ActorHeartState_FallingDown
+    &ActorHeart::func_ov031_020ef35c, // ActorHeartState_LyingOnGround
+    &ActorHeart::func_ov031_020ef3b8, // ActorHeartState_GrabbedByBoomerang
+    &ActorHeart::func_ov031_020ef430, // ActorHeartState_Sliding
+    &ActorHeart::func_ov031_020ef448, // ActorHeartState_GrabbedByWhip
+};
+
+static PTMF<ActorHeart> data_ov031_02113d74[ActorHeartState_Max] = {
+    &ActorHeart::func_ov031_020ef2f8, // ActorHeartState_InitFallDown
+    &ActorHeart::func_ov031_020ef334, // ActorHeartState_FallingDown
+    &ActorHeart::func_ov031_020ef3a0, // ActorHeartState_LyingOnGround
+    &ActorHeart::func_ov031_020ef3d0, // ActorHeartState_GrabbedByBoomerang
+    &ActorHeart::func_ov031_020ef444, // ActorHeartState_Sliding
+    &ActorHeart::func_ov031_020ef458, // ActorHeartState_GrabbedByWhip
+};
 
 DECL_PROFILE(ActorProfileHeart);
 
-Actor *ActorProfileHeart::Create() {
+Actor* ActorProfileHeart::Create() {
     return new(HeapIndex_2) ActorHeart();
 }
 
 ActorProfileHeart::ActorProfileHeart() :
     ActorProfile(ActorId_Heart) {
-    this->mUnk_04.Init(FLOAT_TO_FX32(0.25));
+    this->mUnk_04.Init(FX_F32_TO_FX32(0.25));
 }
 
-void ActorHeart::func_ov031_020eed64(ActorRef *pOutRef, const VecFx32 *pPos, u32 params, ActorRef ref) {
+void ActorHeart::func_ov031_020eed64(RefStruct* pOutRef, const VecFx32* pPos, u32 params, RefStruct ref) {
     ActorParams actorParams;
 
     actorParams.mUnk_28.Reset();
@@ -65,166 +59,143 @@ void ActorHeart::func_ov031_020eed64(ActorRef *pOutRef, const VecFx32 *pPos, u32
 void ActorHeart::func_ov031_020f0750() {}
 
 ActorHeart::ActorHeart() :
-    mUnk_94(0),
-    mUnk_96(6),
+    mUnk_94(0, 6),
     mUnk_B8(0),
     mUnk_BA(gRandom.Next32(0) & 0x80000000 ? 0x666 : ~0x665),
     mUnk_BC(0),
-    mUnk_BE(0),
+    mUnk_BE(false),
     mUnk_C0(0),
     mUnk_C4(0),
     mUnk_C8(this) {
 
-    this->mUnk_EC.x = FLOAT_TO_FX32(0.0);
-    this->mUnk_EC.y = FLOAT_TO_FX32(0.0);
-    this->mUnk_EC.z = FLOAT_TO_FX32(0.0);
+    this->mUnk_EC.x = FX_F32_TO_FX32(0.0);
+    this->mUnk_EC.y = FX_F32_TO_FX32(0.0);
+    this->mUnk_EC.z = FX_F32_TO_FX32(0.0);
 
     this->mUnk_98.mUnk_04 = 0x13100;
     this->mUnk_40         = &this->mUnk_C8;
     Vec2bCpp sp0;
     func_01ffedac(&sp0, &this->mPos);
 
-    if (data_027e0cd8->mUnk_0C->func_ov000_02080180(&sp0) == 0x5) {
-        this->mUnk_34 = (Cylinder *) &data_ov031_02113d64;
+    if (gpCourseManager->mpMapMgr->func_ov000_02080180(&sp0) == 0x5) {
+        this->mUnk_34 = (Sphere*) &data_ov031_02113d64;
     }
 }
 
-bool ActorHeart::vfunc_18(unk32 param1) {
+bool ActorHeart::Init(unk32 param1) {
+#pragma unused(param1)
     this->func_ov031_020ef4a8();
     return true;
 }
 
-static PTMF<ActorHeart> data_ov031_02113d74[ActorHeartState_Max] = {
-    ActorHeart::func_ov031_020ef2f8, // ActorHeartState_0
-    ActorHeart::func_ov031_020ef334, // ActorHeartState_1
-    ActorHeart::func_ov031_020ef3a0, // ActorHeartState_2
-    ActorHeart::func_ov031_020ef3d0, // ActorHeartState_3
-    ActorHeart::func_ov031_020ef444, // ActorHeartState_4
-    ActorHeart::func_ov031_020ef458, // ActorHeartState_5
-};
+void ActorHeart::Update() {
+    Sphere sp2C;
+    Cylinder sp18;
+    Sphere sp8;
+    VecFx16 sp2;
+    unk16 sp0;
 
-// non-matching
-void ActorHeart::vfunc_20() {
-    UnkStruct_ov031_020eeee8 stack;
+    sp2.x = 0;
+    sp2.y = 0x666;
+    sp2.z = -0x4CD;
 
-    stack.mUnk_02 = 0;
-    stack.mUnk_04 = 0x666;
-    stack.mUnk_06 = 0xFB33;
+    unk16* psp0 = (unk16*) &sp0;
+    func_01fff17c(psp0, data_027e0ce0, 0);
+    func_02018114(&sp2.x, *psp0);
 
-    func_01fff17c(&stack, data_027e0ce0, 0);
-    func_02018114(&stack.mUnk_02, stack.mUnk_00);
+    this->mUnk_C8.mUnk_08.vec.x = sp2.x;
+    this->mUnk_C8.mUnk_08.vec.y = sp2.y;
+    this->mUnk_C8.mUnk_08.vec.z = sp2.z;
 
-    this->mUnk_C8.mUnk_08 = stack.mUnk_02; // d0
-    this->mUnk_C8.mUnk_0A = stack.mUnk_04; // d2
-    this->mUnk_C8.mUnk_0C = stack.mUnk_06; // d4
-    stack.mUnk_02         = 0;
-    stack.mUnk_04         = 0x666;
-    stack.mUnk_06         = 0;
-    this->mUnk_C8.mUnk_0E = 0;
+    sp2.x = 0;
+    sp2.y = 0x666;
+    sp2.z = 0;
 
-    this->mUnk_C8.mUnk_10 = stack.mUnk_04; // d8
-    stack.mUnk_06         = stack.mUnk_04;
-    this->mUnk_C8.mUnk_12 = stack.mUnk_06; // da
-    this->mUnk_3C         = &this->mUnk_98;
+    this->mUnk_C8.mUnk_0E.vec.x = sp2.x;
+    this->mUnk_C8.mUnk_0E.vec.y = sp2.y;
+    this->mUnk_C8.mUnk_0E.vec.z = sp2.z;
 
-    CALL_PTMF(PTMF<ActorHeart>, data_ov031_02113d74[this->mState]);
+    this->mUnk_3C = &this->mUnk_98;
 
-    bool t = true;
-    if (this->mUnk_94 < this->mUnk_96) {
-        this->mUnk_94 = this->mUnk_96;
-        this->mUnk_94++;
-        t = false;
-    } else {
-        t = true;
-    }
-    if (t) {
+    CALL_PTMF(data_ov031_02113d74[this->mState]);
+
+    if (this->mUnk_94.HasExpired()) {
         this->func_ov000_020989e0();
 
-        if (this->mState == ActorHeartState_1) {
-            func_ov000_0208bc00(data_027e0ce0, 0, &stack.mUnk_08);
+        if (this->mState == ActorHeartState_FallingDown) {
+            data_027e0ce0->func_ov000_0208bc00(0, &sp8);
+            func_01ffce1c(&sp18, &sp8);
+            sp18.center.y -= sp8.radius;
+            sp18.height += sp8.radius * 3;
+            this->vfunc_10(&sp2C);
 
-            func_01ffce1c(&stack.mUnk_18, &stack.mUnk_08);
-
-            stack.mUnk_28 += stack.mUnk_14 + (stack.mUnk_14 << 1);
-            stack.mUnk_1C -= stack.mUnk_14;
-
-            func_01ffcea0(0, &stack);
-
-            while (1) {
-                // should be lower
+            if (func_01ffcea0(&sp18, &sp2C) != 0) {
                 this->func_ov031_020ef528();
+                goto skip;
+            } else if (data_027e0ce0->func_01fff1a4() != 0) {
+                data_027e0ce0->func_ov000_0208bc00(1, &sp8);
+                func_01ffce1c(&sp18, &sp8);
+                sp18.center.y -= sp8.radius;
+                sp18.height += sp8.radius * 3;
 
-                if (data_027e0ce0->func_01fff1a4()) {
-                    func_ov000_0208bc00(data_027e0ce0, 0, &stack.mUnk_08);
-
-                    func_01ffce1c(0, 0);
-
-                    stack.mUnk_1C += stack.mUnk_14 + stack.mUnk_1C;
-                    stack.mUnk_28 = stack.mUnk_14 + (stack.mUnk_14 << 1) + stack.mUnk_28;
-                    if (func_01ffcea0(0, &stack) != 0x0) {
-                        break;
-                    }
+                if (func_01ffcea0(&sp18, &sp2C) != 0) {
+                    this->func_ov031_020ef528();
+                    goto skip;
                 }
             }
         }
 
-        if (!(this->mUnk_98.mUnk_08 & 0x3FFFF)) {
-            unk16 var = this->mUnk_98.mUnk_1C;
-            if (var != 0x8 && var == 0xC) {
-                this->mUnk_C0 = this->mUnk_98.mUnk_0C;
-                this->mUnk_98.mUnk_04 &= ~0x1000;
+        if (this->mUnk_98.mUnk_08 & 0x3FFFF) {
+            switch (this->mUnk_98.mUnk_1C) {
+                case 8:
+                case 16:
+                    if (this->mUnk_98.mUnk_0C.acRef.type_index & 0x100) {
+                        this->func_ov031_020ef528();
+                    }
+                    break;
+                case 12:
+                    this->mUnk_C0 = this->mUnk_98.mUnk_0C;
+                    this->mUnk_98.mUnk_04 &= ~0x1000;
+                    this->SetState(ActorHeartState_GrabbedByBoomerang);
+                    break;
             }
         }
     }
 
+skip:
     if (this->mUnk_5C.mUnk_24 < 0) {
         this->func_ov031_020ef208();
     }
 
-    this->mPrevPos.x = this->mPos.x;
-    this->mPrevPos.y = this->mPos.y;
-    this->mPrevPos.z = this->mPos.z;
+    this->UpdatePos();
 
-    VecFx32_Add(&this->mPos, &this->mVel, &this->mPos);
-    if (this->mState != ActorHeartState_3) {
-        this->func_ov000_02098910(0, 0x10);
-    }
-    if (this->mUnk_46 & 0x3) {
-        this->mVel.y = FLOAT_TO_FX32(0.0);
+    if (this->mState != ActorHeartState_GrabbedByBoomerang) {
+        this->func_ov000_02098910(NULL, 0x10);
     }
 
-    VecFx32_Add(&this->mPos, &this->mUnk_EC, &this->mPos);
-    this->mUnk_EC.x = FLOAT_TO_FX32(0.0);
-    this->mUnk_EC.y = FLOAT_TO_FX32(0.0);
-    this->mUnk_EC.z = FLOAT_TO_FX32(0.0);
+    if (this->mUnk_46 & 0x03) {
+        this->mVel.y = FX_F32_TO_FX32(0.0);
+    }
+
+    VEC_Add(&this->mPos, &this->mUnk_EC, &this->mPos);
+    VecFx32_Reset(&this->mUnk_EC);
 }
-
-extern unk32 data_ov000_020aecf8;
-
-static PTMF<ActorHeart> data_ov031_02113da4[ActorHeartState_Max] = {
-    ActorHeart::func_ov031_020ef2ec, // ActorHeartState_0
-    ActorHeart::func_ov031_020ef320, // ActorHeartState_1
-    ActorHeart::func_ov031_020ef35c, // ActorHeartState_2
-    ActorHeart::func_ov031_020ef3b8, // ActorHeartState_3
-    ActorHeart::func_ov031_020ef430, // ActorHeartState_4
-    ActorHeart::func_ov031_020ef448, // ActorHeartState_5
-};
 
 void ActorHeart::SetState(ActorState state) {
     this->mState  = state;
     this->mUnk_2C = data_ov000_020aecf8;
     this->mUnk_44 = 0x9C;
-    CALL_PTMF(PTMF<ActorHeart>, data_ov031_02113da4[this->mState]);
+    CALL_PTMF(data_ov031_02113da4[this->mState]);
 }
 
 void ActorHeart::func_ov031_020ef208() {
     bool var2 = true;
     bool var1 = true;
-    if (this->mState != ActorHeartState_3 && this->mState != ActorHeartState_4) {
+    if (this->mState != ActorHeartState_GrabbedByBoomerang && this->mState != ActorHeartState_Sliding) {
         var1 = false;
     }
     if (!var1) {
-        if (this->mState != ActorHeartState_5) {
+        if (this->mState != ActorHeartState_GrabbedByWhip) {
             var2 = false;
         }
     }
@@ -233,30 +204,29 @@ void ActorHeart::func_ov031_020ef208() {
         SET_FLAG(this->mFlags, ActorFlag_Visible);
         return;
     }
-    if ((u8) this->mUnk_BE == 0) {
-        if (!this->IsTimerOut()) {
+    if (!this->mUnk_BE) {
+        if (!this->mTimer.HasExpired()) {
             return;
         }
-        this->mUnk_BE = 0x01;
-        this->mUnk_52 = 0x3C;
-        this->mUnk_50 = 0x00;
+        this->mUnk_BE = true;
+        this->mTimer.Set(0, 60);
         return;
     }
 
-    if ((this->mUnk_50 % 8) < 4) {
+    if ((this->mTimer.value % 8) < 4) {
         UNSET_FLAG(this->mFlags, ActorFlag_Visible);
     } else {
         SET_FLAG(this->mFlags, ActorFlag_Visible);
     }
 
-    if (!this->IsTimerOut()) {
+    if (!this->mTimer.HasExpired()) {
         return;
     }
     this->func_ov000_020984d0();
 }
 
 void ActorHeart::func_ov031_020ef2ec() {
-    this->mVel.y = FLOAT_TO_FX32(0.25);
+    this->mVel.y = FX_F32_TO_FX32(0.25);
 }
 
 void ActorHeart::func_ov031_020ef2f8() {
@@ -264,7 +234,7 @@ void ActorHeart::func_ov031_020ef2f8() {
     if (this->mVel.y > 0) {
         return;
     }
-    this->SetState(ActorHeartState_1);
+    this->SetState(ActorHeartState_FallingDown);
 }
 
 void ActorHeart::func_ov031_020ef320() {
@@ -277,16 +247,15 @@ void ActorHeart::func_ov031_020ef334() {
     if ((this->mUnk_46 & 0x3) == 0) {
         return;
     }
-    this->SetState(ActorHeartState_2);
+    this->SetState(ActorHeartState_LyingOnGround);
 }
 
 void ActorHeart::func_ov031_020ef35c() {
-    this->mVel.x = FLOAT_TO_FX32(0.0);
-    this->mVel.y = FLOAT_TO_FX32(0.0);
-    this->mVel.z = FLOAT_TO_FX32(0.0);
-    if ((u8) this->mUnk_BE == 0 && (this->mUnk_52 - this->mUnk_50) > 0xB4) {
-        this->mUnk_52 = 0xB4;
-        this->mUnk_50 = 0x00;
+    this->mVel.x = FX_F32_TO_FX32(0.0);
+    this->mVel.y = FX_F32_TO_FX32(0.0);
+    this->mVel.z = FX_F32_TO_FX32(0.0);
+    if (!this->mUnk_BE && this->mTimer.GetRemainingTime() > 180) {
+        this->mTimer.Set(0, 180);
     }
     this->mUnk_44 = 0x9F;
 }
@@ -299,7 +268,7 @@ void ActorHeart::func_ov031_020ef3a0() {
 }
 
 void ActorHeart::func_ov031_020ef3b8() {
-    func_ov017_020bf99c();
+    Actor::func_ov017_020bf99c();
     this->mUnk_98.func_ov000_02097bec();
 }
 
@@ -308,37 +277,37 @@ void ActorHeart::func_ov031_020ef3d0() {
     if (!GET_FLAG(this->mFlags, ActorFlag_5)) {
         return;
     }
-    this->mVel.x = FLOAT_TO_FX32(0.0);
-    this->mVel.y = FLOAT_TO_FX32(0.0);
-    this->mVel.z = FLOAT_TO_FX32(0.0);
+    this->mVel.x = FX_F32_TO_FX32(0.0);
+    this->mVel.y = FX_F32_TO_FX32(0.0);
+    this->mVel.z = FX_F32_TO_FX32(0.0);
 
     this->mUnk_98.mUnk_04 |= 0x1000;
-    this->SetState(ActorHeartState_1);
+    this->SetState(ActorHeartState_FallingDown);
 }
 
 void ActorHeart::func_ov031_020ef430() {
-    this->mVel.x = FLOAT_TO_FX32(0.0);
-    this->mVel.y = FLOAT_TO_FX32(0.0);
-    this->mVel.z = FLOAT_TO_FX32(0.0);
+    this->mVel.x = FX_F32_TO_FX32(0.0);
+    this->mVel.y = FX_F32_TO_FX32(0.0);
+    this->mVel.z = FX_F32_TO_FX32(0.0);
 }
 
 void ActorHeart::func_ov031_020ef444() {}
 
 void ActorHeart::func_ov031_020ef448() {
-    this->mVel.x = FLOAT_TO_FX32(0.0);
-    this->mVel.z = FLOAT_TO_FX32(0.0);
+    this->mVel.x = FX_F32_TO_FX32(0.0);
+    this->mVel.z = FX_F32_TO_FX32(0.0);
 }
 
 typedef struct {
-    STRUCT_PAD(0x00, 0xE8);
+    PAD(0x00, 0xE8);
     VecFx32 mUnk_E8;
 } UnkActor_02ef458;
 
 void ActorHeart::func_ov031_020ef458() {
     // which actor is this ?
-    UnkActor_02ef458 *actor = (UnkActor_02ef458 *) gpActorManager->func_01fff3b4(this->mUnk_C4);
+    UnkActor_02ef458* actor = (UnkActor_02ef458*) gpActorManager->func_01fff3b4(this->mUnk_C4);
     if (actor == nullptr) {
-        this->SetState(ActorHeartState_1);
+        this->SetState(ActorHeartState_FallingDown);
         return;
     }
     VecFx32_Copy(&actor->mUnk_E8, &this->mPos);
@@ -346,32 +315,35 @@ void ActorHeart::func_ov031_020ef458() {
 
 void ActorHeart::func_ov031_020ef4a8() {
     if (this->mUnk_5C.mUnk_24 >= 0) {
-        this->SetState(ActorHeartState_2);
+        this->SetState(ActorHeartState_LyingOnGround);
         return;
     }
 
     switch (this->mUnk_5C.mUnk_2C) {
         case 0:
-            this->mUnk_52 = 0xB4;
-            this->mUnk_50 = 0x00;
-            this->SetState(ActorHeartState_2);
+            this->mTimer.Set(0, 180);
+            this->SetState(ActorHeartState_LyingOnGround);
             break;
 
         case 1:
-            this->mUnk_52 = 0x1E0;
-            this->mUnk_50 = 0x00;
-            this->SetState(ActorHeartState_0);
+            this->mTimer.Set(0, 480);
+            this->SetState(ActorHeartState_InitFallDown);
             return;
 
         default:
-            this->mUnk_52 = 0x1E0;
-            this->mUnk_50 = 0x00;
-            this->SetState(ActorHeartState_0);
+            this->mTimer.Set(0, 480);
+            this->SetState(ActorHeartState_InitFallDown);
             break;
     }
 }
 
 void ActorHeart::func_ov031_020ef528() {
+#if IS_JP || IS_EUR1
+    if (data_027e0ce0->func_ov000_0208bee8()) {
+        return;
+    }
+#endif
+
     data_027e0ce0->func_ov000_0208bc9c(4, 1);
     data_027e09a8->func_ov000_02071b30(0x76, &this->mPos, 0);
     this->func_ov000_020984d0();
@@ -382,11 +354,11 @@ void ActorHeart::func_ov031_020ef570() {
 
     this->mUnk_B8 += 0x666;
 
-    this->mVel.x = MUL_FX32(SIN((u16) this->mUnk_B8), 0x40);
-    this->mVel.z = FLOAT_TO_FX32(0.0);
+    this->mVel.x = FX_MUL(SIN(this->mUnk_B8), 0x40);
+    this->mVel.z = FX_F32_TO_FX32(0.0);
 
-    if (this->mVel.y <= FLOAT_TO_FX32(-0.005) - 1) {
-        this->mVel.y = FLOAT_TO_FX32(-0.005) - 1;
+    if (this->mVel.y <= FX_F32_TO_FX32(-0.005) - 1) {
+        this->mVel.y = FX_F32_TO_FX32(-0.005) - 1;
     }
 }
 
@@ -400,13 +372,13 @@ void ActorHeart::vfunc_2C(unk32 param1) {
     }
 
     iStack_20 = this->mPos;
-    iStack_20.y += FLOAT_TO_FX32(0.03113);
+    iStack_20.y += FX_F32_TO_FX32(0.03113);
     this->func_ov017_020bf5c4(&iStack_20, 0x400, 0x400, 0x1F, 0);
 
     func_ov000_0205c1f0(&auStack_30, 0x10);
 
     iStack_2c = this->mPos;
-    iStack_2c.y += FLOAT_TO_FX32(0.33);
+    iStack_2c.y += FX_F32_TO_FX32(0.33);
     func_ov000_0205c204(&auStack_30, &iStack_2c, 0xCCD, 0xCCD, 0x1F);
 }
 
@@ -430,33 +402,33 @@ void ActorHeart::func_ov031_020ef698() {
     }
 }
 
-ActorHeart_C4::ActorHeart_C4(Actor *param1) :
-    Actor_C4(param1) {
+ActorHeart_C4::ActorHeart_C4(Actor* param1) :
+    Actor_C4(&param1->mRef, false) {
     this->mUnk_20 = param1;
     this->mUnk_04 = 1;
 }
 
-bool ActorHeart_C4::vfunc_00(ActorRef ref, unk32 param3) {
+bool ActorHeart_C4::vfunc_00(RefStruct ref, bool param3) {
     if (param3 != 0) {
-        ActorHeart *pHeart = this->GetActorPtr<ActorHeart>();
+        ActorHeart* pHeart = this->GetActorPtr<ActorHeart>();
         pHeart->mUnk_C4    = ref;
-        pHeart->SetState(ActorHeartState_4);
+        pHeart->SetState(ActorHeartState_Sliding);
     }
 
     return this->Actor_C4::vfunc_00(ref, param3);
 }
 
 bool ActorHeart_C4::vfunc_04() {
-    this->GetActorPtr<ActorHeart>()->SetState(ActorHeartState_5);
+    this->GetActorPtr<ActorHeart>()->SetState(ActorHeartState_GrabbedByWhip);
     return this->Actor_C4::vfunc_04();
 }
 
-void ActorHeart_C4::vfunc_0C(unk32 param1) {
-    this->GetActorPtr<ActorHeart>()->SetState(ActorHeartState_1);
-    this->Actor_C4::vfunc_0C(param1);
+bool ActorHeart_C4::vfunc_0C(VecFx32* param1) {
+    this->GetActorPtr<ActorHeart>()->SetState(ActorHeartState_FallingDown);
+    return this->Actor_C4::vfunc_0C(param1);
 }
 
-void ActorHeart_C4::vfunc_08() {
+bool ActorHeart_C4::vfunc_08() {
     this->GetActorPtr<ActorHeart>()->func_ov031_020ef528();
-    this->Actor_C4::vfunc_08();
+    return this->Actor_C4::vfunc_08();
 }

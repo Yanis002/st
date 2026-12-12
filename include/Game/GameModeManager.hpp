@@ -16,9 +16,21 @@ class GameModeManagerBase_104;
 class GameModeManagerBase_104_0C;
 class UnkStruct_0204a110_Sub2;
 
+struct InputInformations {
+    /* 00 */ unk32* pNextBtnId;
+    /* 04 */ unk32* pBtnId;
+    /* 08 */ Input* pInput;
+    /* 0C */ TouchControl* pTouchControl;
+};
+
+struct UnkStruct6 {
+    unk8* unk_00;
+    unk32 nextBtnId;
+};
+
 class GameModeManagerBase_004_00 {
 public:
-    /* 00 */ STRUCT_PAD(0x00, 0x38);
+    /* 00 */ PAD(0x00, 0x38);
     /* 38 */
 
     GameModeManagerBase_004_00(s16 param1);
@@ -27,7 +39,7 @@ public:
 
 class GameModeManagerBase_004 {
 public:
-    /* 00 */ GameModeManagerBase_004_00 *mUnk_00[60];
+    /* 00 */ GameModeManagerBase_004_00* mUnk_00[60];
     /* F0 */
 
     GameModeManagerBase_004();
@@ -49,7 +61,7 @@ public:
     bool func_0201c2b0(unk32 param1);
 
     // overlay 1
-    void func_ov001_020bd734(const s16 *param1);
+    void func_ov001_020bd734(const s16* param1);
     void func_ov001_020bd784();
 };
 
@@ -61,12 +73,13 @@ public:
 
     // data_ov000_020b1e48 vtable
     /* 00 */ virtual ~GameModeManagerBase_104_0C();
-    /* 08 */ virtual void vfunc_08(void *param1);
-    /* 0C */ virtual void vfunc_0C(void *param1);
+    /* 08 */ virtual void vfunc_08(const InputInformations* param1);
+    /* 0C */ virtual void vfunc_0C(const UnkStruct6* param1);
 };
 
 class AdventureModeManager_160_14;
 class AdventureModeManager_160_18;
+class AdventureModeManager_168_1C;
 class AdventureModeManager_1B8;
 
 class GameModeManagerBase_104 : public LinkList<GameModeManagerBase_104> {
@@ -74,8 +87,8 @@ public:
     /* 00 (vtable) */
     /* 04 (base) */
     /* 0C */ GameModeManagerBase_104_0C mUnk_0C;
-    /* 18 */ bool mUnk_18;
-    /* 19 */ bool mUnk_19;
+    /* 18 */ bool mUnk_18; // do a screen?
+    /* 19 */ bool mUnk_19; // do a screen?
     /* 1A */ bool mUnk_1A;
     /* 1C */
 
@@ -83,12 +96,13 @@ public:
 
     // data_ov000_020b1e60 vtable
     /* 00 */ virtual ~GameModeManagerBase_104();
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl);
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl);
     /* 0C */ virtual void vfunc_0C(unk32 param1);
-    /* 10 */ virtual void vfunc_10(unk8 *param1);
-    /* 14 */ virtual void vfunc_14(unk8 *param1);
+    /* 10 */ virtual void vfunc_10(unk8* param1);
+    /* 14 */ virtual void vfunc_14(unk8* param1);
     /* 18 */ virtual void vfunc_18(void);
 
+    // overlay 88
     void func_ov088_0217230c();
 };
 
@@ -102,7 +116,7 @@ public:
     /* 0F4 */ unk8 mUnk_0F7;
     /* 0F8 */ unk32 mUnk_0F8;
     /* 0FC */ unk32 mUnk_0FC;
-    /* 100 */ UnkStruct_0204a110_Sub2 *mUnk_100;
+    /* 100 */ UnkStruct_0204a110_Sub2* mUnk_100;
     /* 104 */ GameModeManagerBase_104 mUnk_104;
     /* 120 */ Input mButtons;
     /* 126 */ TouchControl mTouchControl;
@@ -118,28 +132,28 @@ public:
         return this->mUnk_150;
     }
 
-    GameModeManagerBase(UnkStruct_0204a110_Sub2 *param1);
+    GameModeManagerBase(UnkStruct_0204a110_Sub2* param1);
     void func_02018550(void);
     void func_02018554(void);
     void func_02018634(u16 speed);
-    void *func_020186f8(unk32 param1);
+    void* func_020186f8(unk32 param1);
     void func_02018704(void);
     void func_02018714(unk32 param1, unk32 param2, unk32 param3, unk32 param4, unk32 param5);
     void func_0201873c(void);
     void func_0201874c(void);
     void func_0201875c(void);
-    void func_02018830(unk8 *param1);
+    void func_02018830(unk8* param1);
     void func_02018908();
-    void func_02018984(unk8 *param1);
-    void func_02018a14(unk8 *param1);
+    void func_02018984(unk8* param1);
+    void func_02018a14(unk8* param1);
     void func_02018a8c(void);
     void func_02018a9c(unk32 param1, unk32 param2);
     void func_02018aac(unk32 param1, bool param2);
     void func_02018ac4(unk16 param1);
     bool func_02018ad4(void);
-    bool func_02018af0(GameModeManagerBase_104 *param1);
-    bool func_02018b54(GameModeManagerBase_104 *param1);
-    bool func_02018b90(GameModeManagerBase_104 *param1, unk8 *param2);
+    bool func_02018af0(GameModeManagerBase_104* param1);
+    bool func_02018b54(GameModeManagerBase_104* param1);
+    bool func_02018b90(GameModeManagerBase_104* param1, unk8* param2);
     void func_02018bc4(unk32 param1);
 
     // data_02044064 vtable
@@ -152,12 +166,12 @@ public:
     /* 1C */ virtual void vfunc_1C();
     /* 20 */ virtual void vfunc_20();
     /* 24 */ virtual void vfunc_24();
-    /* 28 */ virtual void vfunc_28(unk8 *param1);
-    /* 2C */ virtual void DrawUI(unk8 *param1);
+    /* 28 */ virtual void vfunc_28(unk8* param1);
+    /* 2C */ virtual void DrawUI(unk8* param1);
     /* 30 */ virtual void vfunc_30(unk32 param1);
     /* 34 */ virtual void vfunc_34(unk32 param1, unk32 param2);
 
-    static GameModeManagerBase *Create(UnkStruct_0204a110_Sub2 *param1);
+    static GameModeManagerBase* Create(UnkStruct_0204a110_Sub2* param1);
 };
 
 class TitleScreenManager_Base : public GameModeManagerBase {
@@ -179,10 +193,10 @@ public:
     void func_ov000_02060fc8(unk32 param1, unk32 param2, unk32 param3, unk32 param4);
 };
 
-extern TitleScreenManager_Base *gpCurrentGameModeMgr;
+extern TitleScreenManager_Base* gpCurrentGameModeMgr;
 
 class AdventureModeManager;
 
-static inline AdventureModeManager *GetAdventureModeManager() {
-    return (AdventureModeManager *) gpCurrentGameModeMgr;
+static inline AdventureModeManager* GetAdventureModeManager() {
+    return (AdventureModeManager*) gpCurrentGameModeMgr;
 }

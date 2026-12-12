@@ -54,7 +54,7 @@ from:0x0215a218 kind:arm_call to:0x01fff350 module:itcm
 from:0x0215a240 kind:arm_call to:0x0215f4fc module:overlay(68)
 from:0x0215a24c kind:arm_call to:0x0215fcc8 module:overlay(68)
 from:0x0215a258 kind:load to:0x027e0ce4 module:dtcm
-from:0x0215a260 kind:load to:0x020b4800 module:overlay(0)
+from:0x0215a260 kind:load to:0x020b47f8 add:0x8 module:overlay(0)
 from:0x0215a264 kind:load to:0x027e0d6c module:dtcm
 from:0x0215a268 kind:load to:0x02166054 module:overlay(68)
 from:0x0215a290 kind:arm_call to:0x01fff3b4 module:itcm
@@ -114,7 +114,7 @@ from:0x0215aa7c kind:arm_call to:0x01ffb6e4 module:itcm
 from:0x0215aa84 kind:load to:0x021646bc module:overlay(68)
 from:0x0215aa94 kind:arm_call to:0x021601dc module:overlay(68)
 from:0x0215aab4 kind:load to:0x02166054 module:overlay(68)
-from:0x0215aae8 kind:load to:0x020c127c module:overlays(2,4,17)
+from:0x0215aae8 kind:load to:0x020c127c module:overlay(17)
 from:0x0215aaf4 kind:arm_call to:0x020c1300 module:overlay(17)
 from:0x0215ab10 kind:arm_call to:0x0215a9d4 module:overlay(68)
 from:0x0215ab18 kind:arm_call to:0x0215aed8 module:overlay(68)
@@ -640,7 +640,7 @@ from:0x0215f618 kind:load to:0x027e09b8 module:dtcm
 from:0x0215f64c kind:arm_call to:0x01fff350 module:itcm
 from:0x0215f670 kind:arm_call to:0x02099dd4 module:overlay(0)
 from:0x0215f67c kind:load to:0x027e0ce4 module:dtcm
-from:0x0215f680 kind:load to:0x020b4800 module:overlay(0)
+from:0x0215f680 kind:load to:0x020b47f8 add:0x8 module:overlay(0)
 from:0x0215f6b4 kind:arm_call to:0x020d5e50 module:overlay(24)
 from:0x0215f6e0 kind:load to:0x027e0cfc module:dtcm
 from:0x0215f708 kind:load to:0x01ffc6d4 module:itcm
@@ -834,7 +834,7 @@ from:0x02160c18 kind:load to:0x02165320 add:0x8 module:overlay(68)
 from:0x02160c1c kind:load to:0x021663ac module:overlay(68)
 from:0x02160c20 kind:load to:0x0216529c module:overlay(68)
 from:0x02160c24 kind:load to:0x021647ec module:overlay(68)
-from:0x02160c28 kind:load to:0x020b3fc0 module:overlay(0) add:0x8
+from:0x02160c28 kind:load to:0x020b3fc0 add:0x8 module:overlay(0)
 from:0x02160c34 kind:arm_call_thumb to:0x02059154 module:overlay(0)
 from:0x02160c5c kind:arm_call to:0x020591b8 module:overlay(0)
 from:0x02160c6c kind:arm_call to:0x0209bf84 module:overlay(0)

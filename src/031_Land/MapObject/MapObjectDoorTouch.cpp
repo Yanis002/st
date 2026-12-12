@@ -1,13 +1,12 @@
 #include "MapObject/MapObjectDoorTouch.hpp"
 #include "System/SysNew.hpp"
-#include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a8.hpp"
 
 extern u32 data_ov031_02110c3c[];
 
 DECL_PROFILE(MapObjectProfileDoorTouch);
 
-MapObject *MapObjectProfileDoorTouch::Create() {
+MapObject* MapObjectProfileDoorTouch::Create() {
     return new(HeapIndex_ITCM) MapObjectDoorTouch();
 }
 
@@ -21,14 +20,14 @@ MapObjectDoorTouch::MapObjectDoorTouch() {
     this->mUnk_18[0] = 0x0F;
 }
 
-bool MapObjectDoorTouch::vfunc_00(void) {
-    this->MapObjectDoorClick::vfunc_00();
+bool MapObjectDoorTouch::Init(void) {
+    this->MapObjectDoorClick::Init();
     this->mUnk_88 = true;
     return true;
 }
 
 void MapObjectDoorTouch::vfunc2_10(void) {
-    MapObjectProfileDoorTouch *p = GET_PROFILE(MapObjectProfileDoorTouch);
+    MapObjectProfileDoorTouch* p = GET_PROFILE(MapObjectProfileDoorTouch);
     unk32 index                  = this->mUnk_20.mParams[0];
     this->mUnk_94.vfunc_08(GetModelFromProfile2<MapObjectProfileDoorTouch>(index, data_ov031_02110c3c[index]));
 }
@@ -38,7 +37,7 @@ void MapObjectDoorTouch::vfunc_40(void) {
 }
 
 void MapObjectDoorTouch::vfunc_44(void) {
-    unk32 local_c = *(u32 *) &this->mUnk_38;
+    RefStruct local_c = this->mRef;
     data_027e09a8->func_ov000_02071d34(&local_c, 0x147, &this->mPos, 0);
 }
 
@@ -49,7 +48,3 @@ void MapObjectDoorTouch::vfunc_4C(void) {}
 void MapObjectDoorTouch::vfunc2_18(void) {
     data_027e09a8->func_ov000_02071b30(0x146, &this->mPos, 0);
 }
-
-MapObjectDoorTouch::~MapObjectDoorTouch() {}
-
-MapObjectProfileDoorTouch::~MapObjectProfileDoorTouch() {}

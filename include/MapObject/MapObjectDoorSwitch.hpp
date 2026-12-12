@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Actor/ActorUnkSCCN.hpp"
 #include "MapObject/MapObject.hpp"
 #include "MapObject/MapObjectDoorBase.hpp"
 #include "MapObject/MapObjectProfile.hpp"
@@ -22,9 +23,9 @@ class MapObjectDoorSwitch : public MapObjectDoorBase {
 public:
     /* 000 (base) */
     /* 094 */ ModelRender mUnk_094;
-    /* 0F4 */ MapObject_10 mUnk_0F4;
+    /* 0F4 */ MapObject_10_SCCN mUnk_0F4;
 #if IS_JP
-    /* 118 */ MapObject_10 mUnk_118;
+    /* 118 */ MapObject_10_SCCN mUnk_118;
     /* 13C */ fx32 mUnkPos;
     /* 140 */ bool mUnk_140;
     /* 141 */ bool mUnk_141;
@@ -39,11 +40,10 @@ public:
     MapObjectDoorSwitch();
 
     // data_ov031_0211527c (MapObject)
-    /* 00 */ virtual bool vfunc_00() override;
+    /* 00 */ virtual bool Init() override;
     /* 08 */ virtual void vfunc_08() override;
-    /* 14 */ virtual void vfunc_14() override;
-    /* 18 */ virtual void vfunc_18(s8 *param1, s8 param2) override;
-    /* 30 */ virtual ~MapObjectDoorSwitch() override;
+    /* 14 */ virtual void vfunc_14(unk32 param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
     /* 40 */ virtual void vfunc_40() override;
     /* 44 */ virtual void vfunc_44() override;
     /* 48 */ virtual void vfunc_48() override;
@@ -56,7 +56,7 @@ public:
     /* 74 */ virtual void vfunc_74() override;
 
     // (MapObject_UnkStruct1_Derived1)
-    /* 10 */ virtual G3d_Model *GetModel();
+    /* 10 */ virtual G3d_Model* GetModel();
 };
 
 class MapObjectProfileDoorSwitch : public MapObjectProfile_Derived2 {
@@ -64,9 +64,8 @@ public:
     /* 00 (base) */
 
     MapObjectProfileDoorSwitch();
-    ~MapObjectProfileDoorSwitch();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileDoorSwitch *GetProfile();
+    static MapObjectProfileDoorSwitch* GetProfile();
 };

@@ -10,25 +10,25 @@
 
 class ActorUnkKEYN_C4 : public Actor_C4 {
 public:
-    ActorUnkKEYN_C4(Actor *param1);
+    ActorUnkKEYN_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkKEYN : public Actor {
 public:
     /* 00 (base) */
-    /* 94 */ STRUCT_PAD(0x94, 0xA0);
+    /* 94 */ PAD(0x94, 0xA0);
     /* A0 */ ItemId mItemId;
 
     ActorUnkKEYN();
 
     /* 4C */ virtual ~ActorUnkKEYN() override;
 
-    void func_ov070_0214143c(void);
+    static void func_ov070_0214143c(RefStruct* param1, VecFx32* param2, RefStruct param3, s16 param4, u8 param5, u16 param6);
     void func_ov070_02141618(void);
     void func_ov070_0214162c(void);
     void func_ov070_02141750(void);
@@ -72,7 +72,7 @@ public:
     ActorProfileUnkKEYN();
     ~ActorProfileUnkKEYN();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkKEYN *GetProfile();
+    static ActorProfileUnkKEYN* GetProfile();
 };

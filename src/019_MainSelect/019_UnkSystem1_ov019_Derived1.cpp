@@ -26,17 +26,17 @@ unk32 UnkSystem1_ov019_Derived1::vfunc_1C(u32 param1, unk32 param2, unk32 param3
                 case 0x1E:
                     switch (param1) {
                         case 0:
-                            gSaveManager.func_ov019_020d08fc(2, SaveFile::func_ov019_020d0d50);
+                            gSaveManager.func_ov019_020d08fc(2, &SaveFile::func_ov019_020d0d50);
                             gSaveManager.mUnk_20A = 0;
                             break;
                         case 1:
-                            gSaveManager.func_ov019_020d08fc(2, SaveFile::func_ov019_020d0ea8);
+                            gSaveManager.func_ov019_020d08fc(2, &SaveFile::func_ov019_020d0ea8);
                             break;
                         case 2:
-                            gSaveManager.func_ov019_020d08fc(2, SaveFile::func_ov019_020d1108);
+                            gSaveManager.func_ov019_020d08fc(2, &SaveFile::func_ov019_020d1108);
                             break;
                         case 3:
-                            gSaveManager.func_ov019_020d08fc(2, SaveFile::func_ov019_020d127c);
+                            gSaveManager.func_ov019_020d08fc(2, &SaveFile::func_ov019_020d127c);
                             break;
                         default:
                             break;
@@ -114,8 +114,8 @@ unk32 UnkSystem1_ov019_Derived1::func_ov019_020c5540(bool param1, unk16 param2) 
         if (param1 != 1 || this->mUnk_18 != 0) {
             this->mUnk_18                             = param2;
             unk32 sVar1                               = this->mUnk_18 + 1;
-            UnkStruct_ov000_020b504c_0C_Base *pTest   = data_ov000_020b504c.func_ov000_02067bc4(0);
-            pTest->mUnk_08->mUnk_020.mCellAnim.unk_34 = (void *) sVar1; //! TODO: real?
+            UnkStruct_ov000_020b504c_0C_Base* pTest   = data_ov000_020b504c.func_ov000_02067bc4(0);
+            pTest->mUnk_08->mUnk_020.mCellAnim.unk_34 = (void*) sVar1; //! TODO: real?
         }
 
         return 1;

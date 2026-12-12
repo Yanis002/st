@@ -1,4 +1,6 @@
 #include "Actor/ActorUnkTUTO.hpp"
+#include "CommonFuncs.hpp"
+#include "Course/CourseManager.hpp"
 #include "Game/GameModeAdventure.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "System/OverlayManager.hpp"
@@ -12,7 +14,6 @@
 #include "Unknown/UnkStruct_027e09a0.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0cf8.hpp"
 #include "Unknown/UnkStruct_027e0d34.hpp"
@@ -27,18 +28,10 @@
 #include "Unknown/UnkStruct_ov031_02118fa4.hpp"
 #include "versions.h"
 
-#include <nitro/dc.h>
 #include <nitro/g2.h>
+#include <nitro/os.h>
 
-extern "C" {
-void func_02019b3c();
-void func_02019c4c();
-void func_02019a74();
-void func_0200a7b0(unk32 param1, void *param2, void *param3, void *param4, unk32 param5, unk32 param6, unk32 param7,
-                   unk32 param8);
-}
-
-extern void *data_ov000_020b64f8;
+extern void* data_ov000_020b64f8;
 
 AdventureModeManager::~AdventureModeManager() {
     delete this->mUnk_1B8;
@@ -74,8 +67,10 @@ void AdventureModeManager::func_ov024_020c52f4() {
 
 void AdventureModeManager::func_ov024_020c530c() {
     GXS_SetGraphicsMode(5);
-    G2S_SetBG2Control(1, 0, 13, 2, 0);
-    G2S_SetBG3Control(1, 0, 14, 5, 0);
+    G2S_SetBG2Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800, GX_BG_CHARBASE_0x08000,
+                      GX_BG_AREAOVER_XLU);
+    G2S_SetBG3Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000, GX_BG_CHARBASE_0x14000,
+                      GX_BG_AREAOVER_XLU);
     this->func_ov024_020c6db8(0x1C);
 }
 
@@ -86,10 +81,12 @@ void AdventureModeManager::func_ov024_020c5364() {
 
 void AdventureModeManager::func_ov024_020c537c() {
     GXS_SetGraphicsMode(3);
-    G2S_SetBG0Control(0, 0, 24, 0, 0);
+    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xc000, GX_BG_CHARBASE_0x00000, 0);
     this->func_ov024_020c6d2c(1);
-    G2S_SetBG2Control(0, 0, 26, 3, 0);
-    G2S_SetBG3Control(1, 0, 27, 5, 0);
+    G2S_SetBG2Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xd000, GX_BG_CHARBASE_0x0c000,
+                      GX_BG_AREAOVER_XLU);
+    G2S_SetBG3Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xd800, GX_BG_CHARBASE_0x14000,
+                      GX_BG_AREAOVER_XLU);
     this->func_ov024_020c6db8(0x1F);
 }
 
@@ -180,15 +177,15 @@ void AdventureModeManager::vfunc_24() {
         }
 
         InputInformations sp24;
-        sp24.unk_00 = &this->mNextButtonID;
-        sp24.unk_04 = &this->mButtonID;
-        sp24.unk_08 = &this->mButtons;
-        sp24.unk_0C = &this->mTouchControl;
+        sp24.pNextBtnId    = &this->mNextButtonID;
+        sp24.pBtnId        = &this->mButtonID;
+        sp24.pInput        = &this->mButtons;
+        sp24.pTouchControl = &this->mTouchControl;
 
         for (GameModeManagerBase_104::Iterator it1 = GetBeginIter(this->mUnk_15C->mUnk_04);
              it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1++) {
             //! TODO: regalloc issues when using the iterator
-            for (GameModeManagerBase_104_0C *it2 = GetBeginIter(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
+            for (GameModeManagerBase_104_0C* it2 = GetBeginIter(it1->mUnk_0C); it2 != GetEndIter(it1->mUnk_0C);
                  GetNextIter(it2)) {
                 it2->vfunc_08(&sp24);
             }
@@ -276,7 +273,7 @@ void AdventureModeManager::vfunc_24() {
     data_027e0998->func_ov000_02061764();
 
     if (data_ov000_020b4f70 != NULL && data_027e09b8 != NULL) {
-        if (data_027e09b8->func_01ffd420() == 0) {
+        if (!data_027e09b8->func_01ffd420()) {
             data_ov000_020b4f70->func_ov000_02066370();
         }
     }
@@ -321,7 +318,7 @@ void AdventureModeManager::vfunc_24() {
             if (CHECK_BUTTON_COMBO(press, PAD_KEY_DOWN) || CHECK_BUTTON_COMBO(press, PAD_BUTTON_B)) {
                 if (this->func_ov024_020c5f70() != 0) {
                     switch (data_0204a088->mUnk_00) {
-                        case 1:
+                        case 1: {
                             stack_ov000_02073578 spC;
                             spC.unk_08 = 0x02;
                             spC.unk_00 = 0x0B;
@@ -329,7 +326,8 @@ void AdventureModeManager::vfunc_24() {
 
                             data_ov000_020b5214.func_ov000_0206db44(0x37);
                             break;
-#if !IS_JP
+                        }
+#if IS_EUR || IS_USA
                         case 7:
                             if (data_ov031_02118fa4 == 0) {
                                 return;
@@ -364,12 +362,13 @@ void AdventureModeManager::vfunc_24() {
             if (CHECK_BUTTON_COMBO(this->mButtons.press, PAD_BUTTON_SELECT)) {
                 if (this->func_ov024_020c60f4()) {
                     switch (data_0204a088->mUnk_00) {
-                        case 1:
+                        case 1: {
                             stack_ov000_02073578 stack;
                             stack.unk_08 = 0x05;
                             data_027e09b8->func_ov000_02073578(&stack, 1);
                             data_ov000_020b5214.func_ov000_0206db44(0x37);
                             break;
+                        }
                         case 6:
                             data_0204a088->func_ov000_020611fc(5);
                             data_ov000_020b5214.func_ov000_0206db44(0x37);
@@ -432,7 +431,7 @@ void AdventureModeManager::func_ov024_020c5cec() {
     }
 
     if (this->mUnk_160 != NULL && this->mUnk_160->mUnk_18 != NULL) {
-        AdventureModeManager_160_18 *ptr = this->mUnk_160->mUnk_18;
+        AdventureModeManager_160_18* ptr = this->mUnk_160->mUnk_18;
         this->mUnk_104.Append(this->mUnk_160->mUnk_18);
         ptr->vfunc_18();
     }
@@ -445,8 +444,8 @@ bool AdventureModeManager::func_ov024_020c5dac() {
         if (!data_027e09b8->func_ov000_020732dc(0) && !data_027e09b8->func_ov000_020732dc(1) &&
             !data_027e09b8->func_ov000_020732dc(3) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
-                (unk_00 != 1 || this->func_ov024_020c69d0() != 0) &&
-                (data_027e09a4->IsTrain() || this->mUnk_168->func_ov031_0210dfd8() == 0) &&
+                (unk_00 != 1 || this->func_ov024_020c69d0()) &&
+                (data_027e09a4->IsTrain() || !this->mUnk_168->func_ov031_0210dfd8()) &&
                 (!data_027e09a4->IsTrain() || data_ov026_02138d10->func_ov026_020e18fc() != 0)) {
                 return true;
             }
@@ -457,7 +456,7 @@ bool AdventureModeManager::func_ov024_020c5dac() {
 }
 
 bool AdventureModeManager::func_ov024_020c5ecc() {
-    if (data_ov026_02138d10->func_ov026_020e13f4() != 0 && data_027e09b8->func_01ffd420() == 0 &&
+    if (data_ov026_02138d10->func_ov026_020e13f4() != 0 && !data_027e09b8->func_01ffd420() &&
         func_ov024_020d5304(data_027e09a4->mUnk_00.sceneIndex) &&
         (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) && this->func_ov024_020c6a20() != 0 &&
         data_ov026_0213f590.func_ov026_020f7cc0() == 0) {
@@ -481,9 +480,9 @@ bool AdventureModeManager::func_ov024_020c5f70() {
         if (this->func_ov024_020c6af4(4) && data_0204a110.mUnk_008 != 1 && !data_027e09b8->func_ov000_020732dc(0) &&
             !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(4)) {
             if (data_0204e5f8.mUnk_00.GetNextTarget() == GetLinkListOrigin(data_0204e5f8.mUnk_00) &&
-                (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0() != 0) &&
+                (unk_00 == 1 || unk_00 - 6 <= 1) && (unk_00 != 1 || this->func_ov024_020c69d0()) &&
                 (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) &&
-                (data_027e09a4->IsTrain() || this->mUnk_168->func_ov031_0210dfd8() == 0) && !data_027e09a4->IsDarkRealm()) {
+                (data_027e09a4->IsTrain() || !this->mUnk_168->func_ov031_0210dfd8()) && !data_027e09a4->IsDarkRealm()) {
                 return true;
             }
         }
@@ -506,7 +505,7 @@ bool AdventureModeManager::func_ov024_020c60f4() {
     if (var_r4 && this->func_ov024_020c6af4(4) && !data_027e09b8->func_ov000_020732dc(0) &&
         !data_027e09b8->func_ov000_020732dc(1) && !data_027e09b8->func_ov000_020732dc(2) &&
         !data_027e09b8->func_ov000_020732dc(4) && (unk_00 == 1 || unk_00 == 6) &&
-        (unk_00 != 1 || this->func_ov024_020c69d0() != 0) && data_ov024_020d8660->mUnk_00 == NULL &&
+        (unk_00 != 1 || this->func_ov024_020c69d0()) && data_ov024_020d8660->mUnk_00 == NULL &&
         (data_ov024_020d8660 == NULL || data_ov024_020d8660->mUnk_00 == NULL) && !data_027e09a4->IsDarkRealm()) {
         return true;
     }
@@ -526,7 +525,7 @@ bool AdventureModeManager::func_ov024_020c623c() {
     return true;
 }
 
-void AdventureModeManager::vfunc_28(unk8 *param1) {
+void AdventureModeManager::vfunc_28(unk8* param1) {
     this->GameModeManagerBase::vfunc_28(param1);
     data_027e0998->func_ov000_02061768();
     this->func_02018a14(param1);
@@ -540,7 +539,7 @@ void AdventureModeManager::vfunc_28(unk8 *param1) {
     }
 }
 
-void AdventureModeManager::DrawUI(unk8 *param1) {
+void AdventureModeManager::DrawUI(unk8* param1) {
     s8 value = *param1;
 
     this->func_02018984(param1);
@@ -549,15 +548,15 @@ void AdventureModeManager::DrawUI(unk8 *param1) {
 
     if (this->mUnk_150 && value != -1) {
         if (this->mUnk_15C->mUnk_47) {
-            u32 savedUnk[2];
-            savedUnk[1] = this->mNextButtonID;
-            savedUnk[0] = (u32) param1;
+            UnkStruct6 savedUnk;
+            savedUnk.nextBtnId = this->mNextButtonID;
+            savedUnk.unk_00    = param1;
 
             for (GameModeManagerBase_104::Iterator it1 = GetBeginIterReverse(this->mUnk_15C->mUnk_04);
                  it1 != GetEndIter(this->mUnk_15C->mUnk_04); it1--) {
                 for (GameModeManagerBase_104_0C::Iterator it2 = GetBeginIterReverse(it1->mUnk_0C);
                      it2 != GetEndIter(it1->mUnk_0C); it2--) {
-                    it2->vfunc_0C(savedUnk);
+                    it2->vfunc_0C(&savedUnk);
                 }
             }
 
@@ -605,7 +604,7 @@ void AdventureModeManager::vfunc_38(u32 sceneIndex, u8 roomIndex, unk16 param3, 
     this->func_ov024_020c6514(sceneIndex, roomIndex, param3, param4);
 }
 
-void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 param2, unk16 param3, unk16 param4) {
+void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 roomIndex, unk16 param3, unk16 param4) {
     if (data_027e09a4->IsDarkRealm()) {
         UnkStruct2 auStack_34("Screen/Bg/Darea.bin", 1);
         auStack_34.func_020154ec("DAR");
@@ -616,10 +615,10 @@ void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 param2,
 
         data_027e0998->mUnk_44 = param4;
     } else {
-        this->func_ov000_02060fc8(sceneIndex, param2, param3, param4);
+        this->func_ov000_02060fc8(sceneIndex, roomIndex, param3, param4);
     }
 
-    s32 var_r1 = this->GetMapPaintIndex(sceneIndex, param2);
+    s32 var_r1 = this->GetMapPaintIndex(sceneIndex, roomIndex);
     bool var_r2;
     var_r2 = true;
     if (var_r1 != 0xFF) {
@@ -630,12 +629,12 @@ void AdventureModeManager::func_ov024_020c6514(SceneIndex sceneIndex, u8 param2,
     this->mUnk_1B8->func_ov024_020d13cc(var_r1);
     this->mUnk_1B8->func_ov024_020d06d0();
     this->mUnk_1CC.sceneIndex = sceneIndex;
-    this->mUnk_1CC.unk_04     = param2;
+    this->mUnk_1CC.roomIndex  = roomIndex;
     this->mUnk_1CC.unk_06     = param4;
 
     if (param3 != 0) {
         this->mUnk_1C4.sceneIndex = sceneIndex;
-        this->mUnk_1C4.unk_04     = param2;
+        this->mUnk_1C4.roomIndex  = roomIndex;
         this->mUnk_1C4.unk_06     = param4;
     }
 }
@@ -649,7 +648,7 @@ u8 AdventureModeManager::GetMapPaintIndex(SceneIndex sceneIndex, u8 param2) {
 }
 
 void AdventureModeManager::func_ov024_020c66c0() {
-    this->vfunc_38(this->mUnk_1C4.sceneIndex, this->mUnk_1C4.unk_04, 1, this->mUnk_1C4.unk_06);
+    this->vfunc_38(this->mUnk_1C4.sceneIndex, this->mUnk_1C4.roomIndex, 1, this->mUnk_1C4.unk_06);
 
     if (this->mUnk_1BC != NULL) {
         this->mUnk_1BC->func_ov024_020d06d0();
@@ -660,15 +659,15 @@ void AdventureModeManager::func_ov024_020c66c0() {
 }
 
 void AdventureModeManager::func_ov024_020c671c() {
-    this->func_ov024_020c6770(this->mUnk_1C4.sceneIndex, this->mUnk_1C4.unk_04, 1, this->mUnk_1C4.unk_06);
+    this->func_ov024_020c6770(this->mUnk_1C4.sceneIndex, this->mUnk_1C4.roomIndex, 1, this->mUnk_1C4.unk_06);
 
     if (data_027e09a4->IsTrain()) {
         data_027e0ce0->mUnk_38->mUnk_158->func_ov026_020dc2d0();
     }
 }
 
-void AdventureModeManager::func_ov024_020c6770(SceneIndex sceneIndex, u8 param2, unk16 param3, unk16 param4) {
-    this->func_ov024_020c6514(sceneIndex, param2, param3, param4);
+void AdventureModeManager::func_ov024_020c6770(SceneIndex sceneIndex, u8 roomIndex, unk16 param3, unk16 param4) {
+    this->func_ov024_020c6514(sceneIndex, roomIndex, param3, param4);
 
     if (data_027e09a4->IsTrain()) {
         data_027e0cf8->func_ov024_020c77b0(1);
@@ -680,14 +679,14 @@ void AdventureModeManager::func_ov024_020c6770(SceneIndex sceneIndex, u8 param2,
     data_027e0cf8->func_ov024_020c7780();
 
     if (this->mUnk_1AC->GetListLength() == 0) {
-        AdventureModeManager_1AC *ptr = this->mUnk_1AC;
+        AdventureModeManager_1AC* ptr = this->mUnk_1AC;
         this->mUnk_158->Append(ptr);
         ptr->vfunc_18();
     }
 }
 
 bool AdventureModeManager::func_ov024_020c681c() {
-    if (this->mUnk_1C4.sceneIndex == this->mUnk_1CC.sceneIndex && this->mUnk_1C4.unk_04 == this->mUnk_1CC.unk_04) {
+    if (this->mUnk_1C4.sceneIndex == this->mUnk_1CC.sceneIndex && this->mUnk_1C4.roomIndex == this->mUnk_1CC.roomIndex) {
         return true;
     }
 
@@ -711,7 +710,7 @@ void AdventureModeManager::func_ov024_020c6840(SceneIndex sceneIndex) {
     }
 }
 
-void AdventureModeManager::func_ov024_020c68d4(Vec2s *param1, unk32 param2) {
+void AdventureModeManager::func_ov024_020c68d4(Vec2s* param1, unk32 param2) {
     data_027e0cf8->func_ov024_020c77d0(param1, param2);
 }
 
@@ -732,7 +731,7 @@ bool AdventureModeManager::func_ov024_020c6940(unk32 param1, unk32 param2) {
     if (param1 != 0) {
         if (data_0204a088->mUnk_00 == 1) {
 
-#if IS_JP
+#if IS_JP || IS_EUR1
             if (data_027e09b8->mUnk_94 & 8) {
                 data_027e09b8->func_ov000_02074d78(3);
             }
@@ -755,12 +754,12 @@ void AdventureModeManager::func_ov024_020c699c() {
     }
 }
 
-unk32 AdventureModeManager::func_ov024_020c69d0() {
+bool AdventureModeManager::func_ov024_020c69d0() {
     if (data_027e09a4->IsTrain()) {
-        unk32 uVar2 = 0;
+        bool uVar2 = false;
 
         if (this->mUnk_16C != NULL && this->mUnk_16C->func_ov026_020d8e30() != 0) {
-            uVar2 = 1;
+            uVar2 = true;
         }
 
         return uVar2;
@@ -841,7 +840,7 @@ void AdventureModeManager::func_ov024_020c6b8c() {
     }
 
     if (gpUICounterManager != NULL) {
-        UICounterManager *ptr = gpUICounterManager;
+        UICounterManager* ptr = gpUICounterManager;
         this->mUnk_104.Append(ptr);
         ptr->vfunc_18();
 
@@ -854,7 +853,7 @@ void AdventureModeManager::func_ov024_020c6b8c() {
 
     if (!data_027e09a4->IsTrain()) {
         if (!this->mUnk_1B5 && this->mUnk_1B0 != NULL) {
-            AdventureModeManager_1B0 *ptr = this->mUnk_1B0;
+            AdventureModeManager_1B0* ptr = this->mUnk_1B0;
             this->mUnk_104.Append(ptr);
             ptr->vfunc_18();
 
@@ -889,7 +888,7 @@ bool AdventureModeManager::func_ov024_020c6ce4() {
     return false;
 }
 
-AdventureModeManager_194_0C *AdventureModeManager::func_ov024_020c6d04() {
+AdventureModeManager_194_0C* AdventureModeManager::func_ov024_020c6d04() {
     return this->mUnk_194->mUnk_0C;
 }
 
@@ -903,9 +902,9 @@ void AdventureModeManager::func_ov024_020c6d20(unk32 param1) {
 
 void AdventureModeManager::func_ov024_020c6d2c(unk32 param1) {
     if (param1) {
-        G2S_SetBG1Control(0, 0, 25, 1, 0);
+        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xc800, GX_BG_CHARBASE_0x04000, 0);
     } else {
-        G2S_SetBG1Control(0, 0, 12, 0, 0);
+        G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000, GX_BG_CHARBASE_0x00000, 0);
     }
 }
 
@@ -930,7 +929,7 @@ void AdventureModeManager::func_ov024_020c6db8(unk32 param1) {
 bool AdventureModeManager::func_ov024_020c6dec() {
     if (this->mUnk_1CC.sceneIndex == data_027e09a4->mUnk_00.sceneIndex) {
         if (this->mUnk_1CC.sceneIndex == data_027e09a4->mUnk_00.sceneIndex) {
-            if (this->mUnk_1CC.unk_04 == data_027e0cd8->func_ov000_02081d5c()) {
+            if (this->mUnk_1CC.roomIndex == gpCourseManager->func_ov000_02081d5c()) {
                 return true;
             }
         }
@@ -946,14 +945,14 @@ AdventureModeManager_1AC::AdventureModeManager_1AC() {
 
 AdventureModeManager_1AC::~AdventureModeManager_1AC() {}
 
-void AdventureModeManager_1AC::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
-    data_027e0cf8->func_ov017_020c390c();
+void AdventureModeManager_1AC::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
+    data_027e0cf8->func_ov017_020c390c(pButtons, pTouchControl);
 }
 
-void AdventureModeManager_1AC::vfunc_10(unk8 *param1) {
-    data_027e0cf8->func_ov017_020c397c();
+void AdventureModeManager_1AC::vfunc_10(unk8* param1) {
+    data_027e0cf8->func_ov017_020c397c(param1);
 }
 
-void AdventureModeManager_1AC::vfunc_14(unk8 *param1) {
-    data_027e0cf8->func_ov017_020c39d4();
+void AdventureModeManager_1AC::vfunc_14(unk8* param1) {
+    data_027e0cf8->func_ov017_020c39d4(param1);
 }

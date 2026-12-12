@@ -1,17 +1,11 @@
 #include "FileSelect/FileSelectMicTest.hpp"
+#include "CommonFuncs.hpp"
 #include "FileSelect/FileSelect.hpp"
 #include "FileSelect/FileSelectOptionsManager.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
 #include "Unknown/UnkStruct_0204af1c.hpp"
 #include "Unknown/UnkStruct_ov000_020b51b8.hpp"
 #include "Unknown/UnkStruct_ov000_020b5214.hpp"
-
-extern "C" {
-unk32 func_01ffb428(unk32, unk32);
-
-void func_ov000_02062e44(Vec2s *param1, void *param2);
-unk8 func_ov000_02070164(void *); //! TODO: turn to a class
-};
 
 class UnkStruct_ov019_020d2248 {
 public:
@@ -34,14 +28,14 @@ public:
 static const UnkStruct_ov019_020d2248 data_ov019_020d2248(0, 0x32, 0x100, 0);
 
 static PTMF<FileSelectMicTest> data_ov019_020d225c[FSMicTestState_Max] = {
-    FileSelectMicTest::func_ov019_020cea70,
-    FileSelectMicTest::func_ov019_020ceaac,
-    FileSelectMicTest::func_ov019_020cebcc,
-    FileSelectMicTest::func_ov019_020cea6c,
+    &FileSelectMicTest::func_ov019_020cea70,
+    &FileSelectMicTest::func_ov019_020ceaac,
+    &FileSelectMicTest::func_ov019_020cebcc,
+    &FileSelectMicTest::func_ov019_020cea6c,
 };
 
 OptionsManagerAssessor::OptionsManagerAssessor() {
-    gpFSOptionsManager = (FileSelectOptionsManager *) this;
+    gpFSOptionsManager = (FileSelectOptionsManager*) this;
 }
 
 OptionsManagerAssessor::~OptionsManagerAssessor() {
@@ -63,7 +57,7 @@ FileSelectMicTest::FileSelectMicTest() :
     Vec2s temp;
     Vec2s fetch;
     func_ov000_02062e44(&fetch, &this->mUnk_304.mUnk_044);
-    Vec2s *pFetch                       = (Vec2s *) &fetch; // yes the cast is required because why not after all...
+    Vec2s* pFetch                       = (Vec2s*) &fetch; // yes the cast is required because why not after all...
     temp.x                              = (pFetch)->x + (&data_ov019_020d2248.mUnk_02)->x;
     temp.y                              = (pFetch)->y + (&data_ov019_020d2248.mUnk_02)->y;
     this->mUnk_304.mUnk_044.mPos.coords = temp.coords;
@@ -81,7 +75,7 @@ void FileSelectMicTest::func_ov019_020cea6c() {}
 void FileSelectMicTest::func_ov019_020cea70() {}
 
 void FileSelectMicTest::func_ov019_020cea74() {
-    CALL_PTMF(PTMF<FileSelectMicTest>, data_ov019_020d225c[this->mState]);
+    CALL_PTMF(data_ov019_020d225c[this->mState]);
 }
 
 // non-matching
@@ -95,7 +89,7 @@ void FileSelectMicTest::func_ov019_020ceaac() {
     local_38.x = 0;
     local_38.y = 0;
 
-    this->mUnk_304.func_0201e874(BTN_ID_UNK_0C, (void *) &local_34, (void *) &local_38, 0);
+    this->mUnk_304.func_0201e874(BTN_ID_UNK_0C, (void*) &local_34, (void*) &local_38, 0);
 
     this->mUnk_304.mUnk_000.mUnk_0A = true;
     this->mUnk_304.mUnk_000.mUnk_0B = false;
@@ -139,15 +133,15 @@ void FileSelectMicTest::func_ov019_020cebcc() {
 
     Vec2s result;
     Vec2s fetch;
-    Vec2s *pFetch = (Vec2s *) &fetch;
+    Vec2s* pFetch = (Vec2s*) &fetch;
 
     func_ov000_02062e44(pFetch, &this->mUnk_304.mUnk_044);
     Vec2s_Add(pFetch, &data_ov019_020d2248.mUnk_02, &result);
 
-    this->mUnk_304.mUnk_0A4.func_ov000_0206415c((void *) &result, 7, data_ov019_020d2248.mUnk_00, 0);
+    this->mUnk_304.mUnk_0A4.func_ov000_0206415c((void*) &result, 7, data_ov019_020d2248.mUnk_00, 0);
 }
 
-void FileSelectMicTest::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
+void FileSelectMicTest::vfunc_08(Input* pButtons, TouchControl* pTouchControl) {
     switch (this->mState) {
         case FSMicTestState_MicTestIdle:
             this->mUnk_270.func_ov019_020cf168();
@@ -189,7 +183,7 @@ void FileSelectMicTest::vfunc_08(Input *pButtons, TouchControl *pTouchControl) {
     data_ov000_020b51b8.func_ov000_0206c608(8, 0, 0x1000);
 }
 
-void FileSelectMicTest::vfunc_10(unk8 *param1) {
+void FileSelectMicTest::vfunc_10(unk8* param1) {
     this->mUnk_270.func_ov019_020cf21c();
     data_0204af1c.func_0201aa44(&this->mUnk_258, &this->mUnk_258.mPos, 0, 0);
     this->mUnk_020.func_0201f4b4(0);
@@ -201,7 +195,7 @@ void FileSelectMicTest::vfunc_10(unk8 *param1) {
 
 extern u8 data_ov000_020b5340[]; // bool?
 
-void FileSelectMicTest::vfunc_14(unk8 *param1) {
+void FileSelectMicTest::vfunc_14(unk8* param1) {
     if (this->mUnk_630 != 0) {
         if (data_ov000_020b5340[5] == 0) {
             this->mUnk_630 = 0;
@@ -232,23 +226,19 @@ UnkStruct_ov019_020d24c8_28_270::UnkStruct_ov019_020d24c8_28_270() :
     this->mUnk_00.mUnk_12 = 0x8D;
     this->mUnk_00.mUnk_14 = 0x01;
 
-    this->mUnk_18.mUnk_00[0].func_ov000_0205fc20(0x8D, 0x03, &this->mUnk_18.mUnk_00[0].mPos,
-                                                 &this->mUnk_18.mUnk_00[0].mUnk_0E);
+    this->mUnk_18.mUnk_00[0].func_ov000_0205fc20(0x8D, 0x03, &this->mUnk_18.mUnk_00[0].mPos, &this->mUnk_18.mUnk_00[0].mUnk_0E);
     this->mUnk_18.mUnk_00[0].mUnk_12 = 0x8D;
     this->mUnk_18.mUnk_00[0].mUnk_14 = 0x03;
 
-    this->mUnk_18.mUnk_00[1].func_ov000_0205fc20(0x8D, 0x04, &this->mUnk_18.mUnk_00[1].mPos,
-                                                 &this->mUnk_18.mUnk_00[1].mUnk_0E);
+    this->mUnk_18.mUnk_00[1].func_ov000_0205fc20(0x8D, 0x04, &this->mUnk_18.mUnk_00[1].mPos, &this->mUnk_18.mUnk_00[1].mUnk_0E);
     this->mUnk_18.mUnk_00[1].mUnk_12 = 0x8D;
     this->mUnk_18.mUnk_00[1].mUnk_14 = 0x04;
 
-    this->mUnk_18.mUnk_00[2].func_ov000_0205fc20(0x8D, 0x05, &this->mUnk_18.mUnk_00[2].mPos,
-                                                 &this->mUnk_18.mUnk_00[2].mUnk_0E);
+    this->mUnk_18.mUnk_00[2].func_ov000_0205fc20(0x8D, 0x05, &this->mUnk_18.mUnk_00[2].mPos, &this->mUnk_18.mUnk_00[2].mUnk_0E);
     this->mUnk_18.mUnk_00[2].mUnk_12 = 0x8D;
     this->mUnk_18.mUnk_00[2].mUnk_14 = 0x05;
 
-    this->mUnk_18.mUnk_00[3].func_ov000_0205fc20(0x8D, 0x02, &this->mUnk_18.mUnk_00[3].mPos,
-                                                 &this->mUnk_18.mUnk_00[3].mUnk_0E);
+    this->mUnk_18.mUnk_00[3].func_ov000_0205fc20(0x8D, 0x02, &this->mUnk_18.mUnk_00[3].mPos, &this->mUnk_18.mUnk_00[3].mUnk_0E);
     this->mUnk_18.mUnk_00[3].mUnk_12 = 0x8D;
     this->mUnk_18.mUnk_00[3].mUnk_14 = 0x02;
 
@@ -266,7 +256,7 @@ void UnkStruct_ov019_020d24c8_28_270::func_ov019_020cf130() {
 }
 
 void UnkStruct_ov019_020d24c8_28_270::func_ov019_020cf168() {
-    u8 *ptr = &this->mUnk_7C[this->mUnk_8C];
+    u8* ptr = &this->mUnk_7C[this->mUnk_8C];
     int iVar4_2;
     int iVar4;
     int i;
@@ -282,7 +272,7 @@ void UnkStruct_ov019_020d24c8_28_270::func_ov019_020cf168() {
         iVar4 += this->mUnk_7C[i];
     }
 
-    iVar4_2 = ROUND_FX32(func_01ffb428(iVar4 * 0x1000, 0xF000));
+    iVar4_2 = ROUND_FX32(FX_Div(iVar4 * FX_F32_TO_FX32(1.0f), FX_F32_TO_FX32(15.0f)));
 
     if (iVar4_2 > 0) {
         this->mUnk_78[0] = 1;
@@ -314,7 +304,7 @@ void UnkStruct_ov019_020d24c8_28_270::func_ov019_020cf21c() {
 
     for (int i = 0; i < ARRAY_LEN(this->mUnk_18.mUnk_00); i++) {
         if (this->mUnk_78[i] != 0) {
-            UnkStruct_ov019_020d24c8_28_258 *ptr = &this->mUnk_18.mUnk_00[i];
+            UnkStruct_ov019_020d24c8_28_258* ptr = &this->mUnk_18.mUnk_00[i];
             data_0204af1c.func_0201aa44(ptr, &ptr->mPos, 0, 0);
         }
     }

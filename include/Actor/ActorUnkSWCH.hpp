@@ -14,8 +14,8 @@ public:
 
     ActorUnkSWCH();
 
-    /* 18 */ virtual bool vfunc_18(unk32 param1) override;
-    /* 20 */ virtual void vfunc_20() override;
+    /* 18 */ virtual bool Init(unk32 param1) override;
+    /* 20 */ virtual void Update() override;
     /* 2C */ virtual void vfunc_2C(unk32 param1) override;
 };
 
@@ -25,7 +25,7 @@ public:
 
     ActorProfileUnkSWCH();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSWCH *GetProfile();
+    static ActorProfileUnkSWCH* GetProfile();
 };

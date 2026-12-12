@@ -47,16 +47,24 @@ public:
         }
     }
 
+    const u16 GetFlags() const {
+        return this->mFlags;
+    }
+
+    const Vec2s& GetTouchPosLast() const {
+        return this->mTouchPosLast;
+    }
+
     void Init();
     void IncreaseSpeed(u16 increase);
     void UpdateFlags(u16 speed);
-    void UpdateWithStateFlags(TPData *state, u16 speed);
-    void Update(const TouchState *state, u16 speed);
+    void UpdateWithStateFlags(TPData* state, u16 speed);
+    void Update(const TouchState* state, u16 speed);
     void func_02014414(u16 speedIncrease, bool shouldIncrease);
-    void func_02014478(TouchState *state, u16 speed);
+    void func_02014478(TouchState* state, u16 speed);
 
     static bool func_020143f0();
-    static void UpdateState(TouchState *state, const TPData *stateFlags);
+    static void UpdateState(TouchState* state, const TPData* stateFlags);
 };
 
 extern TouchState data_02049b4c;

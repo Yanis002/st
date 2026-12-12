@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "Save/SaveManager.hpp"
 #include "System/Random.hpp"
 #include "System/SysFault.hpp"
@@ -23,25 +24,7 @@
 #include <nitro/gx.h>
 #include <nitro/os.h>
 #include <nitro/rtc.h>
-
-extern "C" {
-unk32 func_02014fe0();
-void func_020327c8(void *param1, unk32 param2);
-void func_0201bdd0();
-void NNS_SndInit();
-void NNS_SndArcInit(void *param1, const char *soundDataPath, unk32 param2, unk32 param3);
-void NNS_SndArcPlayerSetup(unk32 param1);
-void func_02004d2c(unk32 param1, unk32 param2);
-void func_02001778(unk32 param1);
-void func_02003f98(unk32 param1, unk32 param2);
-void NNS_SndHeapSaveState(unk32 param1);
-void func_0202ee0c();
-void func_0202f910(unk32 param1);
-void func_0202f958(unk32 param1);
-void func_02005030(void *param1);
-void NNS_SndHandleInit(void *param1);
-void NNS_SndPlayerStopSeq(void *param1, unk32 param2);
-}
+#include <nns/snd.h>
 
 void func_ov018_020c4e8c(void) {
     RTC_Init();
@@ -65,7 +48,7 @@ UnkStruct_ov000_020b4eec::UnkStruct_ov000_020b4eec() {
 
 UnkStruct_ov000_020b4f84::UnkStruct_ov000_020b4f84() {
     // fake match?
-    int *arg0     = 0;
+    int* arg0     = 0;
     this->mUnk_C0 = (int) arg0 + 1;
 
     this->func_ov000_0206667c(FontIndex_DSZ2_msg, 0);
@@ -125,7 +108,7 @@ SaveManager::SaveManager() {
     this->mpSaveFile = NULL;
     this->mUnk_244   = NULL;
 
-    func_020327c8(&this->mUnk_004, 0x1021);
+    MATHi_CRC16InitTableRev(&this->mUnk_004, 0x1021);
 
     this->mCardId = OS_GetLockID();
     int uVar8     = 1;
@@ -149,15 +132,15 @@ SaveManager::SaveManager() {
                     stack[0].mUnk_00 = 0x0C1D2E3F;
                     stack[0].mUnk_1C = 0xF4E5D6C7;
                     stack[0].mUnk_04 = 0x1A;
-                    MI_CpuFill16(0, (u16 *) stack[0].mUnk_06, 0x16);
+                    MI_CpuFill16(0, (u16*) stack[0].mUnk_06, 0x16);
 
                     stack[1].mUnk_00 = 0x0C1D2E3F;
                     stack[1].mUnk_1C = 0xF4E5D6C7;
                     stack[1].mUnk_04 = 0x1A;
-                    MI_CpuFill16(0, (u16 *) stack[1].mUnk_06, 0x16);
+                    MI_CpuFill16(0, (u16*) stack[1].mUnk_06, 0x16);
 
                     uVar8 = 2;
-                    CARD_WriteAndVerifyFlashAsync((u32) stack, (void *) 0xF4E00, 0x40, NULL, NULL);
+                    CARD_WriteAndVerifyFlashAsync((u32) stack, (void*) 0xF4E00, 0x40, NULL, NULL);
                 }
             }
         }
@@ -166,7 +149,7 @@ SaveManager::SaveManager() {
     this->mResultCode = CARD_GetResultCode();
     CARD_UnlockBackup(this->mCardId);
 
-    if (this->mResultCode != CARD_RESULT_SUCCESS) {
+    if (this->mResultCode != CARD_RESULT_FAILURE) {
         this->mUnk_214 = uVar8;
     }
 }
@@ -203,7 +186,7 @@ UnkStruct_0204e640::UnkStruct_0204e640() {
 }
 
 UnkStruct_0204af1c::UnkStruct_0204af1c() {
-    MI_CpuFill16(0, (u16 *) this->mUnk_2920, sizeof(this->mUnk_2920));
+    MI_CpuFill16(0, (u16*) this->mUnk_2920, sizeof(this->mUnk_2920));
 
     for (u32 i = 0; i < ARRAY_LEN(this->mUnk_0000); i++) {
         this->mUnk_0000[i].func_0201af10(i);
@@ -215,15 +198,15 @@ UnkStruct_0204af1c::UnkStruct_0204af1c() {
 UnkStruct_0204e5f8::UnkStruct_0204e5f8() :
     mUnk_18(0) {
     //! TODO: fake match
-    *(u32 *) &this->mUnk_00.mUnk_10 = 0;
-    this->mUnk_14                   = 0;
-    this->mUnk_38                   = 1;
-    this->mUnk_39                   = 1;
+    *(u32*) &this->mUnk_00.mUnk_10 = 0;
+    this->mUnk_14                  = 0;
+    this->mUnk_38                  = 1;
+    this->mUnk_39                  = 1;
 
-    REG_WININ      = (REG_WININ & ~0x3F) | 0x3F;
-    REG_WINOUT     = (REG_WINOUT & ~0x3F) | 0x30;
-    REG_WININ_SUB  = (REG_WININ_SUB & ~0x3F) | 0x3F;
-    REG_WINOUT_SUB = (REG_WINOUT_SUB & ~0x3F) | 0x30;
+    G2_SetWnd0InsidePlane(0x00, 0x00);
+    G2_SetWndOutsidePlane(0x00, 0x00);
+    G2S_SetWnd0InsidePlane(0x00, 0x00);
+    G2S_SetWndOutsidePlane(0x00, 0x00);
 }
 
 UnkStruct_0204a110_Sub3::UnkStruct_0204a110_Sub3() {
@@ -239,7 +222,7 @@ UnkStruct_0204a110_Sub3::UnkStruct_0204a110_Sub3() {
 UnkStruct_0204a110_Sub2::UnkStruct_0204a110_Sub2() {
     u32 i;
     int j;
-    UnkStruct_0204a110_Sub2_158 *pUnk158;
+    UnkStruct_0204a110_Sub2_158* pUnk158;
 
     for (i = 0; i < 2; i++) {
         this->mUnk_000[i] = 0;
@@ -318,7 +301,7 @@ UnkStruct_ov000_020b50c0::UnkStruct_ov000_020b50c0() {
     NNS_SndArcInit(this, "SoundData/final_sound_data.sdat", data_0204999c.mUnk_24[0], 0);
 }
 
-UnkStruct_ov018_020c5ac0 *UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
+UnkStruct_ov018_020c5ac0* UnkStruct_ov000_020b50c0::func_ov018_020c5718() {
     unk32 uVar1 = data_0204999c.mUnk_24[0];
 
     data_ov000_020b51b8.func_ov018_020c5940();
@@ -342,13 +325,13 @@ UnkStruct_ov000_020b5340::UnkStruct_ov000_020b5340() :
     mUnk_08(-1),
     mUnk_28(0),
     mUnk_2C(0) {
-    func_0202ee0c();
+    MIC_Init();
     this->mUnk_00 = &data_ov000_020b5300;
 }
 
 void UnkStruct_ov000_020b5340::func_ov018_020c57fc() {
-    func_0202f910(1);
-    func_0202f958(3);
+    PM_SetAmp(1);
+    PM_SetAmpGain(3);
 }
 
 UnkStruct_ov000_020b5300::UnkStruct_ov000_020b5300() {
@@ -360,13 +343,13 @@ UnkStruct_ov000_020b5300::UnkStruct_ov000_020b5300() {
     this->mUnk_2C = 0;
     this->mUnk_30 = 0;
     this->mUnk_34 = 0;
-#if IS_JP
+#if IS_JP || IS_EUR1
     this->mUnk_38 = 0;
     this->mUnk_3C = 0;
 #endif
 }
 
-void UnkStruct_ov000_020b5300::func_ov018_020c583c(void *param1) {
+void UnkStruct_ov000_020b5300::func_ov018_020c583c(void* param1) {
     this->mUnk_1C = param1;
     this->mUnk_00 = 0;
     this->mUnk_04 = param1;
@@ -465,7 +448,7 @@ UnkStruct_ov018_020c5ac0::UnkStruct_ov018_020c5ac0() {
     this->mUnk_02 = 0;
 }
 
-UnkStruct_ov018_020c5ac0 *UnkStruct_ov018_020c5ac0::Create() {
+UnkStruct_ov018_020c5ac0* UnkStruct_ov018_020c5ac0::Create() {
     return new(HeapIndex_1) UnkStruct_ov018_020c5ac0();
 }
 

@@ -15,6 +15,7 @@ src/094_Land2/Actor/ActorUnkPSWB.cpp:
     .text       start:0x02168528 end:0x0216a638
     .init       start:0x021788e8 end:0x02178960
     .ctor       start:0x0217913c end:0x02179140
+    .data       start:0x0217925c end:0x021793cc
     .bss        start:0x0217a874 end:0x0217aa4c
 
 src/094_Land2/Actor/ActorUnkVRGN.cpp:
@@ -36,9 +37,10 @@ src/094_Land2/Actor/ActorUnkSYRN.cpp:
     .bss        start:0x0217ab80 end:0x0217ac68
 
 src/094_Land2/Actor/ActorUnkSTTG.cpp:
-    .text       start:0x0216c598 end:0x0216d44c
+    .text       start:0x0216c38c end:0x0216d44c
     .init       start:0x02178a50 end:0x02178aa0
     .ctor       start:0x0217914c end:0x02179150
+    .data       start:0x021798b8 end:0x021799b0
     .bss        start:0x0217ac68 end:0x0217ad54
 
 src/094_Land2/Actor/ActorUnkPCTG.cpp:
@@ -69,6 +71,7 @@ src/094_Land2/Actor/ActorUnkKOTA.cpp:
     .text       start:0x0217061c end:0x0217108c
     .init       start:0x02178bec end:0x02178c3c
     .ctor       start:0x02179160 end:0x02179164
+    .data       start:0x02179d38 end:0x02179db8
     .bss        start:0x0217b0ac end:0x0217b0f8
 
 src/094_Land2/Actor/ActorUnkEFOC.cpp:
@@ -100,6 +103,10 @@ src/094_Land2/MapObject/MapObjectUnkFNCE.cpp:
     .init       start:0x02178d8c end:0x02178ddc
     .ctor       start:0x02179174 end:0x02179178
     .bss        start:0x0217b424 end:0x0217b508
+
+src/094_Land2/MapObject/UnkStruct_ov094_02177ff8.cpp:
+    .text       start:0x021730e4 end:0x021732f4
+    .data       start:0x0217a2b0 end:0x0217a324
 
 src/094_Land2/MapObject/MapObjectUnkWLMP.cpp:
     .text       start:0x021732f4 end:0x02173a2c

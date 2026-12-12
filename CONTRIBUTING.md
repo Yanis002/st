@@ -7,6 +7,9 @@
 <!-- - [Creating new `.c`/`.cpp` files](#creating-new-ccpp-files) -->
 
 ## Decompiling
+
+Anyone can open a pull request, but please be aware that we do not accept contributions that are primarily AI-generated or directly copy-pasted from Ghidra (i.e. copy pasting what Ghidra shows without any clean up). Your PR will be closed if it contains obvious signs of machine-generated code. It is your responsibility to check the code that you are submitting and make sure it is readable and feels like something a human programmer would write. Any kind of AI usage to decompile libraries (SDK, MSL C, etc) is strictly banned.
+
 [/docs/decompiling.md](/docs/decompiling.md) has most information as to how to approach decompilation and how to get started.
 
 Reading the rest of this file gives information on the structure of the project and coding style, it is highly recommended to read it.
@@ -100,3 +103,7 @@ In order, the parts are:
 - Other methods, grouped by overlay with a comment indicating which one.
 
 Using `private` may sometime be required to enable some inlining, so feel free to when use it you feel like you should.
+
+## Report Summary
+
+To generate a report highlighting the changes, first run `ninja baseline_{version}` (where `{version}` is one of the supported versions) from the upstream/main branch, then checkout your branch and run `ninja changes_{version}`.

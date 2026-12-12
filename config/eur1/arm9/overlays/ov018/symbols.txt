@@ -1,0 +1,63 @@
+_ZN8SysFault19func_ov018_020c4840Ev kind:function(arm,size=0x30) addr:0x020c4880
+_ZN4GameC1Ev kind:function(arm,size=0x34) addr:0x020c48b0
+_ZN4Game19func_ov018_020c48a4Ev kind:function(arm,size=0x54) addr:0x020c48e4
+_ZN4Game19func_ov018_020c48f8Ev kind:function(arm,size=0x58) addr:0x020c4938
+_ZN18UnkStruct_02049b18C1Ev kind:function(arm,size=0x30) addr:0x020c4990
+_ZN18UnkStruct_02011e1019func_ov018_020c4980Ev kind:function(arm,size=0xdc) addr:0x020c49c0
+_ZN18UnkStruct_02011e1019func_ov018_020c4a5cEv kind:function(arm,size=0x6c) addr:0x020c4a9c
+_ZN24UnkStruct_ov000_020b4ec4C1Ev kind:function(arm,size=0x14) addr:0x020c4b08
+_ZN18UnkStruct_02049b80C1Ev kind:function(arm,size=0x2c) addr:0x020c4b1c
+_ZN21UnkStruct_02049b18_06C1Ev kind:function(arm,size=0x50) addr:0x020c4b48
+_ZN21UnkStruct_0204e64c_00C1Ev kind:function(arm,size=0x2c) addr:0x020c4b98
+_ZN18UnkStruct_0204e64cC1Ev kind:function(arm,size=0x24) addr:0x020c4bc4
+_ZN4Game19func_ov018_020c4ba8Ev kind:function(arm,size=0x54) addr:0x020c4be8
+_ZN15GameModeStartUpD1Ev kind:function(arm,size=0x20) addr:0x020c4c3c
+_ZN15GameModeStartUpC1Ev kind:function(arm,size=0x180) addr:0x020c4c5c
+_ZN15GameModeStartUp8vfunc_0CEv kind:function(arm,size=0xcc) addr:0x020c4ddc
+_ZN15GameModeStartUp8vfunc_20Ev kind:function(arm,size=0x4) addr:0x020c4ea8
+_ZN15GameModeStartUpD0Ev kind:function(arm,size=0x20) addr:0x020c4eac
+_Z19func_ov018_020c4e8cv kind:function(arm,size=0x30) addr:0x020c4ecc
+_ZN18UnkStruct_0204a060C1Ev kind:function(thumb,size=0x18) addr:0x020c4efc
+_ZN24UnkStruct_ov000_020b4eecC1Ev kind:function(arm,size=0x24) addr:0x020c4f14
+_ZN24UnkStruct_ov000_020b4f84C1Ev kind:function(arm,size=0x68) addr:0x020c4f38
+_ZN27UnkStruct_ov000_020b4f84_00D1Ev kind:function(arm,size=0x14) addr:0x020c4fa0
+_ZN24UnkStruct_ov000_020b504cC1Ev kind:function(arm,size=0xcc) addr:0x020c4fb4
+_ZN11SaveManagerC1Ev kind:function(arm,size=0x210) addr:0x020c5080
+_ZN18UnkStruct_0204a110C1Ev kind:function(arm,size=0xb0) addr:0x020c5290
+_ZN18UnkStruct_0204a11019func_ov018_020c5300Ev kind:function(arm,size=0x54) addr:0x020c5340
+_ZN18UnkStruct_0204e640C1Ev kind:function(arm,size=0x2c) addr:0x020c5394
+_ZN18UnkStruct_0204af1cC1Ev kind:function(arm,size=0x70) addr:0x020c53c0
+_ZN18UnkStruct_0204e5f8C1Ev kind:function(arm,size=0x9c) addr:0x020c5430
+_ZN23UnkStruct_0204a110_Sub3C1Ev kind:function(arm,size=0x6c) addr:0x020c54cc
+_ZN23UnkStruct_0204a110_Sub2C1Ev kind:function(arm,size=0x74) addr:0x020c5538
+_ZN23UnkStruct_0204a110_Sub6C1Ev kind:function(arm,size=0x38) addr:0x020c55ac
+_ZN23UnkStruct_0204a110_Sub7C1Ev kind:function(arm,size=0x70) addr:0x020c55e4
+_ZN23UnkStruct_0204a110_Sub8C1Ev kind:function(arm,size=0x40) addr:0x020c5654
+_ZN18UnkStruct_02049f04C1Ev kind:function(arm,size=0x28) addr:0x020c5694
+_ZN24UnkStruct_ov000_020b50c0C1Ev kind:function(arm,size=0x9c) addr:0x020c56bc
+_ZN24UnkStruct_ov000_020b50c019func_ov018_020c5718Ev kind:function(arm,size=0xa8) addr:0x020c5758
+_ZN24UnkStruct_ov000_020b5340C1Ev kind:function(arm,size=0x3c) addr:0x020c5800
+_ZN24UnkStruct_ov000_020b534019func_ov018_020c57fcEv kind:function(arm,size=0x18) addr:0x020c583c
+_ZN24UnkStruct_ov000_020b5300C1Ev kind:function(arm,size=0x30) addr:0x020c5854
+_ZN24UnkStruct_ov000_020b530019func_ov018_020c583cEPv kind:function(arm,size=0x38) addr:0x020c5884
+_ZN24UnkStruct_ov000_020b51b8C1Ev kind:function(arm,size=0x8c) addr:0x020c58bc
+_ZN24UnkStruct_ov000_020b51b8D1Ev kind:function(arm,size=0x40) addr:0x020c5948
+_ZN24UnkStruct_ov000_020b51b819func_ov018_020c5940Ev kind:function(arm,size=0x80) addr:0x020c5988
+_ZN24UnkStruct_ov000_020b5214C1Ev kind:function(arm,size=0x84) addr:0x020c5a08
+_ZN24UnkStruct_ov000_020b52b4C1Ev kind:function(arm,size=0x30) addr:0x020c5a8c
+_ZN24UnkStruct_ov000_020b52e8C1Ev kind:function(arm,size=0x34) addr:0x020c5abc
+_ZN24UnkStruct_ov000_020b52e8D1Ev kind:function(arm,size=0x18) addr:0x020c5af0
+_ZN24UnkStruct_ov018_020c5ac0C1Ev kind:function(arm,size=0x24) addr:0x020c5b08
+_ZN24UnkStruct_ov018_020c5ac06CreateEv kind:function(arm,size=0x24) addr:0x020c5b2c
+_ZN24UnkStruct_ov018_020c5ac011SetInstanceEv kind:function(arm,size=0x10) addr:0x020c5b50
+_ZTV15GameModeStartUp kind:data(any) addr:0x020c5b80
+@3943 kind:data(any) addr:0x020c5bb0 local
+@3944 kind:data(any) addr:0x020c5bc4 local
+@3945 kind:data(byte[14]) addr:0x020c5bc8 local
+@3946 kind:data(byte[10]) addr:0x020c5bd8 local
+@5284 kind:data(any) addr:0x020c5be4 local
+@5549 kind:data(byte[32]) addr:0x020c5bec local
+data_ov018_020c5bc0 kind:bss(size=0x1) addr:0x020c5c20 local
+_ZGVZN4Game19func_ov018_020c4ba8EvE19data_ov018_020c5bd4 kind:bss(size=0x4) addr:0x020c5c24 local
+@3730 kind:bss addr:0x020c5c28 local
+_ZZN4Game19func_ov018_020c4ba8EvE19data_ov018_020c5bd4 kind:bss(size=0x34) addr:0x020c5c34 local

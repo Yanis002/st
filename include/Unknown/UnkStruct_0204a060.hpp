@@ -43,8 +43,8 @@ class UnkStruct_0204a060_Base : public UnkStruct_0204a060_Base2 {
 public:
     /* 00 (base) */
     /* 14 */ unk32 mUnk_14;
-    /* 18 */ bool mUnk_18;
-    /* 19 */ bool mUnk_19;
+    /* 18 */ bool mDoBottomScreen; // initially set by spawn transition type
+    /* 19 */ bool mDoTopScreen;    // initially set by spawn transition type
     /* 1A */ u16 mUnk_1A;
     /* 1C */ unk16 mUnk_1C;
     /* 1E */ unk16 mUnk_1E;
@@ -60,8 +60,8 @@ public:
     // data_02044108 vtable
     /* 00 */ WEAK virtual ~UnkStruct_0204a060_Base() override {}
     /* 08 */ virtual bool vfunc_08(unk32 param1) override;
-    /* 0C */ virtual bool vfunc_0C(void);
-    /* 10 */ virtual bool vfunc_10(void);
+    /* 0C */ virtual void vfunc_0C(void);
+    /* 10 */ virtual void vfunc_10(void);
     /* 14 */
 };
 
@@ -74,11 +74,11 @@ public:
 
     void func_020183c0(void);
     bool func_020183d4(bool param1, GameModeCreateCallback createFunc, unk32 param3);
-    static GameModeFileSelect *func_02018424(void);
+    static GameModeFileSelect* func_02018424(void);
 
     // data_02044048 vtable
     /* 00 */ virtual ~UnkStruct_0204a060() override;
-    /* 0C */ virtual bool vfunc_0C(void) override;
+    /* 0C */ virtual void vfunc_0C(void) override;
     /* 14 */
 
     static void func_020183b8(void);

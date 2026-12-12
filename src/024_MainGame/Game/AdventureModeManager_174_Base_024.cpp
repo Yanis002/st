@@ -1,3 +1,4 @@
+#include "Course/CourseManager.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "System/OverlayManager.hpp"
 #include "Unknown/UnkStruct_02049f8c.hpp"
@@ -6,21 +7,20 @@
 #include "Unknown/UnkStruct_027e095c.hpp"
 #include "Unknown/UnkStruct_027e0998.hpp"
 #include "Unknown/UnkStruct_027e09ac.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0cdc.hpp"
 #include "Unknown/UnkStruct_ov000_020b4f70.hpp"
 
 THUMB_BEGIN
 
-bool AdventureModeManager_174_Base_10::vfunc_0C() {
+void AdventureModeManager_174_Base_10::vfunc_0C() {
     data_0204a088->func_ov000_02061224();
 }
 
-bool AdventureModeManager_174_Base_10::vfunc_10() {
+void AdventureModeManager_174_Base_10::vfunc_10() {
     data_0204a088->func_ov000_02061224();
 }
 
-AdventureModeManager_174_Base::AdventureModeManager_174_Base(GameModeManagerBase_104 *param1) :
+AdventureModeManager_174_Base::AdventureModeManager_174_Base(GameModeManagerBase_104* param1) :
     mUnk_0C(param1) {
     this->mUnk_A4   = 99;
     this->mUnk_A6   = 99;
@@ -70,7 +70,7 @@ void AdventureModeManager_174_Base::func_ov024_020c88f0() {
     data_ov000_020b504c.func_ov000_02068068(1);
     data_0204a088->mUnk_120 = NULL;
 
-    UnkStruct_027e09ac *ptr = data_027e09ac;
+    UnkStruct_027e09ac* ptr = data_027e09ac;
     this->mUnk_3C           = data_027e09ac->mUnk_014;
     this->mUnk_A4           = ptr->mUnk_14C;
     this->mUnk_A6           = ptr->mUnk_14E;
@@ -93,9 +93,9 @@ void AdventureModeManager_174_Base::func_ov024_020c8b2c() {
     data_027e095c->func_ov000_020592ec();
     data_027e095c->func_ov000_020592a0();
     data_0204a088->func_ov000_02061248();
-    data_027e0cd8->func_ov000_02081c28();
+    gpCourseManager->func_ov000_02081c28();
 
-    AdventureModeManager *pAdvMgr = GetAdventureModeManager();
+    AdventureModeManager* pAdvMgr = GetAdventureModeManager();
     if (data_027e09a4->IsTrain()) {
         GetAdventureModeManager()->func_ov024_020c555c(1);
     } else {

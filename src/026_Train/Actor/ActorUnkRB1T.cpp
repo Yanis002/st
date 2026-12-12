@@ -1,14 +1,16 @@
 //! TODO: This file was generated automatically and might contain errors
 
 #include "Actor/ActorUnkRB1T.hpp"
+#include "Actor/Actor_Derived1.hpp"
 #include "Save/SaveManager.hpp"
 #include "System/SysNew.hpp"
+#include "Unknown/ActorUnkZSRS_120.hpp"
 
-extern UnkActorDataStruct1 data_ov026_02137edc;
+extern G3d_AnimTag data_ov026_02137edc;
 
 DECL_PROFILE(ActorProfileUnkRB1T);
 
-Actor *ActorProfileUnkRB1T::Create() {
+Actor* ActorProfileUnkRB1T::Create() {
     return new(HeapIndex_2) ActorUnkRB1T();
 }
 
@@ -17,6 +19,7 @@ ActorProfileUnkRB1T::ActorProfileUnkRB1T() :
 
 ActorUnkRB1T::ActorUnkRB1T() :
     Actor_Derived1(&this->mUnk_20C, this->mUnk_120),
+    mUnk_300(&this->mUnk_20C, GET_PROFILE(ActorProfileUnkRB1T)->vfunc_04()),
     mUnk_20C(0) {}
 
 void ActorUnkRB1T::func_ov026_0211e3cc(void) {}
@@ -27,11 +30,11 @@ bool ActorUnkRB1T::func_ov026_0211e3e0(int param1) {
         return true;
     }
 
-    this->Actor_Derived1::vfunc_18(param1);
+    this->Actor_Derived1::Init(param1);
     this->mUnk_0E4 = ActorUnkRB1T::func_ov026_021208a0;
 
     int result = this->func_ov026_0211e6cc();
-    func_ov000_02099ddc(&this->mUnk_300, data_ov026_02137edc, 0x1000, result << 12);
+    this->mUnk_300.func_ov000_02099ddc(data_ov026_02137edc, 0x1000, result << 12);
 
     this->func_ov026_0211e554();
 
@@ -106,7 +109,7 @@ void ActorUnkRB1T::func_ov026_0212052c(void) {}
 void ActorUnkRB1T::func_ov026_02120744(void) {}
 void ActorUnkRB1T::func_ov026_021207e0(void) {}
 void ActorUnkRB1T::func_ov026_02120874(void) {}
-void ActorUnkRB1T::func_ov026_021208a0(void) {}
+void ActorUnkRB1T::func_ov026_021208a0(Actor* param1, G3d_RenderState* param2) {}
 void ActorUnkRB1T::func_ov026_02120954(void) {}
 void ActorUnkRB1T::func_ov026_02120974(void) {}
 void ActorUnkRB1T::func_ov026_021209d8(void) {}

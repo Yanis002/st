@@ -5,27 +5,8 @@
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_ov000_020b34c4.hpp"
 #include "global.h"
+#include "timer.hpp"
 #include "types.h"
-
-class MapObjectDoorDangerSpawn_ov031_02116e24 : public UnkStruct_ov000_020b34c4 {
-public:
-    MapObjectDoorDangerSpawn_ov031_02116e24(MapObjectId mapObjectId) :
-        UnkStruct_ov000_020b34c4(mapObjectId) {}
-
-    bool vfunc_00(MapObject *param1) override;
-};
-
-class MapObjectProfileDoorDangerSpawn : public MapObjectProfile_Derived2 {
-public:
-    /* 00 (base) */
-
-    MapObjectProfileDoorDangerSpawn();
-    ~MapObjectProfileDoorDangerSpawn();
-
-    /* 0C */ virtual MapObject *Create();
-
-    static MapObjectProfileDoorDangerSpawn *GetProfile();
-};
 
 enum MapObjDoorDangerSpawnState_ {
     MapObjDoorDangerSpawnState_0 = 0,
@@ -44,29 +25,23 @@ class MapObjectDoorDangerSpawn : public MapObjectDoorBase {
 public:
     /* 00 (base) */
     /* 94 */ UnkSystem6_Derived2 mUnk_94;
-    /* 9C */ unk8 mUnk_9C;
-    /* 9D */ unk8 mUnk_9D;
-    /* 9E */ unk8 mUnk_9E;
-    /* 9F */ unk8 mUnk_9F;
     /* A0 */ unk8 mUnk_A0;
     /* A1 */ bool mUnk_A1;
     /* A2 */ bool mUnk_A2;
     /* A3 */ unk8 mUnk_A3;
     /* A4 */ unk32 mUnk_A4;
     /* A8 */ UnkStruct_PlayerGet_ec mUnk_A8;
-    /* AC */ volatile u16 mUnk_AC;
-    /* AE */ u16 mUnk_AE;
+    /* AC */ Timer mUnk_AC;
 
     MapObjectDoorDangerSpawn();
 
     // data_ov031_021150d8 (MapObject)
-    /* 00 */ virtual bool vfunc_00() override;
-    /* 04 */ virtual void vfunc_04() override;
+    /* 00 */ virtual bool Init() override;
+    /* 04 */ virtual void Setup() override;
     /* 08 */ virtual void vfunc_08() override;
     /* 0C */ virtual void vfunc_0C() override;
-    /* 14 */ virtual void vfunc_14() override;
-    /* 18 */ virtual void vfunc_18(s8 *param1, s8 param2) override;
-    /* 30 */ virtual ~MapObjectDoorDangerSpawn() override;
+    /* 14 */ virtual void vfunc_14(unk32 param1) override;
+    /* 18 */ virtual void vfunc_18(s8* param1) override;
 
     // (MapObject_UnkStruct1_Derived1)
     /* 04 */ virtual void vfunc2_04() override;
@@ -83,7 +58,7 @@ public:
     /* 6C */ virtual bool vfunc_6C() override;
     /* 74 */ virtual void vfunc_74() override;
     /* 7C */ virtual void vfunc_7C() override;
-    /* 84 */ virtual void vfunc_84(unk32 param1, VecFx32 *param2, unk16 *param3) override;
+    /* 84 */ virtual void vfunc_84(unk32 param1, VecFx32* param2, UnkAngleStruct* param3) override;
     /* 88 */ virtual bool vfunc_88() override;
     /* 8C */ virtual unk32 vfunc_8C() override;
 
@@ -92,5 +67,16 @@ public:
 
     bool func_ov031_020fdec8(void);
 
-    static void func_ov031_020fe5fc(VecFx32 *param1, MapObjectDoorDangerSpawn *thisx);
+    static void func_ov031_020fe5fc(VecFx32* param1, MapObjectDoorDangerSpawn* thisx);
+};
+
+class MapObjectProfileDoorDangerSpawn : public MapObjectProfile_Derived2 {
+public:
+    /* 00 (base) */
+
+    MapObjectProfileDoorDangerSpawn();
+
+    /* 0C */ virtual MapObject* Create();
+
+    static MapObjectProfileDoorDangerSpawn* GetProfile();
 };

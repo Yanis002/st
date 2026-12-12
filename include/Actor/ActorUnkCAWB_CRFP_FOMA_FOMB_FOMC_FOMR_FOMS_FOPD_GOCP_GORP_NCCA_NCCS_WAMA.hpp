@@ -11,12 +11,12 @@
 
 class ActorUnkCAWB_C4 : public Actor_C4 {
 public:
-    ActorUnkCAWB_C4(Actor *param1);
+    ActorUnkCAWB_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkCAWB : public Actor {
@@ -36,21 +36,21 @@ public:
     ActorProfileUnkCAWB();
     ~ActorProfileUnkCAWB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkCAWB *GetProfile();
+    static ActorProfileUnkCAWB* GetProfile();
 };
 
 // --- Actor CRFP ---
 
 class ActorUnkCRFP_C4 : public Actor_C4 {
 public:
-    ActorUnkCRFP_C4(Actor *param1);
+    ActorUnkCRFP_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkCRFP : public Actor {
@@ -70,21 +70,21 @@ public:
     ActorProfileUnkCRFP();
     ~ActorProfileUnkCRFP();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkCRFP *GetProfile();
+    static ActorProfileUnkCRFP* GetProfile();
 };
 
 // --- Actor FOMA ---
 
 class ActorUnkFOMA_C4 : public Actor_C4 {
 public:
-    ActorUnkFOMA_C4(Actor *param1);
+    ActorUnkFOMA_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkFOMA : public Actor {
@@ -104,21 +104,21 @@ public:
     ActorProfileUnkFOMA();
     ~ActorProfileUnkFOMA();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFOMA *GetProfile();
+    static ActorProfileUnkFOMA* GetProfile();
 };
 
 // --- Actor FOMB ---
 
 class ActorUnkFOMB_C4 : public Actor_C4 {
 public:
-    ActorUnkFOMB_C4(Actor *param1);
+    ActorUnkFOMB_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkFOMB : public Actor {
@@ -138,21 +138,21 @@ public:
     ActorProfileUnkFOMB();
     ~ActorProfileUnkFOMB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFOMB *GetProfile();
+    static ActorProfileUnkFOMB* GetProfile();
 };
 
 // --- Actor FOMC ---
 
 class ActorUnkFOMC_C4 : public Actor_C4 {
 public:
-    ActorUnkFOMC_C4(Actor *param1);
+    ActorUnkFOMC_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkFOMC : public Actor {
@@ -172,21 +172,21 @@ public:
     ActorProfileUnkFOMC();
     ~ActorProfileUnkFOMC();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFOMC *GetProfile();
+    static ActorProfileUnkFOMC* GetProfile();
 };
 
 // --- Actor FOMR ---
 
 class ActorUnkFOMR_C4 : public Actor_C4 {
 public:
-    ActorUnkFOMR_C4(Actor *param1);
+    ActorUnkFOMR_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkFOMR : public Actor {
@@ -206,21 +206,21 @@ public:
     ActorProfileUnkFOMR();
     ~ActorProfileUnkFOMR();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFOMR *GetProfile();
+    static ActorProfileUnkFOMR* GetProfile();
 };
 
 // --- Actor FOMS ---
 
 class ActorUnkFOMS_C4 : public Actor_C4 {
 public:
-    ActorUnkFOMS_C4(Actor *param1);
+    ActorUnkFOMS_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkFOMS : public Actor {
@@ -240,21 +240,21 @@ public:
     ActorProfileUnkFOMS();
     ~ActorProfileUnkFOMS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFOMS *GetProfile();
+    static ActorProfileUnkFOMS* GetProfile();
 };
 
 // --- Actor FOPD ---
 
 class ActorUnkFOPD_C4 : public Actor_C4 {
 public:
-    ActorUnkFOPD_C4(Actor *param1);
+    ActorUnkFOPD_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkFOPD : public Actor {
@@ -274,21 +274,21 @@ public:
     ActorProfileUnkFOPD();
     ~ActorProfileUnkFOPD();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkFOPD *GetProfile();
+    static ActorProfileUnkFOPD* GetProfile();
 };
 
 // --- Actor GOCP ---
 
 class ActorUnkGOCP_C4 : public Actor_C4 {
 public:
-    ActorUnkGOCP_C4(Actor *param1);
+    ActorUnkGOCP_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkGOCP : public Actor {
@@ -308,21 +308,21 @@ public:
     ActorProfileUnkGOCP();
     ~ActorProfileUnkGOCP();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkGOCP *GetProfile();
+    static ActorProfileUnkGOCP* GetProfile();
 };
 
 // --- Actor GORP ---
 
 class ActorUnkGORP_C4 : public Actor_C4 {
 public:
-    ActorUnkGORP_C4(Actor *param1);
+    ActorUnkGORP_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkGORP : public Actor {
@@ -342,21 +342,21 @@ public:
     ActorProfileUnkGORP();
     ~ActorProfileUnkGORP();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkGORP *GetProfile();
+    static ActorProfileUnkGORP* GetProfile();
 };
 
 // --- Actor NCCA ---
 
 class ActorUnkNCCA_C4 : public Actor_C4 {
 public:
-    ActorUnkNCCA_C4(Actor *param1);
+    ActorUnkNCCA_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkNCCA : public Actor {
@@ -376,21 +376,21 @@ public:
     ActorProfileUnkNCCA();
     ~ActorProfileUnkNCCA();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNCCA *GetProfile();
+    static ActorProfileUnkNCCA* GetProfile();
 };
 
 // --- Actor NCCS ---
 
 class ActorUnkNCCS_C4 : public Actor_C4 {
 public:
-    ActorUnkNCCS_C4(Actor *param1);
+    ActorUnkNCCS_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkNCCS : public Actor {
@@ -410,21 +410,21 @@ public:
     ActorProfileUnkNCCS();
     ~ActorProfileUnkNCCS();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkNCCS *GetProfile();
+    static ActorProfileUnkNCCS* GetProfile();
 };
 
 // --- Actor WAMA ---
 
 class ActorUnkWAMA_C4 : public Actor_C4 {
 public:
-    ActorUnkWAMA_C4(Actor *param1);
+    ActorUnkWAMA_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkWAMA : public Actor {
@@ -444,7 +444,7 @@ public:
     ActorProfileUnkWAMA();
     ~ActorProfileUnkWAMA();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkWAMA *GetProfile();
+    static ActorProfileUnkWAMA* GetProfile();
 };

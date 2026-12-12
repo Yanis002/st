@@ -10,15 +10,12 @@ class MapObjectMiniBlocks : public MapObject {
 public:
     /* 00 (base) */
     /* 40 */ UnkSystem6_Derived2 mUnk_40;
-    /* 48 */ unk8 mUnk_48;
-    /* 49 */ unk8 mUnk_49;  // pad?
-    /* 4A */ unk16 mUnk_4A; // pad?
     /* 4C */
 
     MapObjectMiniBlocks();
 
-    /* 00 */ virtual bool vfunc_00() override;
-    /* 14 */ virtual void vfunc_14() override;
+    /* 00 */ virtual bool Init() override;
+    /* 14 */ virtual void vfunc_14(unk32 param1) override;
     /* 30 */ virtual ~MapObjectMiniBlocks() override;
 };
 
@@ -28,8 +25,8 @@ public:
 
     MapObjectProfileMiniBlocks();
 
-    /* 00 */ virtual MapObject *Create();
+    /* 00 */ virtual MapObject* Create();
     /* 1C */ virtual ~MapObjectProfileMiniBlocks() override;
 
-    static MapObjectProfileMiniBlocks *GetProfile();
+    static MapObjectProfileMiniBlocks* GetProfile();
 };

@@ -10,7 +10,7 @@
 class MapObjectUnkWPHL : public MapObject {
 public:
     /* 00 (base) */
-    /* 40 */ STRUCT_PAD(0x40, 0x8C);
+    /* 40 */ PAD(0x40, 0x8C);
     /* 8C */
 
     MapObjectUnkWPHL();
@@ -37,7 +37,7 @@ public:
     MapObjectProfileUnkWPHL();
     ~MapObjectProfileUnkWPHL();
 
-    /* 0C */ virtual MapObject *Create();
+    /* 0C */ virtual MapObject* Create();
 
-    static MapObjectProfileUnkWPHL *GetProfile();
+    static MapObjectProfileUnkWPHL* GetProfile();
 };

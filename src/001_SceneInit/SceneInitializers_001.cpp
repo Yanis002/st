@@ -1,4 +1,6 @@
 #include "Actor/ActorManager.hpp"
+#include "CommonFuncs.hpp"
+#include "Course/CourseManager.hpp"
 #include "Cutscene/Cutscene.hpp"
 #include "Game/GameModeManager.hpp"
 #include "MainGame/AdventureMode.hpp"
@@ -19,7 +21,6 @@
 #include "Unknown/UnkStruct_027e09b8.hpp"
 #include "Unknown/UnkStruct_027e09bc.hpp"
 #include "Unknown/UnkStruct_027e09c0.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_027e0cf8.hpp"
@@ -29,10 +30,6 @@
 
 #include <nitro/mi.h>
 #include <string.h>
-
-extern "C" void func_ov001_020bed34();
-extern "C" void func_01fff17c(unk16 *, UnkStruct_027e0ce0 *, unk32);
-extern "C" u16 func_ov026_02106564(void *);
 
 extern const OverlayIndex data_ov000_020b21c4[];
 extern const OverlayIndex data_ov000_020b21e0[];
@@ -51,7 +48,7 @@ static const SceneIndex data_ov001_020c25d4[10] = {
     SceneIndex_f_snow,   SceneIndex_f_water,   SceneIndex_f_flame5, SceneIndex_f_tetsuo, SceneIndex_f_ajito,
 };
 
-UnkStruct_027e09a4 *UnkStruct_027e09a4::Create(unk32 param1) {
+UnkStruct_027e09a4* UnkStruct_027e09a4::Create(unk32 param1) {
     return new(HeapIndex_1) UnkStruct_027e09a4(param1);
 }
 
@@ -68,7 +65,7 @@ UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
     UnkStruct_027e09a0::Create();
     UnkStruct_027e09c0::Create();
     UnkStruct_027e09bc::Create();
-    UnkStruct_027e0cd8::Create();
+    CourseManager::Create();
     UnkStruct_027e0ce0::Create();
     ActorManager::Create();
     MapObjectManager::Create();
@@ -86,16 +83,16 @@ UnkStruct_027e09a4::UnkStruct_027e09a4(SceneMode mode) :
 
     this->mUnk_2C.mSceneIndex = SceneIndex_t_area0;
     this->mUnk_2C.mUnk_02     = 0x00;
-    this->mUnk_2C.mUnk_04.x   = FLOAT_TO_FX32(0.0f);
-    this->mUnk_2C.mUnk_04.y   = FLOAT_TO_FX32(0.0f);
-    this->mUnk_2C.mUnk_04.z   = FLOAT_TO_FX32(0.0f);
+    this->mUnk_2C.mUnk_04.x   = FX_F32_TO_FX32(0.0f);
+    this->mUnk_2C.mUnk_04.y   = FX_F32_TO_FX32(0.0f);
+    this->mUnk_2C.mUnk_04.z   = FX_F32_TO_FX32(0.0f);
     this->mUnk_2C.mUnk_10     = 0x00;
     this->mUnk_40             = this->mUnk_2C;
     this->mpWarpUnk1          = new(HeapIndex_1) UnkStruct_WarpUnk1();
 }
 
 void UnkStruct_027e09a4::func_ov001_020b662c() {
-    UnkStruct_WarpUnk1 *ptr = this->mpWarpUnk1;
+    UnkStruct_WarpUnk1* ptr = this->mpWarpUnk1;
     ptr->mCurEntrance       = this->mUnk_00;
     this->mUnk_14           = this->mUnk_00;
     this->func_ov001_020b6758(&this->mUnk_00, false);
@@ -106,7 +103,7 @@ void UnkStruct_027e09a4::func_ov001_020b66dc() {
     data_02049ba0.Unload(OverlaySlot_9);
 
     //! TODO: ???
-    UnkStruct_WarpUnk1 *ptr = this->mpWarpUnk1;
+    UnkStruct_WarpUnk1* ptr = this->mpWarpUnk1;
     if (ptr != NULL) {
         ptr->UnkStruct_WarpUnk1::~UnkStruct_WarpUnk1();
         ::operator delete(ptr);
@@ -126,13 +123,13 @@ void UnkStruct_027e09a4::func_ov001_020b66dc() {
     MapObjectManager::Destroy();
     ActorManager::Destroy();
     UnkStruct_027e0ce0::Destroy();
-    UnkStruct_027e0cd8::Destroy();
+    CourseManager::Destroy();
     UnkStruct_027e09bc::Destroy();
     UnkStruct_027e09c0::Destroy();
     UnkStruct_027e09a0::Destroy();
 }
 
-void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo *param1, bool param2) {
+void UnkStruct_027e09a4::func_ov001_020b6758(const EntranceInfo* param1, bool param2) {
     OverlayIndex index;
     unk32 unk_10;
 
@@ -211,7 +208,7 @@ void UnkStruct_027e09a4::func_ov001_020b68a4(bool param1, bool param2, bool para
     UnkStruct_027e095c::Destroy();
 }
 
-void UnkStruct_027e09a4::func_ov001_020b6924(const EntranceInfo *param1, bool param2) {
+void UnkStruct_027e09a4::func_ov001_020b6924(const EntranceInfo* param1, bool param2) {
     unk32 iVar5;
     unk32 iVar6;
     u8 cVar1;
@@ -228,7 +225,7 @@ void UnkStruct_027e09a4::func_ov001_020b6924(const EntranceInfo *param1, bool pa
     this->func_ov001_020b6758(param1, param2);
 }
 
-void UnkStruct_027e09a4::func_ov001_020b69b4(const EntranceInfo *param1, bool param2) {
+void UnkStruct_027e09a4::func_ov001_020b69b4(const EntranceInfo* param1, bool param2) {
     VecFx32 vec1;
     VecFx32 vec2;
     unk32 local_34;
@@ -266,7 +263,7 @@ void UnkStruct_027e09a4::func_ov001_020b69b4(const EntranceInfo *param1, bool pa
         this->mUnk_2C.mSceneIndex = this->func_ov000_02070538()->mSceneIndex;
         this->mUnk_2C.mUnk_02     = this->func_ov000_02070538()->mUnk_10;
 
-        VecFx32 *psVar4         = &this->func_ov000_02070538()->mUnk_04;
+        VecFx32* psVar4         = &this->func_ov000_02070538()->mUnk_04;
         this->mUnk_2C.mUnk_04.x = psVar4->x;
         this->mUnk_2C.mUnk_04.y = psVar4->y;
         this->mUnk_2C.mUnk_04.z = psVar4->z;
@@ -390,9 +387,9 @@ void ActorManager::Destroy() {
     }
 }
 
-void UnkStruct_027e0cd8::Destroy() {
-    if (data_027e0cd8 != NULL) {
-        delete data_027e0cd8;
+void CourseManager::Destroy() {
+    if (gpCourseManager != NULL) {
+        delete gpCourseManager;
     }
 }
 
@@ -402,7 +399,7 @@ DECL_INSTANCE_DTOR(UnkStruct_027e095c, data_027e095c);
 DECL_INSTANCE_DTOR(UnkStruct_027e0958, data_027e0958);
 DECL_INSTANCE_DTOR(UnkStruct_027e0954, data_027e0954);
 
-UnkStruct_027e09a4_54_Base::UnkStruct_027e09a4_54_Base(unk32 *param1) {
+UnkStruct_027e09a4_54_Base::UnkStruct_027e09a4_54_Base(unk32* param1) {
     this->mUnk_04.Clear();
     this->mUnk_0C[0] = L'\0';
     this->mUnk_0C[7] = L'\0';
@@ -420,7 +417,7 @@ UnkStruct_027e09a4_54_Base::~UnkStruct_027e09a4_54_Base() {
     data_027e09c0->func_ov001_020be3c4();
     data_0204a110.func_ov001_020bd638();
     data_ov000_020b50c0.func_ov001_020bde04(&this->mUnk_1C);
-    func_ov001_020bed34();
+    UnkStruct_027e0cec::func_ov001_020bed34();
 }
 
 void UnkStruct_027e09a4_54_Base::vfunc_0C() {
@@ -434,7 +431,7 @@ void UnkStruct_027e09a4_54_Base::vfunc_0C() {
     data_027e0960->func_ov000_0205a160();
 }
 
-void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry *pCourseEntry) {
+void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry* pCourseEntry) {
     if (this->mUnk_1C.isCS == true) {
         data_0204a110.func_02018d78(Cutscene_GetParamEntry(this->mUnk_1C.csIndex)->mUnk_14);
     } else {
@@ -462,14 +459,14 @@ void UnkStruct_027e09a4_54_Base::func_ov001_020b6fa0(CourseListEntry *pCourseEnt
         }
     }
 
-    strncpy((char *) this->mUnk_0C, pCourseEntry->name, sizeof(this->mUnk_0C) - 1);
+    strncpy((char*) this->mUnk_0C, pCourseEntry->name, sizeof(this->mUnk_0C) - 1);
     this->mUnk_30 = pCourseEntry->unk_1A;
     this->vfunc_0C();
-    data_027e0cd8->func_ov001_020b7830(&this->mUnk_1C);
+    gpCourseManager->func_ov001_020b7830(&this->mUnk_1C);
 }
 
 void UnkStruct_027e09a4_54_Base::func_ov001_020b7048() {
-    data_027e0cd8->func_ov001_020b7a7c();
+    gpCourseManager->func_ov001_020b7a7c();
 }
 
 UnkStruct_WarpUnk1_24::UnkStruct_WarpUnk1_24() {
@@ -479,7 +476,7 @@ UnkStruct_WarpUnk1_24::UnkStruct_WarpUnk1_24() {
 UnkStruct_WarpUnk1::UnkStruct_WarpUnk1() :
     mCurEntrance(false),
     mNextEntrance(false) {
-    this->mSpawnTransitionType = 0;
+    this->mEntryTransitionType = EntryTransitionType_None;
     this->mUnk_A0.mUnk_04.x    = 0;
     this->mUnk_A0.mUnk_04.y    = 0;
     this->mUnk_A0.mUnk_04.z    = 0;
@@ -492,23 +489,23 @@ UnkStruct_WarpUnk1::UnkStruct_WarpUnk1() :
 // non-matching
 bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
     bool iVar9;
-    u16 uVar1;
-    UnkStruct_027e0ce0_38 *pTrainPlayer;
+    u16 entryTransDuration;
+    UnkStruct_027e0ce0_38* pTrainPlayer;
     unk16 local_18;
     unk32 uVar8;
     bool bVar2;
 
-    iVar9        = false;
-    uVar1        = data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_06;
-    pTrainPlayer = data_027e0ce0->mUnk_38;
+    iVar9              = false;
+    entryTransDuration = data_ov000_020aa88c[this->mEntryTransitionType].mDuration;
+    pTrainPlayer       = data_027e0ce0->mUnk_38;
 
     if (pTrainPlayer == NULL) {
-        VecFx32 *pPos = data_027e0ce0->func_01fff148(0);
+        VecFx32* pPos = data_027e0ce0->func_01fff148(PlayerType_Link);
         VecFx32_Copy(pPos, &this->mUnk_A0.mUnk_04);
         func_01fff17c(&local_18, data_027e0ce0, 0);
         this->mUnk_A0.mUnk_10 = local_18;
     } else {
-        VecFx32 *pPos = &pTrainPlayer->mPos;
+        VecFx32* pPos = &pTrainPlayer->mPos;
         VecFx32_Copy(pPos, &this->mUnk_A0.mUnk_04);
         this->mUnk_A0.mUnk_10 = pTrainPlayer->mUnk_056;
         this->mUnk_A0.mUnk_12 = func_ov026_02106564(NULL);
@@ -517,14 +514,14 @@ bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
     this->mUnk_A0.mSceneIndex = this->mCurEntrance.sceneIndex;
     this->mUnk_A0.mRoomIndex  = this->mCurEntrance.roomIndex;
 
-    switch (this->mSpawnTransitionType) {
-        case 0x04:
-        case 0x05:
+    switch (this->mEntryTransitionType) {
+        case EntryTransitionType_4:
+        case EntryTransitionType_5:
             break;
-        case 0x02:
-        case 0x1D:
+        case EntryTransitionType_2:
+        case EntryTransitionType_29:
 #if IS_JP
-        case 0x29:
+        case EntryTransitionType_41:
 #endif
             iVar9 = true;
             break;
@@ -542,59 +539,59 @@ bool UnkStruct_WarpUnk1::func_ov001_020b7144() {
     this->mCurEntrance = this->mNextEntrance;
 
     if (iVar9) {
-        data_027e09a4->func_ov001_020b6924(&this->mNextEntrance, this->mSpawnTransitionType == 2);
+        data_027e09a4->func_ov001_020b6924(&this->mNextEntrance, this->mEntryTransitionType == EntryTransitionType_2);
     } else {
-        data_027e0cd8->func_ov001_020b7c08(&this->mNextEntrance, &this->mUnk_A0);
+        gpCourseManager->func_ov001_020b7c08(&this->mNextEntrance, &this->mUnk_A0);
     }
 
     uVar8 = 0;
     bVar2 = false;
 
-    data_027e0cd8->mUnk_0C->func_ov001_020b8a5c(this->mNextEntrance.spawnIndex, 0);
+    gpCourseManager->mpMapMgr->func_ov001_020b8a5c(this->mNextEntrance.spawnIndex, 0);
 
     this->Detach();
     this->mUnk_0C = false;
 
     //! TODO: find out why we need this
-    LinkListImpl::Detach((LinkListNode *) ((u8 *) &this->mUnk_24 + 4));
+    LinkListImpl::Detach((LinkListNode*) ((u8*) &this->mUnk_24 + 4));
     this->mUnk_24.mUnk_0C = false;
 
-    LinkListImpl::Detach((LinkListNode *) ((u8 *) &this->mUnk_50 + 4));
+    LinkListImpl::Detach((LinkListNode*) ((u8*) &this->mUnk_50 + 4));
     this->mUnk_50.mUnk_0C = false;
 
     if (this->mNextEntrance.isCS == true) {
         this->Detach();
         this->mUnk_0C = false;
     } else {
-        if (data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_00) {
+        if (data_ov000_020aa88c[this->mEntryTransitionType].mDoCircleTransition) {
             if (data_027e09a4->GetCurrentCourseEntry()->unk_18 == 1) {
                 this->mUnk_50.mUnk_18 = 0x00130000;
                 this->mUnk_50.mUnk_1C = 0x00050000;
                 this->mUnk_50.mUnk_24 = 0x00004000;
-                this->mUnk_50.func_ov000_02065f68(0x02, 0x00, -0xE0, uVar1, 0x02);
+                this->mUnk_50.func_ov000_02065f68(0x02, 0x00, -0xE0, entryTransDuration, 0x02);
                 data_0204e5f8.func_0201b9a8(&this->mUnk_50);
                 this->mUnk_1E = 0x02;
                 this->func_0201bba4(0x00, 0x02);
                 data_0204e5f8.func_0201b9a8(this);
                 bVar2 = true;
             } else {
-                this->mUnk_24.func_ov000_02070f58(uVar1);
+                this->mUnk_24.func_ov000_02070f58(entryTransDuration);
                 data_0204e5f8.func_0201b9a8(&this->mUnk_24);
             }
         }
 
-        if ((data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_01 ||
-             data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_02) &&
+        if ((data_ov000_020aa88c[this->mEntryTransitionType].mDoBottomScreen ||
+             data_ov000_020aa88c[this->mEntryTransitionType].mDoTopScreen) &&
             !bVar2) {
-            if (data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_03) {
+            if (data_ov000_020aa88c[this->mEntryTransitionType].mIsWhite) {
                 this->mUnk_14 = 0x00010000;
             } else {
                 this->mUnk_14 = 0xFFFF0000;
             }
 
-            this->func_0201bba4(0x02, uVar1);
-            this->mUnk_18 = data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_01;
-            this->mUnk_19 = data_ov000_020aa88c[this->mSpawnTransitionType].mUnk_02;
+            this->func_0201bba4(0x02, entryTransDuration);
+            this->mDoBottomScreen = data_ov000_020aa88c[this->mEntryTransitionType].mDoBottomScreen;
+            this->mDoTopScreen    = data_ov000_020aa88c[this->mEntryTransitionType].mDoTopScreen;
             data_0204e5f8.func_0201b9a8(this);
         }
     }

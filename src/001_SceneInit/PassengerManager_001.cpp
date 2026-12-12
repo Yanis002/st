@@ -1,11 +1,10 @@
+#include "CommonFuncs.hpp"
 #include "MainGame/PassengerManager.hpp"
 #include "Unknown/UnkStruct_02049bac.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
 
-extern "C" bool func_ov000_0205c9d0(unk32 stationSceneIdx);
-
 bool PassengerManager::func_ov001_020bf870() {
-    s32 *pSceneIndex = &data_027e09a4->mUnk_00.sceneIndex;
+    s32* pSceneIndex = &data_027e09a4->mUnk_00.sceneIndex;
 
     bool var_r0 = true;
     bool var_r3 = true;
@@ -64,12 +63,12 @@ void PassengerManager::func_ov001_020bf910() {
 
     struct LocalStack {
         Pair sp14[20];
-        Pair *spB4;
+        Pair* spB4;
     } stack;
 
     int spC_10[2];
     Date sp4[4];
-    const s16 *new_var7;
+    const s16* new_var7;
     s32 temp_r0;
     s32 temp_r1;
     s32 temp_r4;
@@ -155,7 +154,7 @@ void PassengerManager::func_ov001_020bf910() {
 bool PassengerManager::func_ov001_020bfa1c() {
     Date date;
     s16 result = this->GetDate();
-    date       = *(u16 *) &result;
+    date       = *(u16*) &result;
     return !(date.day & 1);
 }
 

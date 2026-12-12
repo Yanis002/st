@@ -9,12 +9,12 @@
 
 class ActorUnkLBCK_C4 : public Actor_C4 {
 public:
-    ActorUnkLBCK_C4(Actor *param1);
+    ActorUnkLBCK_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkLBCK : public Actor_Derived1 {
@@ -25,7 +25,7 @@ public:
     ActorUnkLBCK();
 
     /* 4C */ virtual ~ActorUnkLBCK() override;
-    /* 58 */ virtual void vfunc_58(ActorState param1) override;
+    /* 58 */ virtual void SetState(ActorState param1) override;
 
     // overlay 1
     void func_ov001_020bff34();
@@ -51,7 +51,7 @@ public:
     ActorProfileUnkLBCK();
     ~ActorProfileUnkLBCK();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkLBCK *GetProfile();
+    static ActorProfileUnkLBCK* GetProfile();
 };

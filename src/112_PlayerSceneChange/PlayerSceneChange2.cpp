@@ -1,82 +1,73 @@
-#include "Actor/ActorManager.hpp"
+#include "CommonFuncs.hpp"
 #include "Player/PlayerSceneChange.hpp"
-#include "Unknown/UnkStruct_027e0cdc.hpp"
+#include "Unknown/UnkStruct_027e0ce0.hpp"
 
-extern "C" void func_ov000_0208ba10(void *, void *, unk32);
-extern "C" void func_ov000_02087ee8();
-extern "C" void func_ov000_0205d65c(void *, VecFx32 *, VecFx32 *, u32);
-extern "C" void func_ov000_0208cac8(UnkStruct_ov000_0208f820_28 *, VecFx32 *, unk32);
-extern "C" unk32 func_ov000_0208dc98(unk32);
-extern "C" void func_ov000_020830a4(unk32, unk32, unk32, unk32, unk32, unk32);
-extern "C" void func_ov000_020830d4(unk32, u16, unk32, unk32, unk32);
-
-PlayerSceneChange2::PlayerSceneChange2() {
+PlayerSceneChange2::PlayerSceneChange2(PlayerLinkActor_A0_84* param1) :
+    LinkStateBase(param1) {
     this->mUnk_54 = *this->mUnk_34;
     this->mUnk_60 = *this->mUnk_34;
 }
 
 // non-matching
-void PlayerSceneChange2::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
+void PlayerSceneChange2::vfunc_0C(const UnkStruct_PlayerGet_vfunc_0C_param1* param1) {
     s16 auStack_18[12];
     s16 auStack_2c;
 
-    VecFx32 *pVVar1 = this->mUnk_38;
+    VecFx32* pVVar1 = this->mUnk_38;
     pVVar1->x       = 0;
     pVVar1->y       = 0;
     pVVar1->z       = 0;
 
     this->mUnk_2C->mUnk_58 = 0;
 
-    func_ov000_0208ba10(auStack_18, &this->mUnk_24->mUnk_94, 0);
+    func_ov000_0208ba10(auStack_18, &this->mUnk_24->mUnk_094, 0);
 
     if (this->mUnk_44->mUnk_00 != 0) {
-        this->mUnk_28->func_ov000_0208cf20(0x1400, 0);
+        this->mpLink->func_ov000_0208cf20(0x1400, 0);
     }
 
-    void **piVar3 = this->mUnk_24->mUnk_78;
-
-    if ((piVar3 != NULL && *piVar3 != NULL) ? 1 : 0) {
-        func_ov000_02087ee8();
+    if (this->mUnk_24->mUnk_078 != NULL && this->mUnk_24->mUnk_078->HasValue() ? 1 : 0) {
+        this->mUnk_24->func_ov000_02087ee8();
     }
 
-    switch (param1->mUnk_04) {
-        case 0x40:
-        case 0x41:
+    switch (param1->state) {
+        case LinkState_64:
+        case LinkState_65:
             this->mUnk_54.x = this->mUnk_34->x;
             this->mUnk_54.y = this->mUnk_34->y;
             this->mUnk_54.z = this->mUnk_34->z;
-            this->mUnk_60   = param1->mUnk_10;
+            this->mUnk_60   = param1->params.type2.unk_00;
 
             {
-                u16 test = this->mUnk_40->mUnk_00;
+                u16 test = this->mUnk_40->angle_u;
                 func_ov000_0205d65c(&auStack_2c, this->mUnk_34, &this->mUnk_60, test);
             }
-            this->mUnk_40->mUnk_00 = auStack_2c;
+            this->mUnk_40->angle_u = auStack_2c;
             break;
-        case 0x42:
-        case 0x43:
+        case LinkState_66:
+        case LinkState_67:
             this->mUnk_54.x = this->mUnk_34->x;
             this->mUnk_54.y = this->mUnk_34->y;
             this->mUnk_54.z = this->mUnk_34->z;
-            this->mUnk_60   = param1->mUnk_10;
+            this->mUnk_60   = param1->params.type2.unk_00;
 
-            func_ov000_0205d65c(&auStack_2c, &this->mUnk_60, (VecFx32 *) &this->mUnk_54, this->mUnk_40->mUnk_00);
-            this->mUnk_40->mUnk_00 = auStack_2c;
+            func_ov000_0205d65c(&auStack_2c, &this->mUnk_60, (VecFx32*) &this->mUnk_54, this->mUnk_40->angle_u);
+            this->mUnk_40->angle_u = auStack_2c;
 
-            func_ov000_0208cac8(this->mUnk_28, &this->mUnk_60, 0);
-            func_ov000_020830a4(this->mUnk_48, 0, this->mUnk_28->mUnk_48, 1, 1, func_ov000_0208dc98(this->mUnk_28->mUnk_48));
-            func_ov000_020830d4(this->mUnk_48, this->mUnk_40->mUnk_00, this->mUnk_30->func_ov000_02093718(),
-                                this->mUnk_30->func_ov000_0209378c(), 0);
+            this->mpLink->func_ov000_0208cac8(&this->mUnk_60, 0);
+            this->mUnk_48->func_ov000_020830a4(0x00, this->mpLink->mCharacter, 0x01, 0x01, this->mpLink->func_ov000_0208dc98());
+            this->mUnk_48->func_ov000_020830d4(*this->mUnk_40, this->mUnk_30->func_ov000_02093718(),
+                                               this->mUnk_30->func_ov000_0209378c(), NULL);
             break;
-        case 0x44:
-            func_ov000_0208cac8(this->mUnk_28, &this->mUnk_60, 0);
+        case LinkState_68:
+            this->mpLink->func_ov000_0208cac8(&this->mUnk_60, 0);
 
-            func_ov000_0205d65c(&auStack_2c, this->mUnk_34, (VecFx32 *) &this->mUnk_54, this->mUnk_40->mUnk_00);
-            this->mUnk_40->mUnk_00 = auStack_2c;
+            func_ov000_0205d65c(&auStack_2c, this->mUnk_34, (VecFx32*) &this->mUnk_54, this->mUnk_40->angle_u);
+            this->mUnk_40->angle_u = auStack_2c;
 
             this->mUnk_2C->mUnk_26 = 0;
             break;
-        case 0x45:
+        case LinkState_69:
             this->mUnk_2C->mUnk_26 = 0;
             break;
         default:
@@ -84,6 +75,6 @@ void PlayerSceneChange2::vfunc_0C(UnkStruct_PlayerGet_vfunc_0C_param1 *param1) {
     }
 }
 
-void PlayerSceneChange2::vfunc_10(unk32 param1, unk32 param2) {}
+void PlayerSceneChange2::vfunc_10(LinkState state, unk32 param2) {}
 
 PlayerSceneChange2::~PlayerSceneChange2() {}

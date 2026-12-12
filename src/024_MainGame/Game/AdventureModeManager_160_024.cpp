@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "MainGame/AdventureMode.hpp"
 #include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkStruct_0204a110.hpp"
@@ -11,17 +12,13 @@
 #include <nitro/g2.h>
 #include <nitro/reg.h>
 
-extern "C" void func_02019b3c();
-extern "C" AdventureModeManager_160_18 *func_ov006_020b6ab0(void *, void *);
-
 //! TODO: this is fake according to GameModeTitleScreen::GameModeTitleScreen()
-extern "C" AdventureModeManager_160_14 *func_ov002_020b6520(void *, void *, int);
 
-bool AdventureModeManager_160_4C::vfunc_0C() {
-    return data_0204a088->func_ov000_02061224();
+void AdventureModeManager_160_4C::vfunc_0C() {
+    data_0204a088->func_ov000_02061224();
 }
 
-AdventureModeManager_160::AdventureModeManager_160(GameModeManagerBase_104 *param1, AdventureModeManager_1B8 *param2) :
+AdventureModeManager_160::AdventureModeManager_160(GameModeManagerBase_104* param1, AdventureModeManager_1B8* param2) :
     mUnk_0C(0),
     mUnk_10(param1),
     mUnk_14(NULL),
@@ -30,12 +27,12 @@ AdventureModeManager_160::AdventureModeManager_160(GameModeManagerBase_104 *para
     mUnk_20(0x1000),
     mUnk_24(0, 0) {
     data_0204a088->func_ov000_020611dc(this, 2);
-    this->mUnk_70.mUnk_00.mUnk_18 = 0;
+    this->mUnk_70.mUnk_00.mDoBottomScreen = 0;
 }
 
 AdventureModeManager_160::~AdventureModeManager_160() {}
 
-void AdventureModeManager_160::vfunc_08(unk32 param1) {
+void AdventureModeManager_160::vfunc2_08(unk32 param1) {
     switch (param1) {
         case 1:
         case 6:
@@ -60,7 +57,7 @@ void AdventureModeManager_160::vfunc_08(unk32 param1) {
     }
 }
 
-void AdventureModeManager_160::vfunc_0C(unk32 param1) {
+void AdventureModeManager_160::vfunc2_0C(unk32 param1) {
     switch (param1) {
         case 1:
         case 5:
@@ -128,13 +125,13 @@ void AdventureModeManager_160::vfunc_0C(unk32 param1) {
     }
 }
 
-void AdventureModeManager_160::vfunc_10(unk32 param1, unk32 param2) {
+void AdventureModeManager_160::vfunc_54(unk32 param1, unk32 param2) {
     if ((param1 == 5 || param1 == 8) && param2 == 2) {
         this->func_ov024_020c7d4c(param1);
     }
 }
 
-void AdventureModeManager_160::vfunc_14(unk32 param1) {
+void AdventureModeManager_160::vfunc2_14(unk32 param1) {
     if (param1 == 10) {
         this->mUnk_14->mUnk_1C = 1;
         this->mUnk_70.mUnk_25  = true;
@@ -170,7 +167,7 @@ void AdventureModeManager_160::func_ov024_020c7d4c(unk32 param1) {
     G2S_SetBG2Priority(1);
 }
 
-void AdventureModeManager_160::vfunc_18(unk32 param1) {
+void AdventureModeManager_160::vfunc2_18(unk32 param1) {
     this->mUnk_14 = NULL;
 
     switch (param1) {
@@ -206,7 +203,7 @@ void AdventureModeManager_160::vfunc_18(unk32 param1) {
     data_ov000_020b504c.func_ov000_02067e60(0, 1);
 }
 
-void AdventureModeManager_160::vfunc_1C(unk32 param1) {
+void AdventureModeManager_160::vfunc_5C(unk32 param1) {
     switch (param1) {
         case 1:
         case 7:
@@ -324,7 +321,7 @@ void AdventureModeManager_160::vfunc_1C(unk32 param1) {
     }
 }
 
-void AdventureModeManager_160::vfunc_20(unk32 param1, unk32 param2) {
+void AdventureModeManager_160::vfunc_58(unk32 param1, unk32 param2) {
     if (param1 != 1) {
         return;
     }
@@ -361,7 +358,7 @@ void AdventureModeManager_160::vfunc_20(unk32 param1, unk32 param2) {
     }
 }
 
-void AdventureModeManager_160::vfunc_24() {}
+void AdventureModeManager_160::vfunc_60() {}
 
 void AdventureModeManager_160::func_ov024_020c83bc() {
     data_0204a110.mUnk_DC0.func_0201dd58(6, 3);
@@ -403,11 +400,11 @@ void AdventureModeManager_160::func_ov024_020c84c4() {
     this->mUnk_4C.func_0201bb84(0x14, 2, 0x14);
 
     if (this->mUnk_70.mUnk_25) {
-        this->mUnk_4C.mUnk_18 = true;
-        this->mUnk_4C.mUnk_19 = false;
+        this->mUnk_4C.mDoBottomScreen = true;
+        this->mUnk_4C.mDoTopScreen    = false;
     } else {
-        this->mUnk_4C.mUnk_18 = false;
-        this->mUnk_4C.mUnk_19 = true;
+        this->mUnk_4C.mDoBottomScreen = false;
+        this->mUnk_4C.mDoTopScreen    = true;
     }
 
     data_0204e5f8.func_0201b9a8(&this->mUnk_4C);

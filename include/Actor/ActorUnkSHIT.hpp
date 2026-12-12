@@ -10,20 +10,20 @@
 
 class ActorUnkSHIT_C4 : public Actor_C4 {
 public:
-    ActorUnkSHIT_C4(Actor *param1);
+    ActorUnkSHIT_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkSHIT : public Actor {
 public:
     /* 000 (base) */
-    /* 094 */ STRUCT_PAD(0x94, 0xE4);
+    /* 094 */ PAD(0x94, 0xE4);
     /* 0E4 */ ItemId mItemId;
-    /* 0E8 */ STRUCT_PAD(0xE8, 0x2D3);
+    /* 0E8 */ PAD(0xE8, 0x2D3);
     /* 2D3 */ bool mUnk_2D3;
 
     ActorUnkSHIT();
@@ -73,7 +73,7 @@ public:
     ActorProfileUnkSHIT();
     ~ActorProfileUnkSHIT();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkSHIT *GetProfile();
+    static ActorProfileUnkSHIT* GetProfile();
 };

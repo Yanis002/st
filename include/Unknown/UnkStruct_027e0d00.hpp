@@ -10,7 +10,7 @@
 #define MAX_TRAIN_SETS 8
 
 struct UnkStruct_027e0d00_00 {
-    /* 00 */ STRUCT_PAD(0x00, 0x1B);
+    /* 00 */ PAD(0x00, 0x1B);
     /* 1B */ u8 mUnk_1B;
     /* 1C */ unk32 mUnk_1C;
     /* 20 */ unk32 mUnk_20;
@@ -21,7 +21,7 @@ struct UnkStruct_027e0d00_00 {
 };
 
 struct UnkStruct_027e0d00_10 {
-    /* 0000 */ STRUCT_PAD(0x00, 0x44C0);
+    /* 0000 */ PAD(0x00, 0x44C0);
     /* 44C0 */
 };
 
@@ -40,17 +40,17 @@ public:
 
     /* 00 */ virtual ~UnkStruct_027e0d00_20() override {}
 
-    void func_ov024_020d4fa0(void *param1, unk32 param2);
+    void func_ov024_020d4fa0(void* param1, unk32 param2);
     void func_ov024_020d5174();
 
-    static void func_ov024_020d4e9c(wchar_t *param1, unk32 param2, bool param3);
-    static void func_ov024_020d4edc(wchar_t *param1, wchar_t *param2, unk32 param3);
+    static void func_ov024_020d4e9c(wchar_t* param1, unk32 param2, bool param3);
+    static void func_ov024_020d4edc(wchar_t* param1, wchar_t* param2, unk32 param3);
 };
 
 class UnkStruct_027e0d00_E0 : public MapObjectProfile_Derived2_20_Base {
 public:
     /* 00 (base) */
-    /* 94 */ STRUCT_PAD(0x94, 0xA8);
+    /* 94 */ PAD(0x94, 0xA8);
     /* A8 */
 
     UnkStruct_027e0d00_E0(bool hasRecruitUniform);
@@ -61,23 +61,23 @@ public:
 };
 
 struct UnkStruct_027e0d00_FC {
-    /* 000 */ STRUCT_PAD(0x00, 0xD30);
+    /* 000 */ PAD(0x00, 0xD30);
     /* D30 */
 };
 
 class UnkStruct_027e0d00 : public AutoInstance<UnkStruct_027e0d00> {
 public:
-    /* 000 */ UnkStruct_027e0d00_00 *mUnk_000[MAX_TRAIN_PARTS];
-    /* 010 */ UnkStruct_027e0d00_10 *mUnk_010[MAX_TRAIN_PARTS];
-    /* 020 */ UnkStruct_027e0d00_20 *mUnk_020[MAX_TRAIN_PARTS][MAX_TRAIN_SETS];
-    /* 0A0 */ void *mUnk_0A0[MAX_TRAIN_PARTS];
-    /* 0B0 */ MapObjectProfile_Derived5 *mUnk_0B0[12]; // train parts models
-    /* 0E0 */ UnkStruct_027e0d00_E0 *mUnk_0E0;
-    /* 0E4 */ UnkStruct_027e0d00_20 *mUnk_0E4[MAX_TRAIN_PARTS];
-    /* 0F4 */ MapObjectProfile_Derived5 *mUnk_0F4; // cargo models
-    /* 0F8 */ UnkStruct_027e0d00_00 *mUnk_0F8;
-    /* 0FC */ UnkStruct_027e0d00_FC *mUnk_0FC;
-    /* 100 */ MapObjectProfile_Derived5 *mUnk_100;
+    /* 000 */ UnkStruct_027e0d00_00* mUnk_000[MAX_TRAIN_PARTS];
+    /* 010 */ UnkStruct_027e0d00_10* mUnk_010[MAX_TRAIN_PARTS];
+    /* 020 */ UnkStruct_027e0d00_20* mUnk_020[MAX_TRAIN_PARTS][MAX_TRAIN_SETS];
+    /* 0A0 */ void* mUnk_0A0[MAX_TRAIN_PARTS];
+    /* 0B0 */ MapObjectProfile_Derived5* mUnk_0B0[12]; // train parts models
+    /* 0E0 */ UnkStruct_027e0d00_E0* mUnk_0E0;
+    /* 0E4 */ UnkStruct_027e0d00_20* mUnk_0E4[MAX_TRAIN_PARTS];
+    /* 0F4 */ MapObjectProfile_Derived5* mUnk_0F4; // cargo models
+    /* 0F8 */ UnkStruct_027e0d00_00* mUnk_0F8;
+    /* 0FC */ UnkStruct_027e0d00_FC* mUnk_0FC;
+    /* 100 */ MapObjectProfile_Derived5* mUnk_100;
     /* 104 */ bool mUnk_104;
     /* 104 */ unk8 mUnk_105;
     /* 104 */ unk8 mUnk_106;
@@ -104,7 +104,7 @@ public:
     UnkStruct_027e0d00();
     ~UnkStruct_027e0d00();
 
-    static UnkStruct_027e0d00 *GetInstance();
+    static UnkStruct_027e0d00* GetInstance();
 
     // overlay 1
     void func_ov001_020bf530();
@@ -133,13 +133,13 @@ public:
     void func_ov024_020d4d44();
     void func_ov024_020d4d6c(unk32 param1);
     void func_ov024_020d4df8();
-    G3d_Model *func_ov024_020d4e3c(unk32 param1);
+    G3d_Model* func_ov024_020d4e3c(unk32 param1);
 
-    static void func_ov024_020d47c4(unk32 *param1, unk32 *param2, unk32 param3);
-    static UnkStruct_027e0d00 *Create();
+    static void func_ov024_020d47c4(unk32* param1, unk32* param2, unk32 param3);
+    static UnkStruct_027e0d00* Create();
 };
 
-extern UnkStruct_027e0d00 *data_027e0d00;
+extern UnkStruct_027e0d00* data_027e0d00;
 
 extern const unk32 data_ov024_020d766c[];
 

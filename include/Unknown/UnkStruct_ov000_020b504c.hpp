@@ -55,20 +55,20 @@ typedef void (*UnkCallback2)();
 
 class BMGEntry {
 public:
-    /* 00 */ SectionINF1 *mpINF1;
-    /* 04 */ SectionFLW1 *mpFLW1;
-    /* 08 */ SectionFLI1 *mpFLI1;
-    /* 0C */ SectionDAT1 *mpDAT1;
+    /* 00 */ SectionINF1* mpINF1;
+    /* 04 */ SectionFLW1* mpFLW1;
+    /* 08 */ SectionFLI1* mpFLI1;
+    /* 0C */ SectionDAT1* mpDAT1;
     /* 10 */ unk32 mBMGGroup;
     /* 14 */
 };
 
 class UnkStruct_ov000_020b504c_Sub3 {
 public:
-    /* 00 */ BMGEntry **mpBMGTable;
-    /* 04 */ BMGHeader **mUnk_04;
-    /* 08 */ BMGHeader **mUnk_08;
-    /* 0C */ SectionINF1 *mUnk_0C;
+    /* 00 */ BMGEntry** mpBMGTable;
+    /* 04 */ BMGHeader** mUnk_04;
+    /* 08 */ BMGHeader** mUnk_08;
+    /* 0C */ SectionINF1* mUnk_0C;
     /* 10 */ s16 mUnk_10;
     /* 12 */ unk16 mUnk_12;
     /* 14 */
@@ -76,10 +76,10 @@ public:
     UnkStruct_ov000_020b504c_Sub3(unk32 param1);
 
     // overlay 0
-    void func_ov000_020676f8(const char *bmgFileName, HeapIndex heapIndex);
-    void func_ov000_020677b0(const char *bmgFileName, HeapIndex heapIndex);
-    void func_ov000_02067804(const char *bmgFileName, void *pDst, size_t size); // load BMG at specified address
-    EntryINF1 *func_ov000_02067a2c(u32 msgId);
+    void func_ov000_020676f8(const char* bmgFileName, HeapIndex heapIndex);
+    void func_ov000_020677b0(const char* bmgFileName, HeapIndex heapIndex);
+    void func_ov000_02067804(const char* bmgFileName, void* pDst, size_t size); // load BMG at specified address
+    EntryINF1* func_ov000_02067a2c(u32 msgId);
     void func_ov000_02068f0c();
 };
 
@@ -104,7 +104,7 @@ public:
     /* 08 */ unk16 mUnk_08;
     /* 0A */ unk16 mUnk_0A;
     /* 0C */ unk16 mUnk_0C;
-    /* 0E */ STRUCT_PAD(0x0E, 0x18);
+    /* 0E */ PAD(0x0E, 0x18);
     /* 18 */
 
     UnkStruct_ov000_020b504c_08_18C() {
@@ -123,24 +123,24 @@ public:
     /* 098 */ CellAnimObject mUnk_098;
     /* 110 */ CellAnimObject mUnk_110;
     /* 188 */ bool mUnk_188;
-    /* 189 */ STRUCT_PAD(0x189, 0x18C);
+    /* 189 */ PAD(0x189, 0x18C);
     /* 18C */ UnkStruct_ov000_020b504c_08_18C mUnk_18C[2];
-    /* 1BC */ STRUCT_PAD(0x1BC, 0x1C4);
+    /* 1BC */ PAD(0x1BC, 0x1C4);
     /* 1C4 */ bool mUnk_1C4;
-    /* 1C5 */ STRUCT_PAD(0x1C5, 0x1C8);
+    /* 1C5 */ PAD(0x1C5, 0x1C8);
     /* 1C8 */ CellAnimObject mUnk_1C8[2];
     /* 2B8 */ unk32 mUnk_2B8;
     /* 2BC */ unk32 mUnk_2BC;
     /* 2C0 */ bool mUnk_2C0;
-    /* 2C1 */ STRUCT_PAD(0x2C1, 0x2C4);
+    /* 2C1 */ PAD(0x2C1, 0x2C4);
     /* 2C4 */
 
     UnkStruct_ov000_020b504c_08();
 
     // data_ov000_020b1e60 vtable
     /* 00 */ virtual ~UnkStruct_ov000_020b504c_08() override;
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
 
     // overlay 0
     void func_ov000_020a4764();
@@ -148,9 +148,9 @@ public:
 
 class UnkStruct_ov000_020b504c_0C_Base {
 public:
-    /* 04 */ UnkSystem2_UnkSubSystem11_Derived2 *mUnk_04;
-    /* 08 */ UnkStruct_ov000_020b504c_08 *mUnk_08;
-    /* 0C */ STRUCT_PAD(0x0C, 0x1C);
+    /* 04 */ UnkSystem2_UnkSubSystem11_Derived2* mUnk_04;
+    /* 08 */ UnkStruct_ov000_020b504c_08* mUnk_08;
+    /* 0C */ PAD(0x0C, 0x1C);
     /* 1C */
 
     UnkStruct_ov000_020b504c_0C_Base();
@@ -173,7 +173,7 @@ public:
 class UnkStruct_ov000_020b504c_0C_Derived1 : public UnkStruct_ov000_020b504c_0C_Base {
 public:
     /* 000 (base) */
-    /* 01C */ STRUCT_PAD(0x1C, 0x194);
+    /* 01C */ PAD(0x1C, 0x194);
     /* 194 */
 
     UnkStruct_ov000_020b504c_0C_Derived1(unk32 param1);
@@ -182,7 +182,7 @@ public:
 class UnkStruct_ov000_020b504c_0C_Derived2 : public UnkStruct_ov000_020b504c_0C_Base {
 public:
     /* 00 (base) */
-    /* 1C */ STRUCT_PAD(0x1C, 0xCC);
+    /* 1C */ PAD(0x1C, 0xCC);
     /* CC */
 
     UnkStruct_ov000_020b504c_0C_Derived2();
@@ -191,7 +191,7 @@ public:
 class UnkStruct_ov000_020b504c_0C_Derived3 : public UnkStruct_ov000_020b504c_0C_Base {
 public:
     /* 000 (base) */
-    /* 01C */ STRUCT_PAD(0x1C, 0x194);
+    /* 01C */ PAD(0x1C, 0x194);
     /* 194 */
 
     UnkStruct_ov000_020b504c_0C_Derived3(unk32 param1);
@@ -200,7 +200,7 @@ public:
 class UnkStruct_ov000_020b504c_0C_Derived4 : public UnkStruct_ov000_020b504c_0C_Base {
 public:
     /* 00 (base) */
-    /* 1C */ STRUCT_PAD(0x1C, 0x28);
+    /* 1C */ PAD(0x1C, 0x28);
     /* 28 */
 
     UnkStruct_ov000_020b504c_0C_Derived4();
@@ -210,7 +210,7 @@ class UnkStruct_ov000_020b504c_28_Base_160 {
 public:
     /* 00 */ unk32 mUnk_00;
     /* 04 */ bool mUnk_04;
-    /* 05 */ STRUCT_PAD(0x05, 0x08);
+    /* 05 */ PAD(0x05, 0x08);
     /* 08 */ CellAnimObject mUnk_08;
     /* 80 */
 
@@ -283,11 +283,11 @@ public:
     /* 158 */ unk32 mUnk_158;
     /* 15C */ bool mUnk_15C;
     /* 15D */ bool mUnk_15D;
-    /* 15E */ STRUCT_PAD(0x15E, 0x160);
+    /* 15E */ PAD(0x15E, 0x160);
     /* 160 */ UnkStruct_ov000_020b504c_28_Base_160 mUnk_160;
     /* 1E0 */ unk32 mUnk_1E0;
     /* 1E4 */ bool mUnk_1E4;
-    /* 1E5 */ STRUCT_PAD(0x1E5, 0x1E8);
+    /* 1E5 */ PAD(0x1E5, 0x1E8);
     /* 1E8 */ UnkSystem2_UnkSubSystem9 mUnk_1E8;
     /* 22C */ UnkSubStruct1 mUnk_22C;
     /* 25C */ UnkStruct_ov000_020b504c_28_Base_25C mUnk_25C[15];
@@ -306,7 +306,7 @@ public:
     /* 3A9 */ unk8 mUnk_3A9; // pad?
     /* 3AA */ unk16 mUnk_3AA;
     /* 3AC */ bool mUnk_3AC;
-    /* 3AD */ STRUCT_PAD(0x3AD, 0x3B8);
+    /* 3AD */ PAD(0x3AD, 0x3B8);
     /* 3B8 */
 
     UnkStruct_ov000_020b504c_28_Base();
@@ -355,12 +355,12 @@ public:
 
 class UnkStruct_ov000_020b504c {
 public:
-    /* 000 */ UnkStruct_ov000_020b504c_Sub3 *mUnk_000;
-    /* 004 */ GameModeManagerBase_004 *mUnk_004;
-    /* 008 */ UnkStruct_ov000_020b504c_08 *mUnk_008;
-    /* 00C */ UnkStruct_ov000_020b504c_0C_Base *mUnk_00C[7];
-    /* 028 */ UnkStruct_ov000_020b504c_28 *mUnk_028; // pointer to the subsystem that handles drawing the textboxes
-    /* 02C */ UnkStruct_ov000_020b504c_2C *mUnk_02C;
+    /* 000 */ UnkStruct_ov000_020b504c_Sub3* mUnk_000;
+    /* 004 */ GameModeManagerBase_004* mUnk_004;
+    /* 008 */ UnkStruct_ov000_020b504c_08* mUnk_008;
+    /* 00C */ UnkStruct_ov000_020b504c_0C_Base* mUnk_00C[7];
+    /* 028 */ UnkStruct_ov000_020b504c_28* mUnk_028; // pointer to the subsystem that handles drawing the textboxes
+    /* 02C */ UnkStruct_ov000_020b504c_2C* mUnk_02C;
     /* 030 */ unk32 mUnk_030;
     /* 034 */ Input mButtons;
     /* 03A */ TouchControl mTouchControl;
@@ -372,17 +372,17 @@ public:
     UnkStruct_ov000_020b504c();
 
     // overlay 0
-    void *func_ov000_02067bb4(unk32 param1);
-    UnkStruct_ov000_020b504c_28 *func_ov000_02067bc4(unk32 param1);
-    unk8 func_ov000_02067cf8(unk32 param1, unk32 param2, UnkTextStruct1 *param3); // ShowText?
+    void* func_ov000_02067bb4(unk32 param1);
+    UnkStruct_ov000_020b504c_28* func_ov000_02067bc4(unk32 param1);
+    unk8 func_ov000_02067cf8(unk32 param1, unk32 param2, UnkTextStruct1* param3); // ShowText?
     void func_ov000_02067e60(u8 param1, unk32 param2);
     unk32 func_ov000_020682c0(unk32 param1);
     void func_ov000_02067f5c(unk32 param1);
     bool func_ov000_02067f88(unk32 param1, unk32 param2);
-    UnkStruct_ov000_020b504c_Sub4_00 *func_ov000_02067bf0();
+    UnkStruct_ov000_020b504c_Sub4_00* func_ov000_02067bf0();
     void func_ov000_02067b20();
     void func_ov000_02068068(unk32 param1);
-    bool func_ov000_0206807c(unk32 param1, void *param2);
+    bool func_ov000_0206807c(unk32 param1, void* param2);
     void func_ov000_02067b60();
 
     // overlay 1
@@ -396,7 +396,7 @@ public:
     void func_ov001_020be82c(u32 sceneIndex);
     void func_ov001_020be880(u32 sceneIndex);
     void func_ov001_020be8e0(void);
-    void func_ov001_020be92c(UnkStruct_027e0cd8_04_0C *param1);
+    void func_ov001_020be92c(UnkStruct_027e0cd8_04_0C* param1);
     void func_ov001_020be94c(void);
     void func_ov001_020be998(void);
     void func_ov001_020be9fc(void);
@@ -407,7 +407,9 @@ public:
 extern UnkStruct_ov000_020b504c data_ov000_020b504c;
 
 struct UnkMsgDataStruct1 {
-    unk32 mUnk_00;
+    void* mUnk_00;
 
-    void func_ov000_02067a60(void *, int);
+    void func_ov000_02067a60(void*, int);
+
+    static void func_ov066_0215b2f4(UnkMsgDataStruct1* thisx, s32 param1);
 };

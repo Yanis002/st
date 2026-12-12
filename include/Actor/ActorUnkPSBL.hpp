@@ -9,12 +9,12 @@
 
 class ActorUnkPSBL_C4 : public Actor_C4 {
 public:
-    ActorUnkPSBL_C4(Actor *param1);
+    ActorUnkPSBL_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkPSBL : public Actor {
@@ -58,7 +58,7 @@ public:
     void func_ov079_021524e8(void);
     void func_ov079_02152554(void);
     void func_ov079_02152594(void);
-    void func_ov079_02152658(void);
+    void func_ov079_02152658(VecFx32* param1);
     void func_ov079_02152684(void);
     void func_ov079_02152714(void);
     void func_ov079_021527a8(void);
@@ -76,7 +76,7 @@ public:
     ActorProfileUnkPSBL();
     ~ActorProfileUnkPSBL();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkPSBL *GetProfile();
+    static ActorProfileUnkPSBL* GetProfile();
 };

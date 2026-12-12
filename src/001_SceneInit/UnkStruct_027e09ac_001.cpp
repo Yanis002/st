@@ -1,3 +1,4 @@
+#include "CommonFuncs.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/Common.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
@@ -11,10 +12,7 @@
 #include <nitro/gx.h>
 #include <nitro/mi.h>
 
-extern "C" void func_ov000_02072344(u16 *, UnkStruct_027e09ac_14 *);
-extern "C" void func_02024df0(u16 *);
-
-UnkStruct_027e09ac *UnkStruct_027e09ac::Create() {
+UnkStruct_027e09ac* UnkStruct_027e09ac::Create() {
     return new(HeapIndex_1) UnkStruct_027e09ac();
 }
 
@@ -34,7 +32,7 @@ UnkStruct_027e09ac::UnkStruct_027e09ac() {
 
     u16 auStack_50[32];
     func_ov000_02072344(auStack_50, &this->mUnk_014);
-    func_02024df0(auStack_50);
+    G3X_SetToonTable(auStack_50);
 
     if (data_027e09bc != NULL && data_027e09bc != NULL) {
         UnkStruct_027e09a8::Create();

@@ -6,67 +6,68 @@
 #include "Unknown/UnkStruct_027e0cec.hpp"
 #include "Unknown/UnkStruct_ov000_020b5d34.hpp"
 
-static PTMF<ActorPot> data_ov031_021140a0[0x8] = {
-    ActorPot::func_ov031_020f0df4, // ActorPotState_0
-    ActorPot::func_ov031_020f0e0c, // ActorPotState_1
-    ActorPot::func_ov031_020f0e24, // ActorPotState_2
-    ActorPot::func_ov031_020f0e3c, // ActorPotState_3
-    ActorPot::func_ov031_020f0e5c, // ActorPotState_4
-    ActorPot::func_ov031_020f0f44, // ActorPotState_5
-    ActorPot::func_ov031_020f0244, // ActorPotState_6
-    ActorPot::func_ov031_020f0514  // ActorPotState_7
+static PTMF<ActorPot> data_ov031_021140a0[ActorPotState_Max] = {
+    &ActorPot::func_ov031_020f0df4, // ActorPotState_0
+    &ActorPot::func_ov031_020f0e0c, // ActorPotState_1
+    &ActorPot::func_ov031_020f0e24, // ActorPotState_2
+    &ActorPot::func_ov031_020f0e3c, // ActorPotState_3
+    &ActorPot::func_ov031_020f0e5c, // ActorPotState_4
+    &ActorPot::func_ov031_020f0f44, // ActorPotState_5
+    &ActorPot::func_ov031_020f0244, // ActorPotState_6
+    &ActorPot::func_ov031_020f0514  // ActorPotState_7
 };
 
-static PTMF<ActorPot> data_ov031_02114060[0x8] = {
-    ActorPot::func_ov031_020f0de8, // ActorPotState_0
-    ActorPot::func_ov031_020f0e00, // ActorPotState_1
-    ActorPot::func_ov031_020f0e18, // ActorPotState_2
-    ActorPot::func_ov031_020f0e30, // ActorPotState_3
-    ActorPot::func_ov031_020f0e48, // ActorPotState_4
-    ActorPot::func_ov031_020f0e70, // ActorPotState_5
-    ActorPot::func_ov031_020f0220, // ActorPotState_6
-    ActorPot::func_ov031_020f04dc  // ActorPotState_7
+static PTMF<ActorPot> data_ov031_02114060[ActorPotState_Max] = {
+    &ActorPot::func_ov031_020f0de8, // ActorPotState_0
+    &ActorPot::func_ov031_020f0e00, // ActorPotState_1
+    &ActorPot::func_ov031_020f0e18, // ActorPotState_2
+    &ActorPot::func_ov031_020f0e30, // ActorPotState_3
+    &ActorPot::func_ov031_020f0e48, // ActorPotState_4
+    &ActorPot::func_ov031_020f0e70, // ActorPotState_5
+    &ActorPot::func_ov031_020f0220, // ActorPotState_6
+    &ActorPot::func_ov031_020f04dc  // ActorPotState_7
 };
 
 DECL_PROFILE(ActorProfilePot);
 
-Actor *ActorProfilePot::Create() {
+Actor* ActorProfilePot::Create() {
     return new(HeapIndex_2) ActorPot();
 }
 
 ActorProfilePot::ActorProfilePot() :
     ActorProfile(ActorId_NTUB) {
-    this->mUnk_04.size = FLOAT_TO_FX32(0.5f);
+    this->mUnk_04.radius = FX_F32_TO_FX32(0.5f);
 }
 
 ActorPot::ActorPot() :
-    mUnk_110(G3d_GetModelPtr(data_ov000_020b5d34.GetProfileFromId(MapObjectId_Pot)->vfunc_04()->mUnk_50), 0x01) {}
+    mUnk_110(NNS_G3dGetMdl(data_ov000_020b5d34.GetProfileFromId(MapObjectId_Pot)->vfunc_04()->mUnk_50), 0x01) {}
 
-bool ActorPot::vfunc_18(unk32 param1) {
-    Actor_ov031_02113fd4::vfunc_18(param1);
+bool ActorPot::Init(unk32 param1) {
+    ActorItemDropper::Init(param1);
 
     this->vfunc_5C(ActorPotState_0);
 
     return true;
 }
 
-void ActorPot::vfunc_5C(ActorState param1) {
+void ActorPot::vfunc_5C(ActorState state) {
     this->mUnk_EC = 0x0;
-    this->mState  = param1;
+    this->mState  = state;
 
     this->vfunc_60();
 
-    CALL_PTMF(PTMF<ActorPot>, data_ov031_02114060[this->mState]);
+    CALL_PTMF(data_ov031_02114060[this->mState]);
 }
 
-void ActorPot::vfunc_20() {
-    CALL_PTMF(PTMF<ActorPot>, data_ov031_021140a0[this->mState]);
+void ActorPot::Update() {
+    CALL_PTMF(data_ov031_021140a0[this->mState]);
 }
 
 void ActorPot::vfunc_2C(unk32 param1) {
     if (!this->func_01fff5d0(param1, 0x0)) {
         return;
     }
+
     this->mUnk_110.vfunc_18(&this->mPos);
 }
 

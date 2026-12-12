@@ -1,11 +1,9 @@
 #include "MainGame/PassengerManager.hpp"
+#include "CommonFuncs.hpp"
 #include "System/Random.hpp"
 #include "System/SysNew.hpp"
 #include "Unknown/UnkStruct_02049bac.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-
-extern "C" SceneIndex func_ov000_0205c984();
-extern "C" u32 func_ov000_0205c9b4();
 
 const s16 data_ov024_020d7598[] = {0x29, 0x2F, 0x2B, 0x2C, 0x2E};
 
@@ -17,7 +15,7 @@ struct PassengerInfos {
 
 static const PassengerInfos sPassengerInfos[] = {
     {
-        .actorId   = ActorId_SYWA,
+        .actorId   = ActorId_Carben,
         .flagBoard = AdventureFlag_CarbenBoardsTrain,
         .flagFail  = AdventureFlag_FailedCarbenTrainRide,
     },
@@ -128,11 +126,11 @@ AdventureFlag PassengerManager::GetFailFlag(ActorId actorId) {
     return AdventureFlag_Nothing;
 }
 
-PassengerManager *PassengerManager::Create() {
+PassengerManager* PassengerManager::Create() {
     return new(HeapIndex_1) PassengerManager();
 }
 
-void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1 *param1) {
+void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1* param1) {
     this->mPassenger.mActorId    = param1->actorId;
     this->mPassenger.mUnk_04     = param1->mUnk_04;
     this->mPassenger.mSceneIndex = (s16) param1->sceneIndex;
@@ -142,7 +140,7 @@ void PassengerManager::func_ov024_020d41bc(const UnkStruct_Param1 *param1) {
     this->func_ov024_020d4228();
 }
 
-void PassengerManager::func_ov024_020d41f4(UnkStruct_Param1 *param1) {
+void PassengerManager::func_ov024_020d41f4(UnkStruct_Param1* param1) {
     param1->actorId    = this->mPassenger2.mActorId;
     param1->mUnk_04    = this->mPassenger2.mUnk_04;
     param1->sceneIndex = this->mPassenger2.mSceneIndex;
@@ -286,8 +284,8 @@ ActorId PassengerManager::GetActorId() {
     return this->mPassenger.mActorId;
 }
 
-PassengerManager *PassengerManager::GetInstance() {
-    PassengerManager *pPassengerManager = this;
+PassengerManager* PassengerManager::GetInstance() {
+    PassengerManager* pPassengerManager = this;
 
     if (!this->CanCompleteTrip() && !this->IsCaughtByPirates()) {
         pPassengerManager = NULL;

@@ -9,12 +9,12 @@
 
 class ActorUnkKEYB_C4 : public Actor_C4 {
 public:
-    ActorUnkKEYB_C4(Actor *param1);
+    ActorUnkKEYB_C4(Actor* param1);
 
-    /* 00 */ virtual bool vfunc_00(ActorRef ref, unk32 param2) override;
+    /* 00 */ virtual bool vfunc_00(RefStruct ref, bool param2) override;
     /* 04 */ virtual bool vfunc_04() override;
-    /* 08 */ virtual void vfunc_08() override;
-    /* 0C */ virtual void vfunc_0C(unk32 param1) override;
+    /* 08 */ virtual bool vfunc_08() override;
+    /* 0C */ virtual bool vfunc_0C(VecFx32* param1) override;
 };
 
 class ActorUnkKEYB : public Actor {
@@ -38,7 +38,7 @@ public:
     ActorProfileUnkKEYB();
     ~ActorProfileUnkKEYB();
 
-    /* 0C */ virtual Actor *Create();
+    /* 0C */ virtual Actor* Create();
 
-    static ActorProfileUnkKEYB *GetProfile();
+    static ActorProfileUnkKEYB* GetProfile();
 };

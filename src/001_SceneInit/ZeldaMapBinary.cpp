@@ -1,33 +1,28 @@
 #include "Actor/ActorManager.hpp"
+#include "CommonFuncs.hpp"
+#include "Course/CourseManager.hpp"
 #include "MapObject/MapObjectManager.hpp"
 #include "Physics/AABB.hpp"
 #include "System/OverlayManager.hpp"
 #include "Unknown/UnkStruct_027e0960.hpp"
 #include "Unknown/UnkStruct_027e09a4.hpp"
 #include "Unknown/UnkStruct_027e09b8.hpp"
-#include "Unknown/UnkStruct_027e0cd8.hpp"
 #include "Unknown/UnkStruct_027e0ce0.hpp"
 #include "Unknown/UnkStruct_ov000_020b5d34.hpp"
 #include "files.h"
+#include "nitro/fx.h"
+
+#include <limits.h>
 
 extern AABB data_027e0c90;
 extern int data_ov089_02171540;
 
-extern "C" fx32 func_ov000_02080068(fx32 x);
-extern "C" fx32 func_ov000_02080080(fx32 x);
-extern "C" void func_ov089_02165b18(void *);
-extern "C" fx32 func_ov000_020775d8(fx32);
-
-extern "C" BOOL ZMB_020ba350(ZMBFileInfos *pFileInfos, u8 param2, UnkStruct_027e0cd8_0C_Base *pDst);
-extern "C" void ZMB_020ba388(CustomVector<EntranceInfo> *pVector, size_t param2);
-extern "C" void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base *> *pVector, size_t param2);
-
-BOOL ZMB_ParseFile(ZMBFileInfos *pFileInfos, UnkStruct_027e0cd8_0C_Base *pDst, bool param3) {
+BOOL ZMB_ParseFile(ZMBFileInfos* pFileInfos, MapManagerBase* pDst, bool param3) {
     bool isVersion2;
-    ZMBHeader *pHeader;
-    ZMBSectionHeader *pSection;
+    ZMBHeader* pHeader;
+    ZMBSectionHeader* pSection;
 
-    pHeader = (ZMBHeader *) pFileInfos->pFile;
+    pHeader = (ZMBHeader*) pFileInfos->pFile;
 
     if (pHeader->type != FileType_ZMBv1 && pHeader->type == FileType_ZMBv2) {
         isVersion2 = true;
@@ -35,9 +30,9 @@ BOOL ZMB_ParseFile(ZMBFileInfos *pFileInfos, UnkStruct_027e0cd8_0C_Base *pDst, b
         isVersion2 = false;
     }
 
-    pSection = (ZMBSectionHeader *) ((u8 *) pHeader + sizeof(ZMBHeader));
+    pSection = (ZMBSectionHeader*) ((u8*) pHeader + sizeof(ZMBHeader));
 
-    for (int i = 0; i < pHeader->nSections; i++, pSection = (ZMBSectionHeader *) ((u8 *) pSection + pSection->nSize)) {
+    for (int i = 0; i < pHeader->nSections; i++, pSection = (ZMBSectionHeader*) ((u8*) pSection + pSection->nSize)) {
         if (isVersion2 == true) {
             continue;
         }
@@ -45,10 +40,10 @@ BOOL ZMB_ParseFile(ZMBFileInfos *pFileInfos, UnkStruct_027e0cd8_0C_Base *pDst, b
         if (param3) {
             switch (pSection->type) {
                 case ZMBSectionType_ROMB:
-                    ZMB_ParseROMB(pFileInfos, (ZMBSectionROMB *) pSection, pDst);
+                    ZMB_ParseROMB(pFileInfos, (ZMBSectionROMB*) pSection, pDst);
                     break;
                 case ZMBSectionType_ROOM:
-                    ZMB_ParseROOM(pFileInfos, (ZMBSectionROOM *) pSection, pDst);
+                    ZMB_ParseROOM(pFileInfos, (ZMBSectionROOM*) pSection, pDst);
                     break;
                 default:
                     break;
@@ -56,31 +51,31 @@ BOOL ZMB_ParseFile(ZMBFileInfos *pFileInfos, UnkStruct_027e0cd8_0C_Base *pDst, b
         } else {
             switch (pSection->type) {
                 case ZMBSectionType_LDLB:
-                    ZMB_ParseLDLB(pFileInfos, (ZMBSectionLDLB *) pSection, pDst);
+                    ZMB_ParseLDLB(pFileInfos, (ZMBSectionLDLB*) pSection, pDst);
                     break;
                 case ZMBSectionType_MapObjects:
-                    ZMB_ParseMapObjList(pFileInfos, (ZMBSectionMapObjectList *) pSection, pDst);
+                    ZMB_ParseMapObjList(pFileInfos, (ZMBSectionMapObjectList*) pSection, pDst);
                     break;
                 case ZMBSectionType_ARAB:
-                    ZMB_ParseARAB(pFileInfos, (ZMBSectionARAB *) pSection, pDst);
+                    ZMB_ParseARAB(pFileInfos, (ZMBSectionARAB*) pSection, pDst);
                     break;
                 case ZMBSectionType_RALB:
-                    ZMB_ParseRALB(pFileInfos, (ZMBSectionRALB *) pSection, pDst);
+                    ZMB_ParseRALB(pFileInfos, (ZMBSectionRALB*) pSection, pDst);
                     break;
                 case ZMBSectionType_NPCA:
-                    ZMB_ParseActorList(pFileInfos, (ZMBSectionActorList *) pSection, pDst);
+                    ZMB_ParseActorList(pFileInfos, (ZMBSectionActorList*) pSection, pDst);
                     break;
                 case ZMBSectionType_PLYR:
-                    ZMB_ParsePLYR(pFileInfos, (ZMBSectionPLYR *) pSection, pDst);
+                    ZMB_ParsePLYR(pFileInfos, (ZMBSectionPLYR*) pSection, pDst);
                     break;
                 case ZMBSectionType_WARP:
-                    ZMB_ParseWARP(pFileInfos, (ZMBSectionWARP *) pSection, pDst);
+                    ZMB_ParseWARP(pFileInfos, (ZMBSectionWARP*) pSection, pDst);
                     break;
                 case ZMBSectionType_CAME:
-                    ZMB_ParseCAME(pFileInfos, (ZMBSectionCAME *) pSection, pDst);
+                    ZMB_ParseCAME(pFileInfos, (ZMBSectionCAME*) pSection, pDst);
                     break;
                 case ZMBSectionType_CMPT:
-                    ZMB_ParseCMPT(pFileInfos, (ZMBSectionCMPT *) pSection, pDst);
+                    ZMB_ParseCMPT(pFileInfos, (ZMBSectionCMPT*) pSection, pDst);
                     break;
                 default:
                     break;
@@ -91,20 +86,20 @@ BOOL ZMB_ParseFile(ZMBFileInfos *pFileInfos, UnkStruct_027e0cd8_0C_Base *pDst, b
     return true;
 }
 
-BOOL ZMB_ParseROMB(ZMBFileInfos *pFileInfos, ZMBSectionROMB *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseROMB(ZMBFileInfos* pFileInfos, ZMBSectionROMB* pSection, MapManagerBase* pDst) {
     pDst->ZMB_ParseROMB(pSection);
     return true;
 }
 
-BOOL ZMB_ParseLDLB(ZMBFileInfos *pFileInfos, ZMBSectionLDLB *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseLDLB(ZMBFileInfos* pFileInfos, ZMBSectionLDLB* pSection, MapManagerBase* pDst) {
     pDst->mUnk_104 = UnkFlags1_None;
     bool isCs      = data_027e09a4->mUnk_00.isCS;
 
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBEntryLBLB *pEntry = &pSection->entries[i];
+        ZMBEntryLBLB* pEntry = &pSection->entries[i];
 
         if (!(pEntry->unk_01 != 0xFF && isCs != pEntry->unk_01) &&
-            !(pEntry->unk_04 != 0 && !data_027e0cd8->func_ov000_02081e30(pEntry->unk_04, pEntry->unk_03))) {
+            !(pEntry->unk_04 != 0 && !gpCourseManager->func_ov000_02081e30(pEntry->unk_04, pEntry->unk_03))) {
             u8 unk_00 = pEntry->unk_00;
 
             if (pEntry->unk_02 != 0) {
@@ -116,7 +111,7 @@ BOOL ZMB_ParseLDLB(ZMBFileInfos *pFileInfos, ZMBSectionLDLB *pSection, UnkStruct
     }
 
     if (data_027e09a4->CurrentSceneIndex() - SceneIndex_t_area0 <= 1 && GET_FLAG2(pDst->mUnk_104, UnkFlags1_6)) {
-        if (data_027e0cd8->func_ov001_020b80fc(data_027e09a4->CurrentSceneIndex())) {
+        if (gpCourseManager->func_ov001_020b80fc(data_027e09a4->CurrentSceneIndex())) {
             UNSET_FLAG2(pDst->mUnk_104, UnkFlags1_6);
             SET_FLAG2(pDst->mUnk_104, UnkFlags1_7);
         } else {
@@ -134,7 +129,7 @@ BOOL ZMB_ParseLDLB(ZMBFileInfos *pFileInfos, ZMBSectionLDLB *pSection, UnkStruct
     return true;
 }
 
-BOOL ZMB_ParseARAB(ZMBFileInfos *pFileInfos, ZMBSectionARAB *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseARAB(ZMBFileInfos* pFileInfos, ZMBSectionARAB* pSection, MapManagerBase* pDst) {
     size_t capacity = pDst->mUnk_148.capacity();
 
     if (pSection->header.nEntries > capacity) {
@@ -148,7 +143,7 @@ BOOL ZMB_ParseARAB(ZMBFileInfos *pFileInfos, ZMBSectionARAB *pSection, UnkStruct
     return true;
 }
 
-BOOL ZMB_ParseRALB(ZMBFileInfos *pFileInfos, ZMBSectionRALB *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseRALB(ZMBFileInfos* pFileInfos, ZMBSectionRALB* pSection, MapManagerBase* pDst) {
     u32 nEntries = pSection->header.nEntries;
     if (nEntries == 0) {
         return true;
@@ -156,10 +151,10 @@ BOOL ZMB_ParseRALB(ZMBFileInfos *pFileInfos, ZMBSectionRALB *pSection, UnkStruct
 
     data_027e0960->func_ov000_0205a1fc(nEntries);
 
-    u8 *offset = (u8 *) pSection->entries;
+    u8* offset = (u8*) pSection->entries;
 
     for (u8 i = 0; i < nEntries; i++) {
-        ZMBEntryRALB *pEntry = (ZMBEntryRALB *) offset;
+        ZMBEntryRALB* pEntry = (ZMBEntryRALB*) offset;
         u8 numPoints         = pEntry->numPoints;
 
         data_027e0960->func_ov000_0205a288(i, pEntry);
@@ -167,14 +162,14 @@ BOOL ZMB_ParseRALB(ZMBFileInfos *pFileInfos, ZMBSectionRALB *pSection, UnkStruct
         offset += sizeof(ZMBEntryRALB);
 
         for (u8 j = 0; j < numPoints; j++) {
-            ZMBRALBPoint *pPoint = (ZMBRALBPoint *) offset;
+            ZMBRALBPoint* pPoint = (ZMBRALBPoint*) offset;
 
-            pPoint->angle = UNK_FX_OPERATION_1(INT_TO_FX32(pPoint->angle));
+            pPoint->angle = FX_UNK_ANGLE_CONV(INT_TO_FX32(pPoint->angle));
 
             if (data_027e09a4->CurrentSceneIndex() != SceneIndex_b_flame &&
                 data_027e09a4->CurrentSceneIndex() != SceneIndex_tekiya08) {
                 fx32 y        = pPoint->pos.y;
-                pPoint->pos.y = 0x7FFFEFFF;
+                pPoint->pos.y = INT_MAX - FX32_ONE;
                 pPoint->pos.y = y + pDst->vfunc_28(&pPoint->pos, 0, 0);
             }
 
@@ -188,13 +183,13 @@ BOOL ZMB_ParseRALB(ZMBFileInfos *pFileInfos, ZMBSectionRALB *pSection, UnkStruct
     return true;
 }
 
-BOOL ZMB_ParseWARP(ZMBFileInfos *pFileInfos, ZMBSectionWARP *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseWARP(ZMBFileInfos* pFileInfos, ZMBSectionWARP* pSection, MapManagerBase* pDst) {
     if (pSection->header.nEntries + 8 > pDst->mUnk_154.cap()) {
         ZMB_020ba388(&pDst->mUnk_154, pSection->header.nEntries + 8);
     }
 
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBEntryWARP *pEntry = &pSection->entries[i];
+        ZMBEntryWARP* pEntry = &pSection->entries[i];
 
         if (ZMB_020ba350(pFileInfos, pEntry->unk_16, pDst)) {
             pDst->func_ov001_020b8c30(EntranceInfo(pEntry));
@@ -205,9 +200,9 @@ BOOL ZMB_ParseWARP(ZMBFileInfos *pFileInfos, ZMBSectionWARP *pSection, UnkStruct
 }
 
 // https://decomp.me/scratch/DThHL
-BOOL ZMB_ParseMapObjList(ZMBFileInfos *pFileInfos, ZMBSectionMapObjectList *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseMapObjList(ZMBFileInfos* pFileInfos, ZMBSectionMapObjectList* pSection, MapManagerBase* pDst) {
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBMapObjEntry *pEntry = &pSection->entries[i];
+        ZMBMapObjEntry* pEntry = &pSection->entries[i];
 
         struct {
             u16 angle;
@@ -239,7 +234,7 @@ BOOL ZMB_ParseMapObjList(ZMBFileInfos *pFileInfos, ZMBSectionMapObjectList *pSec
 
         local_30.mUnk_17 = pEntry->unk_18;
 
-        MapObjectProfile *pProfile = data_ov000_020b5d34.GetProfileFromId(pEntry->id);
+        MapObjectProfile* pProfile = data_ov000_020b5d34.GetProfileFromId(pEntry->id);
 
         if (pProfile == NULL) {
             continue;
@@ -263,7 +258,7 @@ BOOL ZMB_ParseMapObjList(ZMBFileInfos *pFileInfos, ZMBSectionMapObjectList *pSec
         }
 
         if (ZMB_020ba350(pFileInfos, pEntry->unk_18, pDst)) {
-            allocData.angle = UNK_FX_OPERATION_1(INT_TO_FX32(pEntry->angle));
+            allocData.angle = FX_UNK_ANGLE_CONV(INT_TO_FX32(pEntry->angle));
             gpMapObjManager->AllocateMapObject(pEntry->id, allocData.pos, allocData.angle, (int) &local_30, 1);
         }
     }
@@ -271,7 +266,7 @@ BOOL ZMB_ParseMapObjList(ZMBFileInfos *pFileInfos, ZMBSectionMapObjectList *pSec
     return true;
 }
 
-BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseActorList(ZMBFileInfos* pFileInfos, ZMBSectionActorList* pSection, MapManagerBase* pDst) {
     s32 xMod16;
     s32 yMod16;
     Vec2us somePos;
@@ -279,7 +274,7 @@ BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection,
     somePos = pDst->mUnk_09C;
 
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBActorEntry *pEntry = &pSection->entries[i];
+        ZMBActorEntry* pEntry = &pSection->entries[i];
 
         s32 posX = (u8) (pEntry->pos.x / 16);
         s32 posY = (u8) (pEntry->pos.y / 16);
@@ -288,10 +283,10 @@ BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection,
         yMod16 = (u8) (pEntry->pos.y % 16);
 
         if (posX < somePos.x && posY < somePos.y) {
-            bool iVar6 = data_027e0cd8->func_ov000_02081edc(pFileInfos->unk_0E);
+            bool iVar6 = gpCourseManager->func_ov000_02081edc(pFileInfos->unk_0E);
 
             if (ZMB_020ba350(pFileInfos, pEntry->unk_1C, pDst)) {
-                ActorProfile *pProfile = data_ov000_020b539c_eur.GetProfileFromId(pEntry->id);
+                ActorProfile* pProfile = data_ov000_020b539c_eur.GetProfileFromId(pEntry->id);
 
                 if (pProfile == NULL) {
                     continue;
@@ -300,12 +295,12 @@ BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection,
                 if (!iVar6 || pProfile->mUnk_15) {
                     VecFx32 local_24;
                     local_24.x = func_ov000_02080068(posX);
-                    local_24.x += MUL_FX32(INT_TO_FX32(xMod16), 256);
+                    local_24.x += FX_MUL(INT_TO_FX32(xMod16), 256);
 
                     local_24.z = func_ov000_02080080(posY);
-                    local_24.z += MUL_FX32(INT_TO_FX32(yMod16), 256);
+                    local_24.z += FX_MUL(INT_TO_FX32(yMod16), 256);
 
-                    local_24.y = 0x7FFFEFFF;
+                    local_24.y = INT_MAX - FX32_ONE;
                     local_24.y = pDst->vfunc_28(&local_24, 0x01, 0x00);
 
                     Vec2bCpp bStack_40;
@@ -317,7 +312,7 @@ BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection,
                         local_24.y = 0;
                     }
 
-                    local_24.y += UNK_FX_OPERATION_2(INT_TO_FX32(pEntry->unk_08));
+                    local_24.y += FX_MUL_U(INT_TO_FX32(pEntry->unk_08), FX_F32_TO_FX32(1.2f));
 
                     ActorParams actorParams;
                     actorParams.mUnk_28.Reset();
@@ -344,7 +339,7 @@ BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection,
                         actorParams.mUnk_0F = true;
                     }
 
-                    actorParams.mInitialAngle = UNK_FX_OPERATION_1(INT_TO_FX32(pEntry->angle));
+                    actorParams.mInitialAngle = FX_UNK_ANGLE_CONV(INT_TO_FX32(pEntry->angle));
                     actorParams.mUnk_24       = pFileInfos->unk_0E;
                     actorParams.mUnk_26_0     = pEntry->unk_1C;
 
@@ -361,9 +356,9 @@ BOOL ZMB_ParseActorList(ZMBFileInfos *pFileInfos, ZMBSectionActorList *pSection,
     return true;
 }
 
-BOOL ZMB_ParseROOM(ZMBFileInfos *pFileInfos, ZMBSectionROOM *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseROOM(ZMBFileInfos* pFileInfos, ZMBSectionROOM* pSection, MapManagerBase* pDst) {
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBEntryROOM *pEntry = &pSection->entries[i];
+        ZMBEntryROOM* pEntry = &pSection->entries[i];
 
         pDst->mUnk_108 = pEntry->unk_00;
 
@@ -402,14 +397,14 @@ BOOL ZMB_ParseROOM(ZMBFileInfos *pFileInfos, ZMBSectionROOM *pSection, UnkStruct
 
         pDst->mUnk_114 = var_r1_3;
 
-        fx32 var_r7 = UNK_FX_OPERATION_2(INT_TO_FX32(pEntry->unk_02));
+        fx32 var_r7 = FX_MUL_U(INT_TO_FX32(pEntry->unk_02), FX_F32_TO_FX32(1.2f));
 
         switch (pEntry->unk_03) {
             case 1:
-                data_027e0cd8->mUnk_16 = true;
+                gpCourseManager->mUnk_16 = true;
                 break;
             case 2:
-                data_027e0cd8->mUnk_16 = false;
+                gpCourseManager->mUnk_16 = false;
                 break;
             default:
                 break;
@@ -472,7 +467,7 @@ BOOL ZMB_ParseROOM(ZMBFileInfos *pFileInfos, ZMBSectionROOM *pSection, UnkStruct
 
         if (pEntry->unk_10 & 0x008) {
             SET_FLAG2(pDst->mUnk_128, UnkFlags2_8);
-            var_r7 += FLOAT_TO_FX32(1.2f);
+            var_r7 += FX_F32_TO_FX32(1.2f);
         } else {
             UNSET_FLAG2(pDst->mUnk_128, UnkFlags2_8);
         }
@@ -554,9 +549,9 @@ BOOL ZMB_ParseROOM(ZMBFileInfos *pFileInfos, ZMBSectionROOM *pSection, UnkStruct
     return true;
 }
 
-BOOL ZMB_ParsePLYR(ZMBFileInfos *pFileInfos, ZMBSectionPLYR *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParsePLYR(ZMBFileInfos* pFileInfos, ZMBSectionPLYR* pSection, MapManagerBase* pDst) {
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBEntryPLYR *pEntry = &pSection->entries[i];
+        ZMBEntryPLYR* pEntry = &pSection->entries[i];
 
         if (ZMB_020ba350(pFileInfos, pEntry->unk_11, pDst)) {
             s32 unk_00 = ROUND_FX32(pEntry->unk_00.x);
@@ -569,17 +564,17 @@ BOOL ZMB_ParsePLYR(ZMBFileInfos *pFileInfos, ZMBSectionPLYR *pSection, UnkStruct
             s32 zMod16 = unk_08 % 16;
 
             fx32 z = func_ov000_02080080(tile_z);
-            z += MUL_FX32(INT_TO_FX32(zMod16), 256);
+            z += FX_MUL(INT_TO_FX32(zMod16), 256);
 
             fx32 x = func_ov000_02080068(tile_x);
-            x += MUL_FX32(INT_TO_FX32(xMod16), 256);
+            x += FX_MUL(INT_TO_FX32(xMod16), 256);
 
             VecFx32 local_20;
             local_20.x = x;
-            local_20.y = 0x7FFFEFFF;
+            local_20.y = INT_MAX - FX32_ONE;
             local_20.z = z;
 
-            fx16 unk_0C = (u16) UNK_FX_OPERATION_1(INT_TO_FX32(pEntry->unk_0C));
+            fx16 unk_0C = (u16) FX_UNK_ANGLE_CONV(INT_TO_FX32(pEntry->unk_0C));
             u8 unk_0E   = pEntry->unk_0E;
             u8 unk_12;
             u8 unk_0F = pEntry->unk_0F;
@@ -598,8 +593,8 @@ BOOL ZMB_ParsePLYR(ZMBFileInfos *pFileInfos, ZMBSectionPLYR *pSection, UnkStruct
             unkData.mUnk_10 = unk_0F;
             unkData.mUnk_14 = unk_10;
 
-            UnkStruct_ov001_020c40f4 *pEnd    = pDst->mUnk_13C.end();
-            UnkStruct_ov001_020c40f4 *new_var = &unkData;
+            UnkStruct_ov001_020c40f4* pEnd    = pDst->mUnk_13C.end();
+            UnkStruct_ov001_020c40f4* new_var = &unkData;
             if (pEnd != NULL) {
                 pEnd->mUnk_00 = new_var->mUnk_00;
                 pEnd->mUnk_0C = new_var->mUnk_0C;
@@ -616,9 +611,9 @@ BOOL ZMB_ParsePLYR(ZMBFileInfos *pFileInfos, ZMBSectionPLYR *pSection, UnkStruct
     return true;
 }
 
-BOOL ZMB_ParseCAME(ZMBFileInfos *pFileInfos, ZMBSectionCAME *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseCAME(ZMBFileInfos* pFileInfos, ZMBSectionCAME* pSection, MapManagerBase* pDst) {
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBEntryCAME *pEntry = &pSection->entries[i];
+        ZMBEntryCAME* pEntry = &pSection->entries[i];
 
         pEntry->unk_00 = func_ov000_020775d8(pEntry->unk_00);
 
@@ -626,17 +621,17 @@ BOOL ZMB_ParseCAME(ZMBFileInfos *pFileInfos, ZMBSectionCAME *pSection, UnkStruct
         VecFx32_Copy(&pEntry->unk_04, &vec);
 
         pEntry->unk_04.y += pDst->vfunc_28(&vec, 0x01, 0x00);
-        pEntry->unk_10 = UNK_FX_OPERATION_1(INT_TO_FX32(pEntry->unk_10));
-        pEntry->unk_12 = UNK_FX_OPERATION_1(INT_TO_FX32(pEntry->unk_12));
+        pEntry->unk_10 = FX_UNK_ANGLE_CONV(INT_TO_FX32(pEntry->unk_10));
+        pEntry->unk_12 = FX_UNK_ANGLE_CONV(INT_TO_FX32(pEntry->unk_12));
     }
 
     pDst->func_ov001_020b8c98(pSection);
     return true;
 }
 
-BOOL ZMB_ParseCMPT(ZMBFileInfos *pFileInfos, ZMBSectionCMPT *pSection, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_ParseCMPT(ZMBFileInfos* pFileInfos, ZMBSectionCMPT* pSection, MapManagerBase* pDst) {
     for (u16 i = 0; i < pSection->header.nEntries; i++) {
-        ZMBEntryCMPT *pEntry = &pSection->entries[i];
+        ZMBEntryCMPT* pEntry = &pSection->entries[i];
 
         if (pEntry->unk_0D != 0) {
             VecFx32 vec;
@@ -649,7 +644,7 @@ BOOL ZMB_ParseCMPT(ZMBFileInfos *pFileInfos, ZMBSectionCMPT *pSection, UnkStruct
     return true;
 }
 
-BOOL ZMB_020ba350(ZMBFileInfos *pFileInfos, u8 param2, UnkStruct_027e0cd8_0C_Base *pDst) {
+BOOL ZMB_020ba350(ZMBFileInfos* pFileInfos, u8 param2, MapManagerBase* pDst) {
     BOOL isCS = pDst->mIsCS;
 
     if (param2 == 0xFF) {
@@ -667,10 +662,10 @@ BOOL ZMB_020ba350(ZMBFileInfos *pFileInfos, u8 param2, UnkStruct_027e0cd8_0C_Bas
     return false;
 }
 
-void ZMB_020ba388(CustomVector<EntranceInfo> *pVector, size_t param2) {
+void ZMB_020ba388(CustomVector<EntranceInfo>* pVector, size_t param2) {
     pVector->reallocate_copy(param2);
 }
 
-void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base *> *pVector, size_t param2) {
+void ZMB_020ba408(CustomVector<UnkStruct_027e0cd8_0C_Base_148_00_Base*>* pVector, size_t param2) {
     pVector->reallocate_copy_alt(param2);
 }

@@ -1,0 +1,31 @@
+_ZN9Inventory19func_ov110_02184a40Ei kind:function(arm,size=0x36c) addr:0x02184a20
+_ZN22UnkStruct_PlayerGet_748vfunc_00Eii kind:function(arm,size=0x30) addr:0x02184d8c
+_ZN9PlayerGetC1EP21PlayerLinkActor_A0_84 kind:function(arm,size=0xa0) addr:0x02184dbc
+_ZN9PlayerGetD1Ev kind:function(arm,size=0xc4) addr:0x02184e5c
+_ZN9PlayerGetD0Ev kind:function(arm,size=0xcc) addr:0x02184f20
+_ZN9PlayerGet8vfunc_0CEPK35UnkStruct_PlayerGet_vfunc_0C_param1 kind:function(arm,size=0x5d8) addr:0x02184fec
+_ZN9PlayerGet8vfunc_10E10LinkState_i kind:function(arm,size=0x6d0) addr:0x021855c4
+_ZN9PlayerGet8vfunc_18Ei10LinkState_i kind:function(arm,size=0x7c) addr:0x02185c94
+_ZN22UnkStruct_PlayerGet_ecC1Ev kind:function(arm,size=0xc) addr:0x02185d10
+_ZN21UnkStruct_027e0ce0_3419func_ov110_02185d3cEi kind:function(thumb,size=0x66) addr:0x02185d1c
+_ZN11ItemManager16GetBmgIDFromItemEi kind:function(arm,size=0x10) addr:0x02185d84
+_ZN11ItemManager18GetAdvFlagFromItemEi kind:function(arm,size=0x10) addr:0x02185d94
+data_ov110_02185da8 kind:data(any) addr:0x02185da8
+data_ov110_02185daa kind:data(any) addr:0x02185daa
+data_ov110_02185dc8 kind:data(any) addr:0x02185dc8
+data_ov110_02185f9c kind:data(any) addr:0x02185f9c
+data_ov110_021860a4 kind:data(any) addr:0x021860a4 ambiguous
+__sinit_ov110_02186170 kind:function(arm,size=0x2c) addr:0x02186170
+.p__sinit_ov110_02186170 kind:data(word) addr:0x0218619c
+data_ov110_021861c0 kind:data(any) addr:0x021861c0
+data_ov110_021861cc kind:data(any) addr:0x021861cc
+data_ov110_021861e0 kind:data(any) addr:0x021861e0
+data_ov110_021861ec kind:data(any) addr:0x021861ec
+data_ov110_02186220 kind:bss addr:0x02186220
+data_ov110_02188e28 kind:bss addr:0x02188e28 ambiguous
+data_ov110_02188ee8 kind:bss addr:0x02188ee8 ambiguous
+data_ov110_02188f44 kind:bss addr:0x02188f44 ambiguous
+data_ov110_02188f58 kind:bss addr:0x02188f58 ambiguous
+data_ov110_02188f68 kind:bss addr:0x02188f68 ambiguous
+data_ov110_02188f78 kind:bss addr:0x02188f78 ambiguous
+data_ov110_02189260 kind:bss addr:0x02189260 ambiguous

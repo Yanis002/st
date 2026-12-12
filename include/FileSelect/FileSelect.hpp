@@ -4,6 +4,7 @@
 #include "FileSelect/FileSelectUnkDraw.hpp"
 #include "Game/GameModeManager.hpp"
 #include "System/SysNew.hpp"
+#include "Unknown/UnkStruct_0204a088.hpp"
 #include "Unknown/UnkSystem1.hpp"
 #include "global.h"
 #include "iterator.hpp"
@@ -12,7 +13,6 @@
 #include <nitro/reg.h>
 
 extern const s16 data_ov019_020d1bb0[];
-extern "C" void func_ov001_020bd6a8();
 
 class FileSelect_UnkClass7_04 {
 public:
@@ -71,18 +71,18 @@ public:
 
     // data_ov019_020d22b8 vtable
     /* 00 */ virtual ~FileSelectSubScreen() override {}
-    /* 08 */ virtual void vfunc_08(Input *pButtons, TouchControl *pTouchControl) override;
-    /* 10 */ virtual void vfunc_10(unk8 *param1) override;
+    /* 08 */ virtual void vfunc_08(Input* pButtons, TouchControl* pTouchControl) override;
+    /* 10 */ virtual void vfunc_10(unk8* param1) override;
 };
 
 class FileSelectManager : public GameModeManagerBase { // 0x02262DBC
 public:
     /* 000 (base) */
-    /* 154 */ GameModeManagerBase_104 *mUnk_154;
-    /* 158 */ FileSelectMain *mUnk_158;
-    /* 15C */ FileSelectSubScreen *mUnk_15C;
-    /* 160 */ FileSelectManager_160 *mUnk_160;
-    /* 164 */ FileSelectManager_164 *mUnk_164;
+    /* 154 */ GameModeManagerBase_104* mUnk_154;
+    /* 158 */ FileSelectMain* mUnk_158;
+    /* 15C */ FileSelectSubScreen* mUnk_15C;
+    /* 160 */ FileSelectManager_160* mUnk_160;
+    /* 164 */ FileSelectManager_164* mUnk_164;
     /* 168 */ UnkSystem1_ov019_Derived2 mUnk_168;
     /* 180 */
 
@@ -101,7 +101,7 @@ public:
         REG_DISPCNT_SUB |= 0x00200010;
 
         this->mUnk_004.func_ov001_020bd734(data_ov019_020d1bb0);
-        func_ov001_020bd6a8();
+        UnkStruct_0204a088::Create();
     }
     // clang-format on
 
@@ -113,10 +113,10 @@ public:
     /* 08 */ virtual ~FileSelectManager() override;
     /* 10 */ virtual void vfunc_10(unk32 param1, unk32 param2, unk32 param3) override;
     /* 24 */ virtual void vfunc_24() override;
-    /* 28 */ virtual void vfunc_28(unk8 *param1) override;
-    /* 2C */ virtual void DrawUI(unk8 *param1) override;
+    /* 28 */ virtual void vfunc_28(unk8* param1) override;
+    /* 2C */ virtual void DrawUI(unk8* param1) override;
 
-    static GameModeManagerBase *Create(UnkStruct_0204a110_Sub2 *param1);
+    static GameModeManagerBase* Create(UnkStruct_0204a110_Sub2* param1);
 };
 
 // static initializers classes
@@ -221,5 +221,3 @@ public:
         this->mUnk_0C               = 0x20004;
     }
 };
-
-extern const UnkStruct_ov019_020d1e70 data_ov019_020d1e70;
